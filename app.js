@@ -404,10 +404,12 @@ const dialogBody = document.getElementById('poem-dialog-body');
 const dialogSource = document.getElementById('poem-dialog-source');
 const dialogClose = document.getElementById('poem-dialog-close');
 const declamationBtn = document.getElementById('declamation-toggle');
+const sharePoemBtn = document.getElementById('poem-share-btn');
 const nextPoemBtn = document.getElementById('poem-next-btn');
 
 let activePoemId = null;
 let declamationTimer = null;
+let shareResetTimer = null;
 
 // Probe fiable pour la transition discrète de display (contournement bug Firefox 1882408)
 let supportsDisplayTransition;
@@ -516,10 +518,38 @@ function populateDialog(poem) {
   }
 }
 
-function openPoemById(id) {
+function getPoemShareUrl(id) {
+  const url = new URL(window.location.href);
+  url.hash = `poeme=${encodeURIComponent(id)}`;
+  return url.toString();
+}
+
+function syncPoemHash(id) {
+  const nextHash = id ? `#poeme=${encodeURIComponent(id)}` : '';
+  if (id) {
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, '', nextHash);
+    }
+  } else if (window.location.hash.startsWith('#poeme=')) {
+    history.replaceState(null, '', window.location.pathname + window.location.search);
+  }
+}
+
+function resetShareButtonLabel() {
+  if (shareResetTimer) {
+    clearTimeout(shareResetTimer);
+    shareResetTimer = null;
+  }
+  const label = sharePoemBtn?.querySelector('.poem-share-label');
+  if (label) label.textContent = 'Partager';
+}
+
+function openPoemById(id, updateHash = true) {
   const poem = POEMS.find((p) => p.id === id);
   if (!poem || !poemDialog) return;
   populateDialog(poem);
+  resetShareButtonLabel();
+  if (updateHash) syncPoemHash(poem.id);
   if (!poemDialog.open) {
     poemDialog.showModal();
   }
@@ -552,6 +582,8 @@ poemDialog?.addEventListener('cancel', (event) => {
 
 poemDialog?.addEventListener('close', () => {
   stopDeclamation();
+  resetShareButtonLabel();
+  syncPoemHash(null);
   poemDialog.returnValue = '';
 });
 
@@ -563,14 +595,71 @@ declamationBtn?.addEventListener('click', () => {
   }
 });
 
+sharePoemBtn?.addEventListener('click', async () => {
+  const poem = POEMS.find((p) => p.id === activePoemId);
+  if (!poem) return;
+  const shareUrl = getPoemShareUrl(poem.id);
+  const label = sharePoemBtn.querySelector('.poem-share-label');
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: `${poem.title} — Mireille Serck (Mine de rien)`,
+        text: `« ${poem.excerpt} » — Mireille Serck`,
+        url: shareUrl,
+      });
+      announce(`Poème « ${poem.title} » partagé.`);
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+
+  let copied = false;
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (label) {
+    label.textContent = copied ? 'Lien copié !' : 'Lien dans l’URL';
+  }
+  announce(
+    copied
+      ? `Lien vers « ${poem.title} » copié dans le presse-papiers.`
+      : `L’adresse directe du poème « ${poem.title} » est prête dans la barre d’adresse.`
+  );
+  if (shareResetTimer) clearTimeout(shareResetTimer);
+  shareResetTimer = setTimeout(resetShareButtonLabel, 2400);
+});
+
 nextPoemBtn?.addEventListener('click', () => {
   const currentIdx = POEMS.findIndex((p) => p.id === activePoemId);
   const nextPoem = POEMS[(currentIdx + 1) % POEMS.length];
   if (nextPoem) {
     populateDialog(nextPoem);
+    resetShareButtonLabel();
+    syncPoemHash(nextPoem.id);
     announce(`Poème suivant : ${nextPoem.title}.`);
   }
 });
+
+// Ouverture automatique si l'URL contient #poeme=<id>
+function checkPoemHashOnLoad() {
+  const match = window.location.hash.match(/^#poeme=([^&]+)$/);
+  if (!match) return;
+  const poemId = decodeURIComponent(match[1]);
+  if (POEMS.some((p) => p.id === poemId)) {
+    openPoemById(poemId, false);
+  }
+}
+
+window.addEventListener('hashchange', checkPoemHashOnLoad);
+checkPoemHashOnLoad();
 
 // Fallback light-dismiss closedby="any" pour navigateurs sans HTMLDialogElement.prototype.closedBy (Safari)
 if (poemDialog && !('closedBy' in HTMLDialogElement.prototype)) {
