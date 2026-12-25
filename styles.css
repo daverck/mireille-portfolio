@@ -2446,6 +2446,106 @@ dialog::backdrop {
   }
 }
 
+.organizer-print-row {
+  margin-block: 1.25rem 0.5rem;
+}
+
+/* ==================== VERSION IMPRIMABLE / FICHE PDF ORGANISATEURS ==================== */
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    background: transparent !important;
+    color: #161414 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  /* Masque les éléments interactifs ou décoratifs inutiles sur papier */
+  .skip-link,
+  .reading-progress,
+  .site-header,
+  .hero-backdrop,
+  .scroll-cue,
+  .hero-cta,
+  .whisper-actions,
+  .book-actions,
+  .anthology-controls,
+  .poem-open-btn,
+  .stage-bg,
+  .stage-motes,
+  .soundwave,
+  .embedded-player-card,
+  .stage-card-actions,
+  .organizer-print-row,
+  .contact-card,
+  .poem-dialog {
+    display: none !important;
+  }
+
+  .section,
+  .hero {
+    min-block-size: auto;
+    padding-block: 1.1rem;
+    border-block-end: 1px solid #d4cdc4;
+  }
+
+  .section-stage {
+    background: #ffffff !important;
+  }
+
+  .hero-copy {
+    max-inline-size: none;
+  }
+
+  .book-3d {
+    transform: none !important;
+    inline-size: 11rem;
+  }
+
+  .book-spine,
+  .book-pages,
+  .book-bookmark {
+    display: none !important;
+  }
+
+  .manifesto-card,
+  .pillar-card,
+  .poem-card,
+  .stage-card,
+  .timeline-item,
+  .atelier-card,
+  .social-card,
+  .book-meta {
+    border: 1px solid #cfc8be !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* N'imprime que les 6 premiers poèmes en aperçu pour garder un dossier concis */
+  .poems-grid > li:nth-child(n + 7) {
+    display: none !important;
+  }
+
+  .social-card::after {
+    content: " (" attr(href) ")";
+    font-size: 8.5pt;
+    color: #4a443f !important;
+    word-break: break-all;
+  }
+}
+
 /* ==================== MODE CONTRASTE FORCÉ (WINDOWS HIGH CONTRAST) ==================== */
 @media (forced-colors: active) {
   .site-header,

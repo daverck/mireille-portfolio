@@ -763,8 +763,13 @@ if (book3d && matchMedia('(hover: hover) and (prefers-reduced-motion: no-prefere
 }
 
 // ==========================================================================
-// 10. Compositeur de message contact (copie presse-papiers + lien Messenger)
+// 10. Bouton d'impression fiche PDF & compositeur de message contact
 // ==========================================================================
+const printSheetBtn = document.getElementById('print-sheet-btn');
+printSheetBtn?.addEventListener('click', () => {
+  window.print();
+});
+
 const contactForm = document.getElementById('contact-form');
 const feedbackBox = document.getElementById('form-feedback');
 const feedbackText = document.getElementById('form-feedback-text');
