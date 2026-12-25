@@ -573,6 +573,43 @@ function startDeclamation() {
   declamationTimer = setInterval(highlight, 2200);
 }
 
+function getPoemOrnamentKey(poem) {
+  const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
+  if (/(flamme|lumiere|soleil|envol|etincelle)/.test(haystack)) {
+    return 'lumiere';
+  }
+  if (poem.theme === 'voix') return 'voix';
+  if (poem.theme === 'brume') return 'brume';
+  return 'resilience';
+}
+
+function createPoemOrnament(poem) {
+  const key = getPoemOrnamentKey(poem);
+  const wrap = document.createElement('div');
+  wrap.className = 'poem-ornament';
+  wrap.setAttribute('aria-hidden', 'true');
+
+  const picture = document.createElement('picture');
+
+  const avif = document.createElement('source');
+  avif.type = 'image/avif';
+  avif.srcset = `assets/ornament-${key}.avif`;
+
+  const webp = document.createElement('source');
+  webp.type = 'image/webp';
+  webp.srcset = `assets/ornament-${key}.webp`;
+
+  const img = document.createElement('img');
+  img.src = `assets/ornament-${key}.jpg`;
+  img.alt = '';
+  img.className = 'poem-ornament-img';
+  img.decoding = 'async';
+
+  picture.append(avif, webp, img);
+  wrap.appendChild(picture);
+  return wrap;
+}
+
 function populateDialog(poem) {
   activePoemId = poem.id;
   stopDeclamation();
@@ -589,6 +626,7 @@ function populateDialog(poem) {
 
   if (dialogBody) {
     dialogBody.innerHTML = '';
+    dialogBody.appendChild(createPoemOrnament(poem));
     for (const stanza of poem.stanzas) {
       const block = document.createElement('div');
       block.className = 'poem-stanza';
