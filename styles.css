@@ -1103,6 +1103,44 @@ p {
   color: var(--ink-muted);
 }
 
+/* Vignettes aquarelle éditoriales (fondues dans le papier en mode clair, encadrées en mode nuit) */
+.editorial-vignette {
+  margin: 1.5rem 0 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.editorial-vignette-img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  mix-blend-mode: multiply;
+  display: block;
+}
+
+:root[data-theme="dark"] .editorial-vignette-img {
+  mix-blend-mode: normal;
+  border: 1px solid var(--border);
+  filter: brightness(0.92) contrast(1.03);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .editorial-vignette-img {
+    mix-blend-mode: normal;
+    border: 1px solid var(--border);
+    filter: brightness(0.92) contrast(1.03);
+  }
+}
+
+.editorial-vignette-caption {
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 /* ==================== LE RECUEIL (MAQUETTE 3D TACTILE) ==================== */
 .book-showcase {
   display: grid;
@@ -2614,6 +2652,7 @@ dialog::backdrop {
   .stage-bg,
   .stage-motes,
   .stage-gallery,
+  .editorial-vignette,
   .soundwave,
   .embedded-player-card,
   .stage-card-actions,
