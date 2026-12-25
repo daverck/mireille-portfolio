@@ -2001,6 +2001,76 @@ p {
   color: var(--stage-ink);
 }
 
+/* Galerie photo de scène (diptyque éditorial) */
+.stage-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-block-end: 2rem;
+}
+
+@media (max-width: 48rem) {
+  .stage-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stage-photo-card {
+  margin: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--stage-surface) 82%, transparent);
+  border: 1px solid var(--stage-border);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease;
+}
+
+.stage-photo-card:hover {
+  border-color: color-mix(in oklab, var(--stage-accent) 60%, var(--stage-border));
+}
+
+.stage-photo-frame {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #0d0a09;
+}
+
+.stage-photo-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.stage-photo-duo {
+  object-position: center 18%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage-photo-img {
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage-photo-card:hover .stage-photo-img {
+    transform: scale(1.035);
+  }
+}
+
+.stage-photo-caption {
+  padding: 0.95rem 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--stage-muted);
+}
+
+.stage-photo-caption strong {
+  color: var(--stage-ink);
+  font-weight: 600;
+}
+
 .timeline {
   list-style: none;
   margin: 0;
@@ -2543,6 +2613,7 @@ dialog::backdrop {
   .poem-open-btn,
   .stage-bg,
   .stage-motes,
+  .stage-gallery,
   .soundwave,
   .embedded-player-card,
   .stage-card-actions,
