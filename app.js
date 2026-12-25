@@ -482,9 +482,54 @@ const dialogBody = document.getElementById('poem-dialog-body');
 const dialogSource = document.getElementById('poem-dialog-source');
 const dialogClose = document.getElementById('poem-dialog-close');
 const declamationBtn = document.getElementById('declamation-toggle');
+const declamationPaceSelect = document.getElementById('declamation-pace');
+const fontDecBtn = document.getElementById('poem-font-dec');
+const fontIncBtn = document.getElementById('poem-font-inc');
 const listenPoemBtn = document.getElementById('poem-listen-btn');
 const sharePoemBtn = document.getElementById('poem-share-btn');
+const prevPoemBtn = document.getElementById('poem-prev-btn');
 const nextPoemBtn = document.getElementById('poem-next-btn');
+
+const FONT_SCALES = [0.9, 1, 1.14, 1.28];
+const PACE_MS = { slow: 3100, normal: 2200, fast: 1450 };
+let fontScaleIndex = 1;
+let declamationPace = 'normal';
+let declamationIndex = 0;
+
+try {
+  const savedScale = Number.parseInt(localStorage.getItem('mireille-poem-scale') || '', 10);
+  if (savedScale >= 0 && savedScale < FONT_SCALES.length) {
+    fontScaleIndex = savedScale;
+  }
+  const savedPace = localStorage.getItem('mireille-declamation-pace');
+  if (savedPace && Object.hasOwn(PACE_MS, savedPace)) {
+    declamationPace = savedPace;
+  }
+} catch {
+  // Ignore storage restrictions
+}
+
+function applyPoemFontScale(announceChange = false) {
+  const scale = FONT_SCALES[fontScaleIndex];
+  if (dialogBody) {
+    dialogBody.style.setProperty('--poem-font-scale', String(scale));
+  }
+  if (fontDecBtn) fontDecBtn.disabled = fontScaleIndex <= 0;
+  if (fontIncBtn) fontIncBtn.disabled = fontScaleIndex >= FONT_SCALES.length - 1;
+  try {
+    localStorage.setItem('mireille-poem-scale', String(fontScaleIndex));
+  } catch {
+    // Ignore storage restrictions
+  }
+  if (announceChange) {
+    announce(`Taille du texte : ${Math.round(scale * 100)} %.`);
+  }
+}
+
+if (declamationPaceSelect) {
+  declamationPaceSelect.value = declamationPace;
+}
+applyPoemFontScale(false);
 
 let activePoemId = null;
 let declamationTimer = null;
@@ -545,7 +590,7 @@ function stopDeclamation() {
   }
 }
 
-function startDeclamation() {
+function startDeclamation(startAt = 0) {
   if (!dialogBody) return;
   const lines = Array.from(dialogBody.querySelectorAll('.poem-line'));
   if (lines.length === 0) return;
@@ -556,21 +601,23 @@ function startDeclamation() {
     declamationBtn.textContent = 'Arrêter la déclamation';
   }
 
-  let idx = 0;
+  declamationIndex = Math.max(0, Math.min(startAt, lines.length - 1));
+  const paceDelay = PACE_MS[declamationPace] || PACE_MS.normal;
+
   const highlight = () => {
-    lines.forEach((l, i) => l.classList.toggle('is-spoken', i === idx));
-    lines[idx]?.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
-    idx += 1;
-    if (idx >= lines.length) {
+    lines.forEach((l, i) => l.classList.toggle('is-spoken', i === declamationIndex));
+    lines[declamationIndex]?.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    declamationIndex += 1;
+    if (declamationIndex >= lines.length) {
       clearInterval(declamationTimer);
       declamationTimer = setTimeout(() => {
         stopDeclamation();
-      }, 2400);
+      }, paceDelay + 400);
     }
   };
 
   highlight();
-  declamationTimer = setInterval(highlight, 2200);
+  declamationTimer = setInterval(highlight, paceDelay);
 }
 
 function getPoemOrnamentKey(poem) {
@@ -774,14 +821,62 @@ sharePoemBtn?.addEventListener('click', async () => {
   shareResetTimer = setTimeout(resetShareButtonLabel, 2400);
 });
 
-nextPoemBtn?.addEventListener('click', () => {
+function stepPoem(delta) {
   const currentIdx = POEMS.findIndex((p) => p.id === activePoemId);
-  const nextPoem = POEMS[(currentIdx + 1) % POEMS.length];
-  if (nextPoem) {
-    populateDialog(nextPoem);
+  if (currentIdx === -1) return;
+  const nextIdx = (currentIdx + delta + POEMS.length) % POEMS.length;
+  const targetPoem = POEMS[nextIdx];
+  if (targetPoem) {
+    populateDialog(targetPoem);
     resetShareButtonLabel();
-    syncPoemHash(nextPoem.id);
-    announce(`Poème suivant : ${nextPoem.title}.`);
+    syncPoemHash(targetPoem.id);
+    announce(`${delta > 0 ? 'Poème suivant' : 'Poème précédent'} : ${targetPoem.title}.`);
+  }
+}
+
+prevPoemBtn?.addEventListener('click', () => stepPoem(-1));
+nextPoemBtn?.addEventListener('click', () => stepPoem(1));
+
+fontDecBtn?.addEventListener('click', () => {
+  if (fontScaleIndex > 0) {
+    fontScaleIndex -= 1;
+    applyPoemFontScale(true);
+  }
+});
+
+fontIncBtn?.addEventListener('click', () => {
+  if (fontScaleIndex < FONT_SCALES.length - 1) {
+    fontScaleIndex += 1;
+    applyPoemFontScale(true);
+  }
+});
+
+declamationPaceSelect?.addEventListener('change', () => {
+  const nextPace = declamationPaceSelect.value;
+  if (!Object.hasOwn(PACE_MS, nextPace)) return;
+  declamationPace = nextPace;
+  try {
+    localStorage.setItem('mireille-declamation-pace', declamationPace);
+  } catch {
+    // Ignore storage restrictions
+  }
+  const paceLabels = { slow: 'Lent', normal: 'Normal', fast: 'Vif' };
+  announce(`Rythme de déclamation : ${paceLabels[declamationPace]}.`);
+  if (declamationTimer) {
+    startDeclamation(Math.max(0, declamationIndex - 1));
+  }
+});
+
+poemDialog?.addEventListener('keydown', (event) => {
+  if (!poemDialog.open) return;
+  const tag = event.target?.tagName;
+  if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    stepPoem(1);
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    stepPoem(-1);
   }
 });
 

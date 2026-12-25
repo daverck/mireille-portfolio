@@ -1087,6 +1087,39 @@
         </button>
       </div>
 
+      <div class="poem-reader-toolbar">
+        <div class="reader-tool-group" role="group" aria-label="Taille du texte">
+          <span class="reader-tool-label" aria-hidden="true">Texte</span>
+          <button
+            type="button"
+            id="poem-font-dec"
+            class="reader-tool-btn"
+            aria-label="Réduire la taille du texte"
+          >
+            A−
+          </button>
+          <button
+            type="button"
+            id="poem-font-inc"
+            class="reader-tool-btn"
+            aria-label="Agrandir la taille du texte"
+          >
+            A+
+          </button>
+        </div>
+
+        <div class="reader-tool-group">
+          <label for="declamation-pace" class="reader-tool-label">Rythme</label>
+          <select id="declamation-pace" class="reader-pace-select">
+            <option value="slow">Lent</option>
+            <option value="normal" selected>Normal</option>
+            <option value="fast">Vif</option>
+          </select>
+        </div>
+
+        <span class="reader-kbd-hint" aria-hidden="true">← / → poèmes</span>
+      </div>
+
       <div class="poem-dialog-body" id="poem-dialog-body"></div>
 
       <div class="poem-dialog-footer">
@@ -1111,8 +1144,11 @@
             </svg>
             <span class="poem-share-label">Partager</span>
           </button>
-          <button type="button" id="poem-next-btn" class="btn btn-ghost">
-            Poème suivant
+          <button type="button" id="poem-prev-btn" class="btn btn-ghost" aria-label="Poème précédent">
+            ← Précédent
+          </button>
+          <button type="button" id="poem-next-btn" class="btn btn-ghost" aria-label="Poème suivant">
+            Suivant →
           </button>
         </div>
       </div>
