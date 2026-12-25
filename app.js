@@ -238,15 +238,18 @@ const poemsGrid = document.getElementById('poems-grid');
 const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
 let currentFilter = 'all';
 
-function renderPoems(filter = 'all') {
+function renderPoems(filter = 'all', animate = false) {
   if (!poemsGrid) return;
   const filtered = filter === 'all' ? POEMS : POEMS.filter((p) => p.theme === filter);
 
   poemsGrid.innerHTML = '';
 
-  for (const poem of filtered) {
+  filtered.forEach((poem, idx) => {
     const li = document.createElement('li');
-    li.className = 'poem-card';
+    li.className = animate ? 'poem-card is-stagger-in' : 'poem-card';
+    if (animate) {
+      li.style.setProperty('--stagger-i', String(Math.min(idx, 10)));
+    }
 
     li.innerHTML = `
       <div>
@@ -268,7 +271,7 @@ function renderPoems(filter = 'all') {
     `;
 
     poemsGrid.appendChild(li);
-  }
+  });
 }
 
 renderPoems('all');
@@ -317,7 +320,7 @@ function selectSoundCloudTrack(index, autoplay = true) {
   }
 }
 
-function renderSoundCloudTracks() {
+function renderSoundCloudTracks(animateFrom = Infinity) {
   if (!tracksList) return;
   const visibleCount = showAllTracks ? SOUNDCLOUD_TRACKS.length : 5;
   tracksList.innerHTML = '';
@@ -325,6 +328,10 @@ function renderSoundCloudTracks() {
   for (let i = 0; i < visibleCount; i += 1) {
     const track = SOUNDCLOUD_TRACKS[i];
     const li = document.createElement('li');
+    if (i >= animateFrom) {
+      li.className = 'is-stagger-in';
+      li.style.setProperty('--stagger-i', String(Math.min(i - animateFrom, 10)));
+    }
     const meta = [track.duration, track.year].filter(Boolean).join(' · ');
     const isCurrent = i === activeTrackIndex;
 
@@ -365,7 +372,7 @@ renderSoundCloudTracks();
 
 tracksToggle?.addEventListener('click', () => {
   showAllTracks = !showAllTracks;
-  renderSoundCloudTracks();
+  renderSoundCloudTracks(showAllTracks ? 5 : Infinity);
   announce(
     showAllTracks
       ? `${SOUNDCLOUD_TRACKS.length} titres SoundCloud affichés.`
@@ -381,7 +388,7 @@ for (const btn of filterButtons) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     }
-    renderPoems(currentFilter);
+    renderPoems(currentFilter, true);
     const count = currentFilter === 'all' ? POEMS.length : POEMS.filter((p) => p.theme === currentFilter).length;
     announce(`${count} texte${count > 1 ? 's' : ''} affiché${count > 1 ? 's' : ''}.`);
   });
