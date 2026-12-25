@@ -1126,8 +1126,8 @@ p {
 
 .book-3d {
   position: relative;
-  inline-size: min(19.5rem, 78vw);
-  aspect-ratio: 3 / 4.25;
+  inline-size: min(18.5rem, 72vw);
+  aspect-ratio: 647 / 1024;
   transform-style: preserve-3d;
   transform: rotateY(-12deg) rotateX(3deg);
   transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1153,9 +1153,10 @@ p {
   position: absolute;
   inset-block: 0;
   inset-inline-start: 0;
-  inline-size: 1.6rem;
-  background: linear-gradient(90deg, #1b1716, #322a27);
-  color: #f3e9dc;
+  inline-size: 1.5rem;
+  background: linear-gradient(90deg, #e5dfd6, #f8f6f2);
+  color: #2b2420;
+  border-inline-end: 1px solid rgba(29, 26, 24, 0.14);
   transform-origin: left center;
   transform: rotateY(-90deg);
   display: grid;
@@ -1166,7 +1167,7 @@ p {
 .book-spine span {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.14em;
   white-space: nowrap;
 }
@@ -1177,8 +1178,9 @@ p {
   block-size: 100%;
   border-radius: 0.2rem 0.75rem 0.75rem 0.2rem;
   overflow: hidden;
-  background: #f5eee4;
-  border: 1px solid color-mix(in oklab, #1d1a18 18%, transparent);
+  background: #ffffff;
+  border: 1px solid color-mix(in oklab, #1d1a18 16%, transparent);
+  box-shadow: inset 8px 0 14px -8px rgba(20, 12, 8, 0.22);
 }
 
 /* Reflet lumineux / effet marque-page sur la couverture au survol ou à l'ouverture */
