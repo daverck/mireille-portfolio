@@ -108,6 +108,7 @@ export const POEMS = [
     date: 'Le blog de Mimi',
     theme: 'resilience',
     themeLabel: 'Résilience',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/la-timide',
     excerpt:
       'Tu vois, ce que tu appelles la timidité, c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
     sourceNote: 'Issu du blog « Le blog de Mimi » (À propos)',
@@ -257,6 +258,7 @@ export const POEMS = [
     date: 'Août 2020',
     theme: 'resilience',
     themeLabel: 'Résilience',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/jexiste-mireille',
     excerpt:
       'J’ai dépassé sur le coloriage de la vie. Entre audace et maîtrise, c’est un peu la crise. Exister, c’est risquer de tout déchirer.',
     sourceNote: 'Transcrit de l’enregistrement SoundCloud « J’existe » (2020)',
@@ -289,6 +291,7 @@ export const POEMS = [
     date: 'Août 2020',
     theme: 'voix',
     themeLabel: 'Mots & Voix',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/les-mots-mireille-bnc1',
     excerpt:
       'En déclamant ces lignes tu t’alignes, tu te courbes, tu rages, tu laisses tout sortir de sa cage… C’est un ange qui danse : les mots.',
     sourceNote: 'Transcrit de l’enregistrement SoundCloud « Les Mots » (2020)',
@@ -343,6 +346,7 @@ export const POEMS = [
     date: 'Novembre 2018',
     theme: 'voix',
     themeLabel: 'Mots & Voix',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/petit-bonhomme',
     excerpt:
       'Mon petit bonhomme, il pense… « Je pense qu’il faut au moins paraître normal. Au moins être dans la norme. »',
     sourceNote: 'Transcrit de l’enregistrement SoundCloud « Petit Bonhomme » (2018)',

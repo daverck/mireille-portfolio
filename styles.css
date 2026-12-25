@@ -1440,6 +1440,29 @@ p {
   font-size: 0.76rem;
 }
 
+.poem-audio-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--poppy-soft);
+  color: var(--poppy);
+  font-weight: 600;
+  font-size: 0.74rem;
+}
+
+.poem-card-badges {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.poem-dialog-controls [hidden] {
+  display: none;
+}
+
 .poem-card h3 {
   font-size: 1.5rem;
   margin-block-end: 0.55rem;

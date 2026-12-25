@@ -251,10 +251,17 @@ function renderPoems(filter = 'all', animate = false) {
       li.style.setProperty('--stagger-i', String(Math.min(idx, 10)));
     }
 
+    const audioTag = poem.soundCloudUrl
+      ? '<span class="poem-audio-badge" title="Version audio disponible">♪ Audio</span>'
+      : '';
+
     li.innerHTML = `
       <div>
         <div class="poem-card-meta">
-          <span class="poem-theme-badge">${poem.themeLabel}</span>
+          <span class="poem-card-badges">
+            <span class="poem-theme-badge">${poem.themeLabel}</span>
+            ${audioTag}
+          </span>
           <span>${poem.date}</span>
         </div>
         <h3>${poem.title}</h3>
@@ -404,6 +411,7 @@ const dialogBody = document.getElementById('poem-dialog-body');
 const dialogSource = document.getElementById('poem-dialog-source');
 const dialogClose = document.getElementById('poem-dialog-close');
 const declamationBtn = document.getElementById('declamation-toggle');
+const listenPoemBtn = document.getElementById('poem-listen-btn');
 const sharePoemBtn = document.getElementById('poem-share-btn');
 const nextPoemBtn = document.getElementById('poem-next-btn');
 
@@ -500,6 +508,13 @@ function populateDialog(poem) {
   if (dialogMeta) dialogMeta.textContent = `${poem.themeLabel} · ${poem.date}`;
   if (dialogTitle) dialogTitle.textContent = poem.title;
   if (dialogSource) dialogSource.textContent = poem.sourceNote;
+  if (listenPoemBtn) {
+    const trackIdx = poem.soundCloudUrl
+      ? SOUNDCLOUD_TRACKS.findIndex((t) => t.url === poem.soundCloudUrl)
+      : -1;
+    listenPoemBtn.hidden = trackIdx === -1;
+    listenPoemBtn.dataset.trackIndex = trackIdx === -1 ? '' : String(trackIdx);
+  }
 
   if (dialogBody) {
     dialogBody.innerHTML = '';
@@ -593,6 +608,19 @@ declamationBtn?.addEventListener('click', () => {
   } else {
     startDeclamation();
   }
+});
+
+listenPoemBtn?.addEventListener('click', async () => {
+  const idx = Number.parseInt(listenPoemBtn.dataset.trackIndex || '', 10);
+  if (Number.isNaN(idx) || idx < 0) return;
+  if (poemDialog) {
+    await closeTopLayer(poemDialog);
+  }
+  selectSoundCloudTrack(idx, true);
+  document.getElementById('voix')?.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
 });
 
 sharePoemBtn?.addEventListener('click', async () => {
