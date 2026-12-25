@@ -39,6 +39,47 @@
     rel="stylesheet"
   >
   <link rel="stylesheet" href="styles.css">
+
+  <!-- Données structurées SEO (Person + Book) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "#mireille-serck",
+          "name": "Mireille Serck",
+          "alternateName": ["Mine de rien", "Do ré mi reille"],
+          "jobTitle": "Poète, slameuse et pair-aidante",
+          "description": "Poète et slameuse, autrice du recueil « Mine de rien : J’existe » (BoD) et animatrice d’ateliers d’écriture créative en pair-aidance à Bruxelles.",
+          "knowsAbout": ["Slam", "Spoken word poetry", "Poésie", "Pair-aidance", "Ateliers d’écriture créative"],
+          "sameAs": [
+            "https://www.facebook.com/profile.php?id=100022769245264",
+            "https://soundcloud.com/user-778922505/tracks",
+            "https://le-blog-de-mimi0.webnode.be/",
+            "https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223"
+          ]
+        },
+        {
+          "@type": "Book",
+          "@id": "#mine-de-rien-jexiste",
+          "name": "Mine de rien : J’existe",
+          "author": { "@id": "#mireille-serck" },
+          "isbn": "978-2-322-64155-0",
+          "bookFormat": "https://schema.org/Paperback",
+          "numberOfPages": 44,
+          "inLanguage": "fr",
+          "datePublished": "2026-04-02",
+          "publisher": {
+            "@type": "Organization",
+            "name": "BoD – Books on Demand"
+          },
+          "image": "assets/recueil-cover-720.jpg",
+          "url": "https://librairie.bod.fr/mine-de-rien-mireille-serck-9782322641550"
+        }
+      ]
+    }
+  </script>
 </head>
 <body>
   <a href="#contenu" class="skip-link visually-hidden">Aller au contenu principal</a>

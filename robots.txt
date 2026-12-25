@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Remplacer l'URL ci-dessous par votre domaine public final une fois en ligne
+# Sitemap: https://votre-domaine.example/sitemap.xml
