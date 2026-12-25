@@ -236,7 +236,18 @@ setInterval(() => {
 // ==========================================================================
 const poemsGrid = document.getElementById('poems-grid');
 const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+const randomPoemBtn = document.getElementById('random-poem-btn');
 let currentFilter = 'all';
+
+randomPoemBtn?.addEventListener('click', () => {
+  if (POEMS.length === 0) return;
+  const pool = POEMS.length > 1 ? POEMS.filter((p) => p.id !== activePoemId) : POEMS;
+  const chosen = pool[Math.floor(Math.random() * pool.length)];
+  if (chosen) {
+    openPoemById(chosen.id, true);
+    announce(`Poème tiré au hasard : ${chosen.title}.`);
+  }
+});
 
 function renderPoems(filter = 'all', animate = false) {
   if (!poemsGrid) return;

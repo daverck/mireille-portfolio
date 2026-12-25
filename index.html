@@ -380,12 +380,20 @@
             </p>
           </div>
 
-          <!-- Filtres thématiques accessibles -->
-          <div class="filter-bar" role="group" aria-label="Filtrer les textes par thème">
-            <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tous (19)</button>
-            <button type="button" class="filter-chip" data-filter="resilience" aria-pressed="false">Résilience</button>
-            <button type="button" class="filter-chip" data-filter="brume" aria-pressed="false">Brume &amp; Lumière</button>
-            <button type="button" class="filter-chip" data-filter="voix" aria-pressed="false">Mots &amp; Voix</button>
+          <!-- Filtres thématiques accessibles + tirage au sort poétique -->
+          <div class="anthology-controls">
+            <div class="filter-bar" role="group" aria-label="Filtrer les textes par thème">
+              <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tous (19)</button>
+              <button type="button" class="filter-chip" data-filter="resilience" aria-pressed="false">Résilience</button>
+              <button type="button" class="filter-chip" data-filter="brume" aria-pressed="false">Brume &amp; Lumière</button>
+              <button type="button" class="filter-chip" data-filter="voix" aria-pressed="false">Mots &amp; Voix</button>
+            </div>
+            <button type="button" id="random-poem-btn" class="random-poem-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              </svg>
+              <span>Poème au hasard</span>
+            </button>
           </div>
         </div>
 
