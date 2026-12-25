@@ -528,7 +528,17 @@ function openPoemById(id) {
 document.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-open-poem]');
   if (!trigger) return;
-  openPoemById(trigger.dataset.openPoem);
+  const poemId = trigger.dataset.openPoem;
+  if (poemId === 'porte-secrete' && trigger.closest('.book-actions')) {
+    const book = document.getElementById('book-3d');
+    if (book) {
+      book.classList.remove('is-opening');
+      void book.offsetWidth;
+      book.classList.add('is-opening');
+      setTimeout(() => book.classList.remove('is-opening'), 950);
+    }
+  }
+  openPoemById(poemId);
 });
 
 dialogClose?.addEventListener('click', () => {
