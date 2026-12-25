@@ -1,0 +1,670 @@
+import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS } from './data/poems.js';
+
+// ==========================================================================
+// 1. Polyfill Popover conditionnel (uniquement si non supporté nativement)
+// ==========================================================================
+if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+  import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+}
+
+const announcer = document.getElementById('live-announcer');
+function announce(message) {
+  if (!announcer) return;
+  announcer.textContent = '';
+  requestAnimationFrame(() => {
+    announcer.textContent = message;
+  });
+}
+
+// ==========================================================================
+// 2. Navigation adaptative (un seul <nav>, mesure dynamique sans breakpoint)
+// ==========================================================================
+const header = document.getElementById('site-header');
+const headerInner = header?.querySelector('.header-inner');
+const siteMenu = document.getElementById('site-menu');
+
+if (header && headerInner && siteMenu) {
+  let lastHeaderWidth = 0;
+
+  function syncNavLayout() {
+    const currentWidth = header.clientWidth;
+    const isCurrentlyWide = header.classList.contains('is-wide');
+
+    // Quand replié, ne remesurer que si la largeur a grandi (évite le layout thrash)
+    if (!isCurrentlyWide && currentWidth <= lastHeaderWidth && lastHeaderWidth !== 0) {
+      return;
+    }
+    lastHeaderWidth = currentWidth;
+
+    const wasOpen = siteMenu.hasAttribute('popover') && siteMenu.matches(':popover-open');
+
+    header.classList.add('is-measuring');
+    header.classList.add('is-wide');
+    siteMenu.removeAttribute('popover');
+
+    const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+
+    if (!fitsInline) {
+      header.classList.remove('is-wide');
+      siteMenu.setAttribute('popover', 'auto');
+      if (wasOpen && typeof siteMenu.showPopover === 'function') {
+        try {
+          siteMenu.showPopover();
+        } catch {
+          // Ignore si le popover ne peut pas encore s'ouvrir
+        }
+      }
+    }
+
+    requestAnimationFrame(() => {
+      header.classList.remove('is-measuring');
+    });
+  }
+
+  const menuButton = header.querySelector('.menu-button');
+  let rafId = 0;
+
+  function scheduleSyncNav() {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(() => {
+      rafId = 0;
+      syncNavLayout();
+    });
+  }
+
+  const ro = new ResizeObserver(scheduleSyncNav);
+  ro.observe(header);
+  ro.observe(siteMenu);
+
+  // Synchroniser aria-expanded sur le bouton Menu lors de l'ouverture/fermeture du popover
+  siteMenu.addEventListener('toggle', (event) => {
+    if (menuButton) {
+      menuButton.setAttribute('aria-expanded', String(event.newState === 'open'));
+    }
+  });
+
+  // Fermer le popover mobile lorsqu'on choisit une ancre
+  siteMenu.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && siteMenu.hasAttribute('popover') && siteMenu.matches(':popover-open')) {
+      siteMenu.hidePopover();
+    }
+  });
+
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      lastHeaderWidth = 0;
+      syncNavLayout();
+    });
+  }
+  syncNavLayout();
+}
+
+// ==========================================================================
+// 3. Scrollspy accessible (aria-current="location")
+// ==========================================================================
+const navLinks = Array.from(document.querySelectorAll('.site-menu a[data-section]'));
+const sections = navLinks
+  .map((link) => document.getElementById(link.dataset.section))
+  .filter(Boolean);
+
+if (sections.length > 0) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const id = entry.target.id;
+        for (const link of navLinks) {
+          if (link.dataset.section === id) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        }
+      }
+    },
+    { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
+  );
+
+  sections.forEach((sec) => sectionObserver.observe(sec));
+}
+
+// ==========================================================================
+// 4. Thème Jour/Nuit (les animations respectent prefers-reduced-motion)
+// ==========================================================================
+const themeToggle = document.getElementById('theme-toggle');
+const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const isMotionPaused = prefersReducedMotion.matches;
+
+// Thème papier (clair) / scène nocturne (sombre)
+const storedTheme = localStorage.getItem('mireille-theme');
+if (storedTheme === 'light' || storedTheme === 'dark') {
+  document.documentElement.dataset.theme = storedTheme;
+}
+
+function getEffectiveTheme() {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === 'light' || explicit === 'dark') return explicit;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function updateThemeButton() {
+  if (!themeToggle) return;
+  const isDark = getEffectiveTheme() === 'dark';
+  const labelSpan = themeToggle.querySelector('.control-label');
+  themeToggle.setAttribute(
+    'aria-label',
+    isDark ? 'Basculer en mode papier clair' : 'Basculer en mode scène nocturne'
+  );
+  if (labelSpan) labelSpan.textContent = isDark ? 'Papier' : 'Nuit';
+}
+
+updateThemeButton();
+
+themeToggle?.addEventListener('click', () => {
+  const next = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem('mireille-theme', next);
+  updateThemeButton();
+  announce(next === 'dark' ? 'Mode scène nocturne activé.' : 'Mode papier clair activé.');
+});
+
+// ==========================================================================
+// 5. Murmures poétiques du héros (rotation douce + pause / suivant)
+// ==========================================================================
+const whisperText = document.getElementById('hero-whisper-text');
+const whisperNext = document.getElementById('whisper-next');
+const whisperToggle = document.getElementById('whisper-toggle');
+let whisperIndex = 0;
+let isWhisperPaused = prefersReducedMotion.matches;
+
+function applyWhisperPauseState() {
+  if (!whisperToggle) return;
+  const label = whisperToggle.querySelector('.whisper-toggle-label');
+  whisperToggle.classList.toggle('is-paused', isWhisperPaused);
+  if (isWhisperPaused) {
+    whisperToggle.setAttribute('aria-label', 'Reprendre le défilement des citations');
+    if (label) label.textContent = 'Lecture';
+  } else {
+    whisperToggle.setAttribute('aria-label', 'Mettre en pause le défilement des citations');
+    if (label) label.textContent = 'Pause';
+  }
+}
+
+applyWhisperPauseState();
+
+function showWhisper(nextIndex, userTriggered = false) {
+  if (!whisperText) return;
+  whisperIndex = (nextIndex + HERO_WHISPERS.length) % HERO_WHISPERS.length;
+
+  if (prefersReducedMotion.matches) {
+    whisperText.textContent = HERO_WHISPERS[whisperIndex];
+    if (userTriggered) announce('Nouveau murmure poétique affiché.');
+    return;
+  }
+
+  whisperText.classList.add('is-fading');
+  setTimeout(() => {
+    whisperText.textContent = HERO_WHISPERS[whisperIndex];
+    whisperText.classList.remove('is-fading');
+    if (userTriggered) announce('Nouveau murmure poétique affiché.');
+  }, 260);
+}
+
+whisperToggle?.addEventListener('click', () => {
+  isWhisperPaused = !isWhisperPaused;
+  applyWhisperPauseState();
+  announce(
+    isWhisperPaused
+      ? 'Défilement des citations mis en pause.'
+      : 'Défilement des citations relancé.'
+  );
+});
+
+whisperNext?.addEventListener('click', () => {
+  showWhisper(whisperIndex + 1, true);
+});
+
+setInterval(() => {
+  if (!isWhisperPaused && !document.hidden) {
+    showWhisper(whisperIndex + 1, false);
+  }
+}, 8500);
+
+// ==========================================================================
+// 6. Florilège de poèmes & filtres thématiques
+// ==========================================================================
+const poemsGrid = document.getElementById('poems-grid');
+const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
+let currentFilter = 'all';
+
+function renderPoems(filter = 'all') {
+  if (!poemsGrid) return;
+  const filtered = filter === 'all' ? POEMS : POEMS.filter((p) => p.theme === filter);
+
+  poemsGrid.innerHTML = '';
+
+  for (const poem of filtered) {
+    const li = document.createElement('li');
+    li.className = 'poem-card';
+
+    li.innerHTML = `
+      <div>
+        <div class="poem-card-meta">
+          <span class="poem-theme-badge">${poem.themeLabel}</span>
+          <span>${poem.date}</span>
+        </div>
+        <h3>${poem.title}</h3>
+        <p class="poem-excerpt">« ${poem.excerpt} »</p>
+      </div>
+      <button type="button" class="poem-open-btn" data-open-poem="${poem.id}">
+        <span>Lire le texte</span>
+        <span class="visually-hidden"> — ${poem.title}</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </button>
+    `;
+
+    poemsGrid.appendChild(li);
+  }
+}
+
+renderPoems('all');
+
+// Catalogue SoundCloud dynamique + lecteur audio intégré & transcription
+const tracksList = document.getElementById('soundcloud-tracks');
+const tracksToggle = document.getElementById('tracks-toggle');
+const playerIframe = document.getElementById('sc-player-iframe');
+const playerTitle = document.getElementById('player-track-title');
+const playerExtLink = document.getElementById('player-external-link');
+const playerTranscriptText = document.getElementById('player-transcript-text');
+const playerTranscriptDetails = document.getElementById('player-transcript-details');
+
+let showAllTracks = false;
+let activeTrackIndex = 0;
+
+function selectSoundCloudTrack(index, autoplay = true) {
+  const track = SOUNDCLOUD_TRACKS[index];
+  if (!track) return;
+  activeTrackIndex = index;
+
+  if (playerTitle) {
+    playerTitle.textContent = `${track.title} — Mireille${track.year ? ` (${track.year})` : ''}`;
+  }
+  if (playerExtLink) {
+    playerExtLink.href = track.url;
+  }
+  if (playerIframe) {
+    const encoded = encodeURIComponent(track.url);
+    playerIframe.title = `Lecteur audio SoundCloud — ${track.title} par Mireille Serck`;
+    playerIframe.src = `https://w.soundcloud.com/player/?url=${encoded}&color=%23c94435&auto_play=${autoplay ? 'true' : 'false'}&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
+  }
+  if (playerTranscriptText && playerTranscriptDetails) {
+    if (track.transcript) {
+      playerTranscriptDetails.hidden = false;
+      playerTranscriptText.textContent = track.transcript;
+    } else {
+      playerTranscriptDetails.hidden = true;
+      playerTranscriptText.textContent = '';
+    }
+  }
+
+  renderSoundCloudTracks();
+  if (autoplay) {
+    announce(`Piste chargée dans le lecteur : ${track.title}.`);
+  }
+}
+
+function renderSoundCloudTracks() {
+  if (!tracksList) return;
+  const visibleCount = showAllTracks ? SOUNDCLOUD_TRACKS.length : 5;
+  tracksList.innerHTML = '';
+
+  for (let i = 0; i < visibleCount; i += 1) {
+    const track = SOUNDCLOUD_TRACKS[i];
+    const li = document.createElement('li');
+    const meta = [track.duration, track.year].filter(Boolean).join(' · ');
+    const isCurrent = i === activeTrackIndex;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `track-btn${isCurrent ? ' is-playing' : ''}`;
+    btn.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+    btn.innerHTML = `
+      <span class="track-play" aria-hidden="true">${isCurrent ? '●' : '▶'}</span>
+      <span class="track-name">${track.title}</span>
+      <span class="track-meta">${meta}</span>
+    `;
+    btn.addEventListener('click', () => {
+      selectSoundCloudTrack(i, true);
+      playerIframe?.scrollIntoView({
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    });
+
+    li.appendChild(btn);
+    tracksList.appendChild(li);
+  }
+
+  if (tracksToggle) {
+    tracksToggle.setAttribute('aria-expanded', String(showAllTracks));
+    tracksToggle.textContent = showAllTracks
+      ? 'Réduire la liste'
+      : `Afficher les ${SOUNDCLOUD_TRACKS.length} titres`;
+  }
+}
+
+// Initialise la transcription de la première piste sans relancer l'iframe en autoplay
+if (playerTranscriptText && SOUNDCLOUD_TRACKS[0]?.transcript) {
+  playerTranscriptText.textContent = SOUNDCLOUD_TRACKS[0].transcript;
+}
+renderSoundCloudTracks();
+
+tracksToggle?.addEventListener('click', () => {
+  showAllTracks = !showAllTracks;
+  renderSoundCloudTracks();
+  announce(
+    showAllTracks
+      ? `${SOUNDCLOUD_TRACKS.length} titres SoundCloud affichés.`
+      : 'Liste réduite aux 5 titres principaux.'
+  );
+});
+
+for (const btn of filterButtons) {
+  btn.addEventListener('click', () => {
+    currentFilter = btn.dataset.filter || 'all';
+    for (const b of filterButtons) {
+      const active = b === btn;
+      b.classList.toggle('is-active', active);
+      b.setAttribute('aria-pressed', String(active));
+    }
+    renderPoems(currentFilter);
+    const count = currentFilter === 'all' ? POEMS.length : POEMS.filter((p) => p.theme === currentFilter).length;
+    announce(`${count} texte${count > 1 ? 's' : ''} affiché${count > 1 ? 's' : ''}.`);
+  });
+}
+
+// ==========================================================================
+// 7. Modale native <dialog> + Top-Layer Exit Fallback + Mode Déclamation
+// ==========================================================================
+const poemDialog = document.getElementById('poem-dialog');
+const dialogMeta = document.getElementById('poem-dialog-meta');
+const dialogTitle = document.getElementById('poem-dialog-title');
+const dialogBody = document.getElementById('poem-dialog-body');
+const dialogSource = document.getElementById('poem-dialog-source');
+const dialogClose = document.getElementById('poem-dialog-close');
+const declamationBtn = document.getElementById('declamation-toggle');
+const nextPoemBtn = document.getElementById('poem-next-btn');
+
+let activePoemId = null;
+let declamationTimer = null;
+
+// Probe fiable pour la transition discrète de display (contournement bug Firefox 1882408)
+let supportsDisplayTransition;
+function canTransitionDisplay() {
+  if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+  if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+    return false;
+  }
+  const probe = document.createElement('div');
+  probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+  document.body.appendChild(probe);
+  getComputedStyle(probe).display;
+  probe.style.display = 'none';
+  supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+  probe.remove();
+  return supportsDisplayTransition;
+}
+
+function supportsTopLayerExit() {
+  return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+}
+
+async function closeTopLayer(dialog) {
+  stopDeclamation();
+  if (!dialog.open) return;
+
+  if (!supportsTopLayerExit()) {
+    dialog.setAttribute('data-closing', '');
+    const animations = dialog.getAnimations({ subtree: true });
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((resolve) => setTimeout(resolve, 1500)),
+      ]);
+    }
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+
+  dialog.close();
+}
+
+function stopDeclamation() {
+  if (declamationTimer) {
+    clearInterval(declamationTimer);
+    declamationTimer = null;
+  }
+  if (dialogBody) {
+    dialogBody.classList.remove('is-declaiming');
+    dialogBody.querySelectorAll('.poem-line').forEach((line) => line.classList.remove('is-spoken'));
+  }
+  if (declamationBtn) {
+    declamationBtn.textContent = 'Mode déclamation';
+  }
+}
+
+function startDeclamation() {
+  if (!dialogBody) return;
+  const lines = Array.from(dialogBody.querySelectorAll('.poem-line'));
+  if (lines.length === 0) return;
+
+  stopDeclamation();
+  dialogBody.classList.add('is-declaiming');
+  if (declamationBtn) {
+    declamationBtn.textContent = 'Arrêter la déclamation';
+  }
+
+  let idx = 0;
+  const highlight = () => {
+    lines.forEach((l, i) => l.classList.toggle('is-spoken', i === idx));
+    lines[idx]?.scrollIntoView({ behavior: prefersReducedMotion.matches ? 'auto' : 'smooth', block: 'nearest' });
+    idx += 1;
+    if (idx >= lines.length) {
+      clearInterval(declamationTimer);
+      declamationTimer = setTimeout(() => {
+        stopDeclamation();
+      }, 2400);
+    }
+  };
+
+  highlight();
+  declamationTimer = setInterval(highlight, 2200);
+}
+
+function populateDialog(poem) {
+  activePoemId = poem.id;
+  stopDeclamation();
+  if (dialogMeta) dialogMeta.textContent = `${poem.themeLabel} · ${poem.date}`;
+  if (dialogTitle) dialogTitle.textContent = poem.title;
+  if (dialogSource) dialogSource.textContent = poem.sourceNote;
+
+  if (dialogBody) {
+    dialogBody.innerHTML = '';
+    for (const stanza of poem.stanzas) {
+      const block = document.createElement('div');
+      block.className = 'poem-stanza';
+      for (const verse of stanza) {
+        const p = document.createElement('p');
+        p.className = 'poem-line';
+        p.textContent = verse;
+        block.appendChild(p);
+      }
+      dialogBody.appendChild(block);
+    }
+    dialogBody.scrollTop = 0;
+  }
+}
+
+function openPoemById(id) {
+  const poem = POEMS.find((p) => p.id === id);
+  if (!poem || !poemDialog) return;
+  populateDialog(poem);
+  if (!poemDialog.open) {
+    poemDialog.showModal();
+  }
+}
+
+document.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-open-poem]');
+  if (!trigger) return;
+  openPoemById(trigger.dataset.openPoem);
+});
+
+dialogClose?.addEventListener('click', () => {
+  if (poemDialog) closeTopLayer(poemDialog);
+});
+
+poemDialog?.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeTopLayer(poemDialog);
+});
+
+poemDialog?.addEventListener('close', () => {
+  stopDeclamation();
+  poemDialog.returnValue = '';
+});
+
+declamationBtn?.addEventListener('click', () => {
+  if (declamationTimer) {
+    stopDeclamation();
+  } else {
+    startDeclamation();
+  }
+});
+
+nextPoemBtn?.addEventListener('click', () => {
+  const currentIdx = POEMS.findIndex((p) => p.id === activePoemId);
+  const nextPoem = POEMS[(currentIdx + 1) % POEMS.length];
+  if (nextPoem) {
+    populateDialog(nextPoem);
+    announce(`Poème suivant : ${nextPoem.title}.`);
+  }
+});
+
+// Fallback light-dismiss closedby="any" pour navigateurs sans HTMLDialogElement.prototype.closedBy (Safari)
+if (poemDialog && !('closedBy' in HTMLDialogElement.prototype)) {
+  const isOutside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  poemDialog.addEventListener('pointerdown', (e) => {
+    pressedOutside = isOutside(e, poemDialog);
+  });
+  poemDialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutside(e, poemDialog)) {
+      closeTopLayer(poemDialog);
+    }
+  });
+}
+
+// ==========================================================================
+// 8. Fallback IntersectionObserver pour les animations au scroll
+//    (uniquement si scroll-driven animations non supportées + no-preference)
+// ==========================================================================
+const supportsScrollDriven = CSS.supports('(animation-timeline: view()) and (animation-range: entry)');
+if (!supportsScrollDriven && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const revealTargets = document.querySelectorAll('.reveal-up');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('io-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.12 }
+  );
+
+  revealTargets.forEach((el) => {
+    el.classList.add('io-pending');
+    io.observe(el);
+  });
+}
+
+// ==========================================================================
+// 9. Effet perspective subtil sur le recueil 3D (souris uniquement)
+// ==========================================================================
+const book3d = document.getElementById('book-3d');
+if (book3d && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+  book3d.addEventListener('pointermove', (e) => {
+    if (isMotionPaused || e.pointerType === 'touch') return;
+    const rect = book3d.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    const rotY = -10 + x * 18;
+    const rotX = 2 - y * 12;
+    book3d.style.transform = `rotateY(${rotY.toFixed(1)}deg) rotateX(${rotX.toFixed(1)}deg) translateY(-6px)`;
+  });
+
+  book3d.addEventListener('pointerleave', () => {
+    book3d.style.transform = '';
+  });
+}
+
+// ==========================================================================
+// 10. Compositeur de message contact (copie presse-papiers + lien Messenger)
+// ==========================================================================
+const contactForm = document.getElementById('contact-form');
+const feedbackBox = document.getElementById('form-feedback');
+const feedbackText = document.getElementById('form-feedback-text');
+
+contactForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const nameInput = document.getElementById('sender-name');
+  const topicSelect = document.getElementById('sender-topic');
+  const msgInput = document.getElementById('sender-message');
+
+  const name = nameInput?.value.trim() || '';
+  const topic = topicSelect?.value || '';
+  const msg = msgInput?.value.trim() || '';
+
+  nameInput?.setAttribute('aria-invalid', String(!name));
+  msgInput?.setAttribute('aria-invalid', String(!msg));
+
+  if (!name || !msg) {
+    if (!name) nameInput?.focus();
+    else msgInput?.focus();
+    if (feedbackBox && feedbackText) {
+      feedbackBox.hidden = false;
+      feedbackText.textContent = 'Merci d’indiquer votre nom ainsi que votre message avant de le préparer.';
+    }
+    announce('Veuillez remplir votre nom et votre message.');
+    return;
+  }
+
+  const formatted = `Bonjour Mireille,\n\nObjet : ${topic}\n\n${msg}\n\nBien à vous,\n${name}`;
+
+  let copied = false;
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(formatted);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+
+  if (feedbackBox && feedbackText) {
+    feedbackBox.hidden = false;
+    feedbackText.textContent = copied
+      ? 'Votre message a été copié dans le presse-papiers ! Il ne vous reste plus qu’à ouvrir la page « Mine de rien » et le coller dans Messenger.'
+      : `Message prêt à envoyer : « ${topic} » — ouvrez la page « Mine de rien » pour contacter Mireille sur Messenger.`;
+  }
+  announce(copied ? 'Message copié dans le presse-papiers.' : 'Message prêt à envoyer.');
+});
