@@ -1110,6 +1110,10 @@ p {
   gap: 0.55rem;
 }
 
+.editorial-vignette-ateliers {
+  margin-block: 1.25rem 1.65rem;
+}
+
 .editorial-vignette-img {
   inline-size: 100%;
   block-size: auto;
