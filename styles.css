@@ -757,6 +757,29 @@ p {
   .mist-layer-b {
     animation: mist-drift-b 30s ease-in-out infinite;
   }
+
+  /* Parallaxe douce sur le coquelicot & la brume au scroll */
+  @supports ((animation-timeline: scroll()) and (animation-range: entry)) {
+    @keyframes hero-poppy-parallax {
+      from {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      to {
+        transform: translate3d(0, 14%, 0) scale(1.06);
+      }
+    }
+
+    .hero {
+      view-timeline: --hero-tl block;
+    }
+
+    .hero-artwork {
+      transform-origin: center top;
+      animation: hero-poppy-parallax auto linear both;
+      animation-timeline: --hero-tl;
+      animation-range: exit 0% exit 100%;
+    }
+  }
 }
 
 .hero-grid {
