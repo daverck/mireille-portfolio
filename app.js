@@ -237,7 +237,32 @@ setInterval(() => {
 const poemsGrid = document.getElementById('poems-grid');
 const filterButtons = Array.from(document.querySelectorAll('.filter-chip'));
 const randomPoemBtn = document.getElementById('random-poem-btn');
+const poemSearchInput = document.getElementById('poem-search');
+const poemsEmpty = document.getElementById('poems-empty');
+const poemsEmptyText = document.getElementById('poems-empty-text');
+const poemsResetBtn = document.getElementById('poems-reset-btn');
 let currentFilter = 'all';
+let currentQuery = '';
+let searchAnnounceTimer = null;
+
+function normalizeText(str) {
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function getFilteredPoems(filter = currentFilter, query = currentQuery) {
+  const byTheme = filter === 'all' ? POEMS : POEMS.filter((p) => p.theme === filter);
+  const q = normalizeText(query.trim());
+  if (!q) return byTheme;
+  return byTheme.filter((p) => {
+    const haystack = normalizeText(
+      [p.title, p.subtitle, p.excerpt, p.themeLabel, ...p.stanzas.flat()].join(' ')
+    );
+    return haystack.includes(q);
+  });
+}
 
 randomPoemBtn?.addEventListener('click', () => {
   if (POEMS.length === 0) return;
@@ -249,11 +274,22 @@ randomPoemBtn?.addEventListener('click', () => {
   }
 });
 
-function renderPoems(filter = 'all', animate = false) {
+function renderPoems(filter = currentFilter, animate = false, query = currentQuery) {
   if (!poemsGrid) return;
-  const filtered = filter === 'all' ? POEMS : POEMS.filter((p) => p.theme === filter);
+  const filtered = getFilteredPoems(filter, query);
 
   poemsGrid.innerHTML = '';
+
+  if (poemsEmpty && poemsEmptyText) {
+    if (filtered.length === 0) {
+      poemsEmpty.hidden = false;
+      poemsEmptyText.textContent = query.trim()
+        ? `Aucun texte ne correspond à « ${query.trim()} » dans cette catégorie.`
+        : 'Aucun texte dans cette catégorie.';
+    } else {
+      poemsEmpty.hidden = true;
+    }
+  }
 
   filtered.forEach((poem, idx) => {
     const li = document.createElement('li');
@@ -406,11 +442,35 @@ for (const btn of filterButtons) {
       b.classList.toggle('is-active', active);
       b.setAttribute('aria-pressed', String(active));
     }
-    renderPoems(currentFilter, true);
-    const count = currentFilter === 'all' ? POEMS.length : POEMS.filter((p) => p.theme === currentFilter).length;
+    renderPoems(currentFilter, true, currentQuery);
+    const count = getFilteredPoems(currentFilter, currentQuery).length;
     announce(`${count} texte${count > 1 ? 's' : ''} affiché${count > 1 ? 's' : ''}.`);
   });
 }
+
+poemSearchInput?.addEventListener('input', () => {
+  currentQuery = poemSearchInput.value;
+  renderPoems(currentFilter, false, currentQuery);
+  if (searchAnnounceTimer) clearTimeout(searchAnnounceTimer);
+  searchAnnounceTimer = setTimeout(() => {
+    const count = getFilteredPoems(currentFilter, currentQuery).length;
+    announce(`${count} texte${count > 1 ? 's' : ''} trouvé${count > 1 ? 's' : ''}.`);
+  }, 350);
+});
+
+poemsResetBtn?.addEventListener('click', () => {
+  currentFilter = 'all';
+  currentQuery = '';
+  if (poemSearchInput) poemSearchInput.value = '';
+  for (const b of filterButtons) {
+    const isAll = b.dataset.filter === 'all';
+    b.classList.toggle('is-active', isAll);
+    b.setAttribute('aria-pressed', String(isAll));
+  }
+  renderPoems('all', true, '');
+  announce(`Tous les ${POEMS.length} textes sont affichés.`);
+  poemSearchInput?.focus();
+});
 
 // ==========================================================================
 // 7. Modale native <dialog> + Top-Layer Exit Fallback + Mode Déclamation

@@ -1364,6 +1364,62 @@ p {
   gap: 0.65rem;
 }
 
+.poem-search-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 15rem;
+  max-inline-size: 21rem;
+}
+
+.poem-search-icon {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  color: var(--ink-subtle);
+  pointer-events: none;
+}
+
+.poem-search-input {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0.45rem 0.9rem 0.45rem 2.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.88rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.poem-search-input::placeholder {
+  color: var(--ink-subtle);
+}
+
+.poem-search-input:focus {
+  border-color: var(--poppy);
+}
+
+.poems-empty {
+  margin-block-start: 1.5rem;
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-card);
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.poems-empty[hidden] {
+  display: none;
+}
+
+.poems-empty p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;

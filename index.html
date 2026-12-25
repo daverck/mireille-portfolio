@@ -380,8 +380,22 @@
             </p>
           </div>
 
-          <!-- Filtres thématiques accessibles + tirage au sort poétique -->
+          <!-- Filtres thématiques accessibles + recherche + tirage au sort poétique -->
           <div class="anthology-controls">
+            <div class="poem-search-wrap">
+              <label for="poem-search" class="visually-hidden">Rechercher un poème par mot-clé</label>
+              <svg class="poem-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="poem-search"
+                type="search"
+                class="poem-search-input"
+                placeholder="Mot-clé (coquelicot, brouillard, liberté…)"
+                autocomplete="off"
+              >
+            </div>
             <div class="filter-bar" role="group" aria-label="Filtrer les textes par thème">
               <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tous (19)</button>
               <button type="button" class="filter-chip" data-filter="resilience" aria-pressed="false">Résilience</button>
@@ -400,6 +414,11 @@
         <ul class="poems-grid" id="poems-grid" role="list">
           <!-- Peuplé dynamiquement depuis data/poems.js avec fallback noscript -->
         </ul>
+
+        <div id="poems-empty" class="poems-empty" hidden>
+          <p id="poems-empty-text"></p>
+          <button type="button" id="poems-reset-btn" class="btn btn-secondary">Afficher tous les textes</button>
+        </div>
 
         <noscript>
           <p class="noscript-note">
