@@ -1491,6 +1491,54 @@ p {
   );
 }
 
+/* Pétales de coquelicot & poussières dorées flottant très lentement dans le halo de scène */
+.stage-motes {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mote-drift {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 0;
+    }
+    18% {
+      opacity: 0.55;
+    }
+    80% {
+      opacity: 0.35;
+    }
+    100% {
+      transform: translate3d(36px, -210px, 0) rotate(55deg);
+      opacity: 0;
+    }
+  }
+
+  .stage-motes {
+    display: block;
+  }
+
+  .stage-motes span {
+    position: absolute;
+    border-radius: 60% 40% 55% 45%;
+    background: radial-gradient(circle, var(--stage-accent) 0%, transparent 72%);
+    opacity: 0;
+    animation: mote-drift 19s ease-in-out infinite;
+  }
+
+  .stage-motes span:nth-child(1) { inline-size: 7px; block-size: 7px; inset-inline-start: 14%; inset-block-start: 68%; animation-duration: 21s; animation-delay: 0s; }
+  .stage-motes span:nth-child(2) { inline-size: 11px; block-size: 8px; inset-inline-start: 31%; inset-block-start: 84%; background: radial-gradient(circle, var(--stage-poppy) 0%, transparent 75%); animation-duration: 24s; animation-delay: -6s; }
+  .stage-motes span:nth-child(3) { inline-size: 5px; block-size: 5px; inset-inline-start: 52%; inset-block-start: 74%; animation-duration: 18s; animation-delay: -11s; }
+  .stage-motes span:nth-child(4) { inline-size: 9px; block-size: 7px; inset-inline-start: 69%; inset-block-start: 88%; background: radial-gradient(circle, var(--stage-poppy) 0%, transparent 75%); animation-duration: 26s; animation-delay: -3s; }
+  .stage-motes span:nth-child(5) { inline-size: 6px; block-size: 6px; inset-inline-start: 83%; inset-block-start: 62%; animation-duration: 20s; animation-delay: -14s; }
+  .stage-motes span:nth-child(6) { inline-size: 8px; block-size: 6px; inset-inline-start: 76%; inset-block-start: 42%; animation-duration: 23s; animation-delay: -9s; }
+  .stage-motes span:nth-child(7) { inline-size: 6px; block-size: 6px; inset-inline-start: 22%; inset-block-start: 44%; animation-duration: 25s; animation-delay: -16s; }
+}
+
 .stage-content {
   position: relative;
   z-index: 2;
