@@ -1123,6 +1123,39 @@ p {
   aspect-ratio: 798 / 583;
 }
 
+/* Filet botanique aquarelle dans l'anthologie (#textes) */
+.anthology-divider {
+  display: flex;
+  justify-content: center;
+  margin-block: -0.5rem 2rem;
+}
+
+.anthology-divider-img {
+  display: block;
+  inline-size: min(21rem, 78vw);
+  block-size: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+:root[data-theme="dark"] .anthology-divider-img {
+  mix-blend-mode: normal;
+  border-radius: 999px;
+  padding: 0.2rem 1rem;
+  background: #f6f1e8;
+  opacity: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .anthology-divider-img {
+    mix-blend-mode: normal;
+    border-radius: 999px;
+    padding: 0.2rem 1rem;
+    background: #f6f1e8;
+    opacity: 0.88;
+  }
+}
+
 .editorial-vignette-img {
   inline-size: 100%;
   block-size: auto;
@@ -2775,6 +2808,7 @@ dialog::backdrop {
   .stage-motes,
   .stage-gallery,
   .editorial-vignette,
+  .anthology-divider,
   .soundwave,
   .embedded-player-card,
   .stage-card-actions,
