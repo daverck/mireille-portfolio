@@ -1114,6 +1114,15 @@ p {
   margin-block: 1.25rem 1.65rem;
 }
 
+.editorial-vignette-contact {
+  margin: 0 auto 1rem;
+  max-inline-size: 16.5rem;
+}
+
+.editorial-vignette-contact-img {
+  aspect-ratio: 798 / 583;
+}
+
 .editorial-vignette-img {
   inline-size: 100%;
   block-size: auto;
