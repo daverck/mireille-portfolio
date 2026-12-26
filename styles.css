@@ -2407,6 +2407,39 @@ p {
   padding-block: 2.5rem;
 }
 
+/* Cul-de-lampe littéraire en pied de page */
+.footer-colophon {
+  display: flex;
+  justify-content: center;
+  margin-block-end: 1.4rem;
+}
+
+.footer-colophon-img {
+  display: block;
+  inline-size: min(9.5rem, 42vw);
+  block-size: auto;
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+:root[data-theme="dark"] .footer-colophon-img {
+  mix-blend-mode: normal;
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.6rem;
+  background: #f6f1e8;
+  opacity: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .footer-colophon-img {
+    mix-blend-mode: normal;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.6rem;
+    background: #f6f1e8;
+    opacity: 0.88;
+  }
+}
+
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -2809,6 +2842,7 @@ dialog::backdrop {
   .stage-gallery,
   .editorial-vignette,
   .anthology-divider,
+  .footer-colophon,
   .soundwave,
   .embedded-player-card,
   .stage-card-actions,
