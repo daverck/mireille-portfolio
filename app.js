@@ -620,7 +620,24 @@ function startDeclamation(startAt = 0) {
   declamationTimer = setInterval(highlight, paceDelay);
 }
 
+const CUSTOM_POEM_ORNAMENTS = new Set([
+  'porte-secrete',
+  'tel-un-volcan',
+  'langage-allie',
+  'nuit-vers-jour',
+  'les-declics',
+  'effet-papillon',
+  'jexiste-slam',
+  'les-mots-slam',
+  'poesie-magique',
+  'trop-cest-trop',
+  'kaleidoscope',
+]);
+
 function getPoemOrnamentKey(poem) {
+  if (CUSTOM_POEM_ORNAMENTS.has(poem.id)) {
+    return poem.id;
+  }
   const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
   if (/(flamme|lumiere|soleil|envol|etincelle)/.test(haystack)) {
     return 'lumiere';
