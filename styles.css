@@ -2754,6 +2754,38 @@ dialog::backdrop {
   --poem-font-scale: 1;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes poem-turn-next {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes poem-turn-prev {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .poem-dialog-body.is-turning-next {
+    animation: poem-turn-next 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .poem-dialog-body.is-turning-prev {
+    animation: poem-turn-prev 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
 .poem-ornament {
   display: flex;
   justify-content: center;
