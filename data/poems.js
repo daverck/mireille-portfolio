@@ -3,6 +3,130 @@
 
 export const POEMS = [
   {
+    id: 'lobscurite-est-rentre',
+    title: 'L’obscurité est rentré',
+    subtitle: 'Prendre le temps par la main',
+    date: 'Décembre 2026',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/mireille-demain',
+    rcfEpisodeId: '740038',
+    excerpt:
+      'Respiration. Expiration. Je laisse couler les idées, je suis plus forte, je suis plus qu’une continuité du passé. Je veux dresser demain, le rebâtir.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 17 décembre 2026',
+    stanzas: [
+      [
+        'L’obscurité est entrée en ce début de soirée.',
+        'Le vent souffle sur une feuille morte.',
+        'Elle tombe, s’envole, le tout l’emporte.',
+        'A-t-elle un moment résisté ou s’est-elle simplement laissé aller ?',
+      ],
+      [
+        'La feuille, l’homme, tout se transforme, échange, prend différentes formes.',
+        'J’erre souvent entre la réalité et un monde que j’aime imaginer.',
+        'Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille.',
+      ],
+      [
+        'Il y a toi, temps, qui engloutis tout ce qui passe :',
+        'parfois je te vois comme un ami, parfois comme un rapace.',
+        'Respiration. Expiration.',
+      ],
+      [
+        'Je laisse couler les idées, je suis plus forte,',
+        'je suis plus qu’une continuité du passé.',
+        'Je veux prendre le temps par la main et ne pas se détruire.',
+        'Je veux dresser demain, le rebâtir.',
+      ],
+    ],
+  },
+  {
+    id: 'jaime-le-soleil',
+    title: 'J’aime le soleil',
+    subtitle: 'Un chemin de moi intérieur vers un moi extérieur',
+    date: 'Décembre 2026',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/jaime-le-soleil-bnc-final',
+    rcfEpisodeId: '740036',
+    excerpt:
+      'Même derrière les nuages, il est là quelque part au fond de moi… Un chemin de moi intérieur qui me prépare vers un moi extérieur.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 3 décembre 2026',
+    stanzas: [
+      [
+        'Je vais d’une saison à l’autre, je cherche le soleil.',
+        'Je sais que ses rayons me repénétreront un jour ou l’autre.',
+        'Il repointe son nez déjà de temps en temps,',
+        'et même derrière les nuages, il est là quelque part au fond de moi.',
+      ],
+      [
+        'J’aime, j’aime la chaleur.',
+        'J’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui',
+        'et s’enterre sous terre là où le sol en a besoin.',
+        'J’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles.',
+      ],
+      [
+        'J’aime les regards des gens souriants, bienveillants.',
+        'J’aime les gestes précis d’affection dont je suis la cible,',
+        'et je vais là où les portes s’ouvrent, s’entrouvrent —',
+        'et même parfois j’entre là où les portes étaient fermées.',
+      ],
+      [
+        'Je m’aventure, j’avance d’un pas décidé.',
+        'Je m’aime, j’ai décidé de croire en l’amour,',
+        'et même s’il n’est pas parfait, j’y crois.',
+        'Je crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur.',
+      ],
+      [
+        'Je crois en la coquille, image de mon être,',
+        'de mes intentions qui se réalisent au fond du fond, dans le silence :',
+        'un chemin de moi intérieur qui me prépare vers un moi extérieur.',
+      ],
+    ],
+  },
+  {
+    id: 'imagine',
+    title: 'Imagine',
+    subtitle: 'La poésie sans un brin de lumière',
+    date: 'Novembre 2026',
+    theme: 'voix',
+    themeLabel: 'Mots & Voix',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/imagine-mireille',
+    rcfEpisodeId: '724183',
+    excerpt:
+      'Imagine-nous, grains de sable dans l’univers. Imagine la poésie sans un brin de lumière. Imagine-toi.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 5 novembre 2026',
+    stanzas: [
+      [
+        'Imagine une brise d’été.',
+        'Souviens-toi du dernier baiser échangé.',
+        'Imagine la douce caresse de l’écume sur l’océan.',
+        'Imagine ces gestes déposés tendrement.',
+      ],
+      [
+        'Imagine la bête à bon Dieu, si petite soit-elle.',
+        'Imagine un ange sans ses ailes.',
+        'Imagine le pouvoir des vœux.',
+        'Imagine la porte qui ouvre les cieux.',
+      ],
+      [
+        'Imagine le domino responsable de nombreuses chutes.',
+        'Imagine aussi la guerre qui débute.',
+        'Imagine la touche de la cerise sur le gâteau.',
+        'Imagine le vase qui déborde à cause de la goutte d’eau.',
+      ],
+      [
+        'Imagine-nous, grains de sable dans l’univers.',
+        'Imagine la poésie sans un brin de lumière.',
+        'Imagine-toi.',
+      ],
+      [
+        'Imagine une brise d’été et souviens-toi du dernier baiser échangé.',
+        'Imagine la douce caresse de l’écume sur l’océan,',
+        'imagine ces gestes déposés tendrement.',
+      ],
+    ],
+  },
+  {
     id: 'j-aide-la-chance',
     title: 'J’aide la chance',
     subtitle: 'Allumer une bougie sur ses ténèbres',
@@ -96,6 +220,37 @@ export const POEMS = [
         'puis je détends mon regard : bienveillance envers nos lacunes, nos tracas, nos attentions fêlées.',
         'Je suis un miracle, tu es un miracle. Soyons tendres.',
         'L’instant présent est à construire, sans attendre.',
+      ],
+    ],
+  },
+  {
+    id: 'linstant-present',
+    title: 'L’instant présent',
+    subtitle: 'Vivant comme jamais, puissant et insignifiant',
+    date: 'Septembre 2026',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/instant-present',
+    rcfEpisodeId: '715224',
+    excerpt:
+      'Sans faire de bruit, tu es arrivé… En cette seconde précise, vivant comme jamais, puissant et insignifiant. L’instant présent. Merci d’être là.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 24 septembre 2026',
+    stanzas: [
+      [
+        'Je t’ai oublié quelque part.',
+        'Sans faire de bruit, tu es arrivé.',
+      ],
+      [
+        'J’ai oublié de te sentir.',
+        'J’ai oublié de t’entendre.',
+        'Je n’ai pas pensé te regarder.',
+        'Je ne t’ai pas assez bien goûté.',
+      ],
+      [
+        'Et toi, tu es là.',
+        'En cette seconde précise, vivant comme jamais,',
+        'puissant et insignifiant.',
+        'L’instant présent. Merci d’être là. Merci d’être là.',
       ],
     ],
   },
