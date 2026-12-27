@@ -1902,6 +1902,27 @@ p {
   margin-block-start: 0;
 }
 
+.player-header-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.15rem;
+}
+
+.stage-link-rss {
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--stage-accent) 42%, transparent);
+  background: color-mix(in oklab, var(--stage-accent) 12%, transparent);
+  font-size: 0.86rem;
+}
+
+.stage-link-rss:hover {
+  text-decoration: none;
+  border-color: var(--stage-accent);
+  background: color-mix(in oklab, var(--stage-accent) 22%, transparent);
+}
+
 .player-frame-wrap {
   border-radius: var(--radius-sm);
   overflow: hidden;
