@@ -1118,18 +1118,24 @@ p {
 :root[data-theme="dark"] .pillar-art-img {
   mix-blend-mode: normal;
   border-radius: var(--radius-sm);
-  padding: 0.2rem 0.35rem;
-  background: #f6f1e8;
-  opacity: 0.9;
+  padding: 0.22rem 0.38rem;
+  background: #eae0d2;
+  border: 1px solid rgba(226, 198, 158, 0.28);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.65);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
+  opacity: 0.94;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pillar-art-img {
     mix-blend-mode: normal;
     border-radius: var(--radius-sm);
-    padding: 0.2rem 0.35rem;
-    background: #f6f1e8;
-    opacity: 0.9;
+    padding: 0.22rem 0.38rem;
+    background: #eae0d2;
+    border: 1px solid rgba(226, 198, 158, 0.28);
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.65);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    opacity: 0.94;
   }
 }
 
@@ -1176,15 +1182,17 @@ p {
 
 :root[data-theme="dark"] .editorial-vignette-img {
   mix-blend-mode: normal;
-  border: 1px solid var(--border);
-  filter: brightness(0.92) contrast(1.03);
+  border: 1px solid rgba(226, 198, 158, 0.26);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .editorial-vignette-img {
     mix-blend-mode: normal;
-    border: 1px solid var(--border);
-    filter: brightness(0.92) contrast(1.03);
+    border: 1px solid rgba(226, 198, 158, 0.26);
+    box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
   }
 }
 
@@ -1675,18 +1683,24 @@ p {
 :root[data-theme="dark"] .poem-card-art-img {
   mix-blend-mode: normal;
   border-radius: var(--radius-sm);
-  padding: 0.25rem 0.55rem;
-  background: #f6f1e8;
-  opacity: 0.9;
+  padding: 0.28rem 0.6rem;
+  background: #eae0d2;
+  border: 1px solid rgba(226, 198, 158, 0.28);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
+  opacity: 0.94;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .poem-card-art-img {
     mix-blend-mode: normal;
     border-radius: var(--radius-sm);
-    padding: 0.25rem 0.55rem;
-    background: #f6f1e8;
-    opacity: 0.9;
+    padding: 0.28rem 0.6rem;
+    background: #eae0d2;
+    border: 1px solid rgba(226, 198, 158, 0.28);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    opacity: 0.94;
   }
 }
 
@@ -2480,18 +2494,24 @@ p {
 :root[data-theme="dark"] .footer-colophon-img {
   mix-blend-mode: normal;
   border-radius: var(--radius-sm);
-  padding: 0.25rem 0.6rem;
-  background: #f6f1e8;
-  opacity: 0.88;
+  padding: 0.28rem 0.65rem;
+  background: #eae0d2;
+  border: 1px solid rgba(226, 198, 158, 0.26);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
+  opacity: 0.92;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .footer-colophon-img {
     mix-blend-mode: normal;
     border-radius: var(--radius-sm);
-    padding: 0.25rem 0.6rem;
-    background: #f6f1e8;
-    opacity: 0.88;
+    padding: 0.28rem 0.65rem;
+    background: #eae0d2;
+    border: 1px solid rgba(226, 198, 158, 0.26);
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    opacity: 0.92;
   }
 }
 
@@ -2806,18 +2826,24 @@ dialog::backdrop {
 :root[data-theme="dark"] .poem-ornament-img {
   mix-blend-mode: normal;
   border-radius: var(--radius-sm);
-  padding: 0.25rem 0.65rem;
-  background: #f6f1e8;
-  opacity: 0.9;
+  padding: 0.28rem 0.7rem;
+  background: #eae0d2;
+  border: 1px solid rgba(226, 198, 158, 0.28);
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.72);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
+  opacity: 0.94;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .poem-ornament-img {
     mix-blend-mode: normal;
     border-radius: var(--radius-sm);
-    padding: 0.25rem 0.65rem;
-    background: #f6f1e8;
-    opacity: 0.9;
+    padding: 0.28rem 0.7rem;
+    background: #eae0d2;
+    border: 1px solid rgba(226, 198, 158, 0.28);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.72);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    opacity: 0.94;
   }
 }
 
