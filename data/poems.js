@@ -3,6 +3,37 @@
 
 export const POEMS = [
   {
+    id: 'langage-allie',
+    title: 'Le langage comme allié',
+    subtitle: 'Faire écho dans le brouillard',
+    date: 'Septembre 2026',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    excerpt:
+      'L’espace est un brouillard, j’ai le langage comme allié… j’avance jusqu’à percevoir le beau, l’unique dans ton regard fatigué.',
+    sourceNote: 'Page « Mine de rien », 25 septembre 2026',
+    stanzas: [
+      [
+        'Envie de partager, rien que des petits mots…',
+        'Peut-être pour, ensemble, s’alléger… faire écho.',
+        'Adaptation, se présenter, se préserver. Comment ?',
+      ],
+      [
+        'Différentes facettes m’animent.',
+        'Je cherche ce qui m’aligne.',
+        'Ma mémoire me fait défaut, je perçois quelque part au fond de moi le temps défiler.',
+        'Comme une mélodie qui berce ou renverse.',
+      ],
+      [
+        'Je ne me souviens plus d’hier et de son soleil.',
+        'Il y a encore des fleurs qui se montrent au ciel.',
+        'Rien n’est jamais pareil.',
+        'L’espace est un brouillard, j’ai le langage comme allié.',
+        '… J’avance jusqu’à percevoir le beau, l’unique dans ton regard fatigué.',
+      ],
+    ],
+  },
+  {
     id: 'porte-secrete',
     title: 'Porte secrète',
     subtitle: 'Manifeste de slam & pair-aidance',
@@ -70,6 +101,35 @@ export const POEMS = [
     ],
   },
   {
+    id: 'nuit-vers-jour',
+    title: 'De la nuit vers le jour',
+    subtitle: 'La porte du cœur',
+    date: 'Août 2025',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    excerpt:
+      'Je réfléchis trop. Je fléchis une fois, puis à nouveau. Ma flèche cible le lendemain… avec ceux qui me tiennent la main.',
+    sourceNote: 'Page « Mine de rien », 2 août 2025',
+    stanzas: [
+      [
+        'Je réfléchis trop.',
+        'Je fléchis une fois, puis à nouveau.',
+        'Ma flèche cible le lendemain…',
+      ],
+      [
+        'Avec ceux qui me tiennent la main.',
+        'Pour aller de la nuit vers le jour,',
+        'D’un cœur à cœur… Je cherche le bonheur.',
+      ],
+      [
+        'Je vois, je perçois un chemin, un train. Une connexion.',
+        'Je te parle de la chance de l’amitié,',
+        'Des étoiles qui aiment t’animer.',
+        'De la porte de ton cœur par laquelle tu me laisses entrer.',
+      ],
+    ],
+  },
+  {
     id: 'coquelicot-fragile',
     title: 'Fragile et forte comme la vie',
     subtitle: 'Ouvrir fragile',
@@ -98,99 +158,6 @@ export const POEMS = [
         'Je suis forte comme ce Coquelicot,',
         'Je m’en sors, chiffonné, mais j’existe.',
         'Je suis résiliente, fragile et forte comme la vie.',
-      ],
-    ],
-  },
-  {
-    id: 'tel-un-volcan',
-    title: 'Tel un volcan',
-    subtitle: 'Il y a l’être et le paraître…',
-    date: 'Archives poétiques',
-    theme: 'resilience',
-    themeLabel: 'Résilience',
-    soundCloudUrl: 'https://soundcloud.com/user-778922505/la-timide',
-    excerpt:
-      'Tu vois, ce que tu appelles la timidité, c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
-    sourceNote: 'Archives poétiques — Mine de rien',
-    stanzas: [
-      [
-        'Qu’est-ce qui la tracasse ? Qu’est-ce qu’elle cache ?',
-        'Un peu de gentillesse ça passe… trop ça lasse !',
-        'Petite, j’étais normale. Je suis née comme ça.',
-        'J’étais pathologiquement normale.',
-      ],
-      [
-        'Je me suis soignée, vite rattrapée…',
-        'Le volcan de folie a explosé aux yeux de tous.',
-        'Depuis mon corps s’entortille, mais ma tête donne raison à mon corps qui n’est pas toujours sage…',
-        'Il voudrait s’exprimer, s’affirmer ! Sortir de sa cage !',
-      ],
-      [
-        'Trop d’expression ça passe… Trop de pression ça casse…',
-        'Tu vois, ce que tu appelles la timidité,',
-        'c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
-        'Volcan, tu exploses à nouveau, je sens ta pression, tu me bouleverses…',
-        'Tu vomis mon paraître sous le regard critique des gens qui m’appellent « la timide ».',
-      ],
-    ],
-  },
-  {
-    id: 'langage-allie',
-    title: 'Le langage comme allié',
-    subtitle: 'Faire écho dans le brouillard',
-    date: 'Septembre 2026',
-    theme: 'brume',
-    themeLabel: 'Brume & Lumière',
-    excerpt:
-      'L’espace est un brouillard, j’ai le langage comme allié… j’avance jusqu’à percevoir le beau, l’unique dans ton regard fatigué.',
-    sourceNote: 'Page « Mine de rien », 25 septembre 2026',
-    stanzas: [
-      [
-        'Envie de partager, rien que des petits mots…',
-        'Peut-être pour, ensemble, s’alléger… faire écho.',
-        'Adaptation, se présenter, se préserver. Comment ?',
-      ],
-      [
-        'Différentes facettes m’animent.',
-        'Je cherche ce qui m’aligne.',
-        'Ma mémoire me fait défaut, je perçois quelque part au fond de moi le temps défiler.',
-        'Comme une mélodie qui berce ou renverse.',
-      ],
-      [
-        'Je ne me souviens plus d’hier et de son soleil.',
-        'Il y a encore des fleurs qui se montrent au ciel.',
-        'Rien n’est jamais pareil.',
-        'L’espace est un brouillard, j’ai le langage comme allié.',
-        '… J’avance jusqu’à percevoir le beau, l’unique dans ton regard fatigué.',
-      ],
-    ],
-  },
-  {
-    id: 'nuit-vers-jour',
-    title: 'De la nuit vers le jour',
-    subtitle: 'La porte du cœur',
-    date: 'Août 2025',
-    theme: 'brume',
-    themeLabel: 'Brume & Lumière',
-    excerpt:
-      'Je réfléchis trop. Je fléchis une fois, puis à nouveau. Ma flèche cible le lendemain… avec ceux qui me tiennent la main.',
-    sourceNote: 'Page « Mine de rien », 2 août 2025',
-    stanzas: [
-      [
-        'Je réfléchis trop.',
-        'Je fléchis une fois, puis à nouveau.',
-        'Ma flèche cible le lendemain…',
-      ],
-      [
-        'Avec ceux qui me tiennent la main.',
-        'Pour aller de la nuit vers le jour,',
-        'D’un cœur à cœur… Je cherche le bonheur.',
-      ],
-      [
-        'Je vois, je perçois un chemin, un train. Une connexion.',
-        'Je te parle de la chance de l’amitié,',
-        'Des étoiles qui aiment t’animer.',
-        'De la porte de ton cœur par laquelle tu me laisses entrer.',
       ],
     ],
   },
@@ -248,6 +215,85 @@ export const POEMS = [
         'Que s’envole ce qui est difficile…',
         'Et que puisse régner la joie, l’amitié, l’envie, l’espoir,',
         'ressortir de cette fosse ce soir.',
+      ],
+    ],
+  },
+  {
+    id: 'je-suis-vague',
+    title: 'Je suis vague',
+    subtitle: 'Remplacer le gris par du bleu',
+    date: 'Avril 2022',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    excerpt:
+      'J’essaie de remplacer mon gris par du bleu afin d’adoucir la vie… Ce matin, j’ai regardé par la fenêtre : il y avait du bleu dans le ciel.',
+    sourceNote: 'Transcrit du reel « Je suis vague » — 28 avril 2022',
+    stanzas: [
+      [
+        'Je sais, il fait encore froid, mais je te parle d’un vent venant d’un autre horizon.',
+        'C’est un vent, une brise de printemps, tu vois ? Tu viens ? Tu veux ?',
+        'Il y a du sable, des coquillages, des vallons, la dune sous le regard du goéland.',
+      ],
+      [
+        'Sur son chemin, il a rencontré une vague que je suis :',
+        'je suis mer, je suis vague, je suis vague remplie d’écume.',
+        'Je suis vague d’espoir avec quelques interrogations grisantes.',
+      ],
+      [
+        'J’essaie de remplacer mon gris par du bleu afin d’adoucir la vie. J’apprends.',
+        'Ce matin je me suis levée, sortie de mon lit, sortie de mes rêves : j’ai été assez vague.',
+        'J’ai regardé par la fenêtre : il y avait du bleu dans le ciel.',
+      ],
+    ],
+  },
+  {
+    id: 'poesie-magique',
+    title: 'La poésie, elle est magique',
+    subtitle: 'Nuages de pensées & pluie de mots',
+    date: 'Décembre 2021',
+    theme: 'voix',
+    themeLabel: 'Mots & Voix',
+    excerpt:
+      'J’aime cueillir, accueillir, faire naître grâce aux nuages de pensées, de la pluie qui, mot à mot, forme des images, des sensations, des voyages…',
+    sourceNote: 'Page « Mine de rien », 20 décembre 2021',
+    stanzas: [
+      [
+        'On m’a dit que j’avais là un bel outil.',
+        'Alors je creuse ma tête avec mon stylo.',
+        'J’aime cueillir, accueillir,',
+        'faire naître grâce aux nuages de pensées,',
+        'de la pluie qui, mot à mot, forme des images, des sensations, des voyages…',
+      ],
+      [
+        'La poésie, elle est magique,',
+        'elle fabrique avec du fragile',
+        'du doux qui touche et caresse le cœur des gens.',
+      ],
+    ],
+  },
+  {
+    id: 'kaleidoscope',
+    title: 'Le kaléidoscope qu’est la vie',
+    subtitle: 'Ombres de lumière',
+    date: 'Décembre 2021',
+    theme: 'voix',
+    themeLabel: 'Mots & Voix',
+    excerpt:
+      'Ce sont des ombres de lumière, ou des lumières sombres… Mes pensées divaguent souvent, font d’énormes vagues et m’emportent.',
+    sourceNote: 'Page « Mine de rien », 13 décembre 2021',
+    stanzas: [
+      [
+        'Parfois j’me dis : À quoi bon partager mon point de vue sur le kaléidoscope qu’est la vie ?',
+        'Puis je souris et tout de même j’écris :',
+      ],
+      [
+        'Ce sont des ombres de lumière, ou des lumières sombres,',
+        'des pensées concrétisées ou juste là quelque part, belles ou remplies de honte…',
+      ],
+      [
+        'Faut-il se contenter de qui on est ou toujours se dépasser soi-même ? Être mieux ?',
+        'Mes pensées divaguent souvent, font d’énormes vagues et m’emportent dans un océan de pensées,',
+        'en attendant, je les laisse passer. Peut-être que j’ai bien failli t’éclabousser ?',
       ],
     ],
   },
@@ -315,175 +361,30 @@ export const POEMS = [
     ],
   },
   {
-    id: 'poesie-magique',
-    title: 'La poésie, elle est magique',
-    subtitle: 'Nuages de pensées & pluie de mots',
-    date: 'Décembre 2021',
-    theme: 'voix',
-    themeLabel: 'Mots & Voix',
+    id: 'les-yeux',
+    title: 'Les yeux',
+    subtitle: 'Qui suis-je ?',
+    date: 'Juillet 2019',
+    theme: 'resilience',
+    themeLabel: 'Résilience',
     excerpt:
-      'J’aime cueillir, accueillir, faire naître grâce aux nuages de pensées, de la pluie qui, mot à mot, forme des images, des sensations, des voyages…',
-    sourceNote: 'Page « Mine de rien », 20 décembre 2021',
+      'Habituée à me taire, ne pas me donner confiance je m’oublie… Je suis la troupe de moutons, je suis parole troublée… Et vous, qui êtes-vous ?',
+    sourceNote: 'Page « Mine de rien », 5 juillet 2019',
     stanzas: [
       [
-        'On m’a dit que j’avais là un bel outil.',
-        'Alors je creuse ma tête avec mon stylo.',
-        'J’aime cueillir, accueillir,',
-        'faire naître grâce aux nuages de pensées,',
-        'de la pluie qui, mot à mot, forme des images, des sensations, des voyages…',
+        'Habituée à me taire, ne pas me donner confiance je m’oublie.',
+        'Verts, bleus, jaunes… Grands, petits, bridés.',
+        'J’ai tes yeux, j’ai ses yeux, j’ai vos yeux !',
       ],
       [
-        'La poésie, elle est magique,',
-        'elle fabrique avec du fragile',
-        'du doux qui touche et caresse le cœur des gens.',
-      ],
-    ],
-  },
-  {
-    id: 'petit-bonhomme',
-    title: 'Petit Bonhomme',
-    subtitle: 'La petite voix de la norme',
-    date: 'Novembre 2018',
-    theme: 'voix',
-    themeLabel: 'Mots & Voix',
-    soundCloudUrl: 'https://soundcloud.com/user-778922505/petit-bonhomme',
-    excerpt:
-      'Mon petit bonhomme, il pense… « Je pense qu’il faut au moins paraître normal. Au moins être dans la norme. »',
-    sourceNote: 'Transcrit de l’enregistrement SoundCloud « Petit Bonhomme » (2018)',
-    stanzas: [
-      [
-        'Savez-vous que je vous vois et vous entends, même quand vous ne parlez pas ?',
-        'Je vous connais, petit bonhomme. Vous êtes là, ici, maintenant.',
+        'Je ne vois qu’à travers toi, je ne juge qu’à travers ton avis — de travers.',
+        'Je suis la foule folle, je me fonds dans la masse.',
+        'Je suis la troupe de moutons, le fond de la source est oublié.',
       ],
       [
-        'Il y a quelqu’un que je perçois à l’intérieur de moi.',
-        'Ce personnage me regarde, m’entend, et me dit :',
-        '« Méfie-toi. Tu devrais parler moins fort. »',
-      ],
-      [
-        'Mon petit bonhomme, il pense… et je sais ce qu’il pense :',
-        '« Je pense qu’il faut au moins paraître normal. Au moins être dans la norme. »',
-        'Et quand quelqu’un m’interpelle, il me rappelle un des petits bonhommes,',
-        'qui a lui-même un petit bonhomme dans la tête. Il paraît que c’est normal.',
-      ],
-    ],
-  },
-  {
-    id: 'trop-cest-trop',
-    title: 'Trop c’est trop !',
-    subtitle: 'Celui qui n’a jamais été perdu…',
-    date: 'Archives poétiques',
-    theme: 'brume',
-    themeLabel: 'Brume & Lumière',
-    excerpt:
-      'Celui qui n’a jamais été perdu a-t-il un jour trouvé, s’est-il un jour retrouvé ?',
-    sourceNote: 'Archives poétiques — Mine de rien',
-    stanzas: [
-      [
-        'Y’a trop à digérer ! Trop à porter !',
-        'Comme une envie d’évacuer, de pleurer… de laisser tout déborder.',
-        'J’ai trop, trop de libertés… et ça m’enferme dans de multiples possibilités.',
-      ],
-      [
-        'Je lance la bouteille dans l’océan… je me sens me noyer !',
-        'Je suis ni noyée, ni sortie de l’eau…',
-        'J’avance d’un air abattu, je trébuche, me sens punie comme un enfant pas sage…',
-      ],
-      [
-        'Celui qui n’a jamais été perdu',
-        'A-t-il un jour trouvé,',
-        'S’est-il un jour retrouvé ?',
-      ],
-    ],
-  },
-  {
-    id: 'kaleidoscope',
-    title: 'Le kaléidoscope qu’est la vie',
-    subtitle: 'Ombres de lumière',
-    date: 'Décembre 2021',
-    theme: 'voix',
-    themeLabel: 'Mots & Voix',
-    excerpt:
-      'Ce sont des ombres de lumière, ou des lumières sombres… Mes pensées divaguent souvent, font d’énormes vagues et m’emportent.',
-    sourceNote: 'Page « Mine de rien », 13 décembre 2021',
-    stanzas: [
-      [
-        'Parfois j’me dis : À quoi bon partager mon point de vue sur le kaléidoscope qu’est la vie ?',
-        'Puis je souris et tout de même j’écris :',
-      ],
-      [
-        'Ce sont des ombres de lumière, ou des lumières sombres,',
-        'des pensées concrétisées ou juste là quelque part, belles ou remplies de honte…',
-      ],
-      [
-        'Faut-il se contenter de qui on est ou toujours se dépasser soi-même ? Être mieux ?',
-        'Mes pensées divaguent souvent, font d’énormes vagues et m’emportent dans un océan de pensées,',
-        'en attendant, je les laisse passer. Peut-être que j’ai bien failli t’éclabousser ?',
-      ],
-    ],
-  },
-  {
-    id: 'petites-fulgurances',
-    title: 'Petites fulgurances',
-    subtitle: 'Rêve · Pas sage · Cliché · La pomme · De cœur à cœur',
-    date: 'Archives poétiques',
-    theme: 'voix',
-    themeLabel: 'Mots & Voix',
-    excerpt:
-      'Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
-    sourceNote: 'Carnets manuscrits & expressions libres — Mine de rien',
-    stanzas: [
-      [
-        'La pomme — Si t’es comme moi, comme une pomme,',
-        'la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
-      ],
-      [
-        'De cœur à cœur — Je crois aux aides que je n’ai pas toujours sous les yeux,',
-        'mais qui sont là, de cœur à cœur.',
-      ],
-      [
-        'Rêve — S’envoler, juste assez pour rêver de la réalité.',
-      ],
-      [
-        'Pas sage ! — Passage accessible qui mène vers une route imprévisible.',
-        'Te laisseras-tu tenter par un moment de légèreté ?',
-      ],
-      [
-        'Cliché — S’il te plaît, ne m’enferme pas dans le noir de ton cerveau.',
-      ],
-      [
-        'Cache-cache — Je me cache et m’étonne de ne plus me retrouver.',
-      ],
-      [
-        'Oublis — Oublier de plus en plus… et ne retenir que ça !',
-      ],
-    ],
-  },
-  {
-    id: 'je-suis-vague',
-    title: 'Je suis vague',
-    subtitle: 'Remplacer le gris par du bleu',
-    date: 'Avril 2022',
-    theme: 'brume',
-    themeLabel: 'Brume & Lumière',
-    excerpt:
-      'J’essaie de remplacer mon gris par du bleu afin d’adoucir la vie… Ce matin, j’ai regardé par la fenêtre : il y avait du bleu dans le ciel.',
-    sourceNote: 'Transcrit du reel « Je suis vague » — 28 avril 2022',
-    stanzas: [
-      [
-        'Je sais, il fait encore froid, mais je te parle d’un vent venant d’un autre horizon.',
-        'C’est un vent, une brise de printemps, tu vois ? Tu viens ? Tu veux ?',
-        'Il y a du sable, des coquillages, des vallons, la dune sous le regard du goéland.',
-      ],
-      [
-        'Sur son chemin, il a rencontré une vague que je suis :',
-        'je suis mer, je suis vague, je suis vague remplie d’écume.',
-        'Je suis vague d’espoir avec quelques interrogations grisantes.',
-      ],
-      [
-        'J’essaie de remplacer mon gris par du bleu afin d’adoucir la vie. J’apprends.',
-        'Ce matin je me suis levée, sortie de mon lit, sortie de mes rêves : j’ai été assez vague.',
-        'J’ai regardé par la fenêtre : il y avait du bleu dans le ciel.',
+        'Je suis parole troublée.',
+        'Vous mes repères, mes codes, appuis, canne…',
+        'Je… Qui suis-je ? Où je me situe ? Et vous, qui êtes-vous ?',
       ],
     ],
   },
@@ -542,30 +443,129 @@ export const POEMS = [
     ],
   },
   {
-    id: 'les-yeux',
-    title: 'Les yeux',
-    subtitle: 'Qui suis-je ?',
-    date: 'Juillet 2019',
-    theme: 'resilience',
-    themeLabel: 'Résilience',
+    id: 'petit-bonhomme',
+    title: 'Petit Bonhomme',
+    subtitle: 'La petite voix de la norme',
+    date: 'Novembre 2018',
+    theme: 'voix',
+    themeLabel: 'Mots & Voix',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/petit-bonhomme',
     excerpt:
-      'Habituée à me taire, ne pas me donner confiance je m’oublie… Je suis la troupe de moutons, je suis parole troublée… Et vous, qui êtes-vous ?',
-    sourceNote: 'Page « Mine de rien », 5 juillet 2019',
+      'Mon petit bonhomme, il pense… « Je pense qu’il faut au moins paraître normal. Au moins être dans la norme. »',
+    sourceNote: 'Transcrit de l’enregistrement SoundCloud « Petit Bonhomme » (2018)',
     stanzas: [
       [
-        'Habituée à me taire, ne pas me donner confiance je m’oublie.',
-        'Verts, bleus, jaunes… Grands, petits, bridés.',
-        'J’ai tes yeux, j’ai ses yeux, j’ai vos yeux !',
+        'Savez-vous que je vous vois et vous entends, même quand vous ne parlez pas ?',
+        'Je vous connais, petit bonhomme. Vous êtes là, ici, maintenant.',
       ],
       [
-        'Je ne vois qu’à travers toi, je ne juge qu’à travers ton avis — de travers.',
-        'Je suis la foule folle, je me fonds dans la masse.',
-        'Je suis la troupe de moutons, le fond de la source est oublié.',
+        'Il y a quelqu’un que je perçois à l’intérieur de moi.',
+        'Ce personnage me regarde, m’entend, et me dit :',
+        '« Méfie-toi. Tu devrais parler moins fort. »',
       ],
       [
-        'Je suis parole troublée.',
-        'Vous mes repères, mes codes, appuis, canne…',
-        'Je… Qui suis-je ? Où je me situe ? Et vous, qui êtes-vous ?',
+        'Mon petit bonhomme, il pense… et je sais ce qu’il pense :',
+        '« Je pense qu’il faut au moins paraître normal. Au moins être dans la norme. »',
+        'Et quand quelqu’un m’interpelle, il me rappelle un des petits bonhommes,',
+        'qui a lui-même un petit bonhomme dans la tête. Il paraît que c’est normal.',
+      ],
+    ],
+  },
+  {
+    id: 'tel-un-volcan',
+    title: 'Tel un volcan',
+    subtitle: 'Il y a l’être et le paraître…',
+    date: 'Archives poétiques',
+    theme: 'resilience',
+    themeLabel: 'Résilience',
+    soundCloudUrl: 'https://soundcloud.com/user-778922505/la-timide',
+    excerpt:
+      'Tu vois, ce que tu appelles la timidité, c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
+    sourceNote: 'Archives poétiques — Mine de rien',
+    stanzas: [
+      [
+        'Qu’est-ce qui la tracasse ? Qu’est-ce qu’elle cache ?',
+        'Un peu de gentillesse ça passe… trop ça lasse !',
+        'Petite, j’étais normale. Je suis née comme ça.',
+        'J’étais pathologiquement normale.',
+      ],
+      [
+        'Je me suis soignée, vite rattrapée…',
+        'Le volcan de folie a explosé aux yeux de tous.',
+        'Depuis mon corps s’entortille, mais ma tête donne raison à mon corps qui n’est pas toujours sage…',
+        'Il voudrait s’exprimer, s’affirmer ! Sortir de sa cage !',
+      ],
+      [
+        'Trop d’expression ça passe… Trop de pression ça casse…',
+        'Tu vois, ce que tu appelles la timidité,',
+        'c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
+        'Volcan, tu exploses à nouveau, je sens ta pression, tu me bouleverses…',
+        'Tu vomis mon paraître sous le regard critique des gens qui m’appellent « la timide ».',
+      ],
+    ],
+  },
+  {
+    id: 'trop-cest-trop',
+    title: 'Trop c’est trop !',
+    subtitle: 'Celui qui n’a jamais été perdu…',
+    date: 'Archives poétiques',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    excerpt:
+      'Celui qui n’a jamais été perdu a-t-il un jour trouvé, s’est-il un jour retrouvé ?',
+    sourceNote: 'Archives poétiques — Mine de rien',
+    stanzas: [
+      [
+        'Y’a trop à digérer ! Trop à porter !',
+        'Comme une envie d’évacuer, de pleurer… de laisser tout déborder.',
+        'J’ai trop, trop de libertés… et ça m’enferme dans de multiples possibilités.',
+      ],
+      [
+        'Je lance la bouteille dans l’océan… je me sens me noyer !',
+        'Je suis ni noyée, ni sortie de l’eau…',
+        'J’avance d’un air abattu, je trébuche, me sens punie comme un enfant pas sage…',
+      ],
+      [
+        'Celui qui n’a jamais été perdu',
+        'A-t-il un jour trouvé,',
+        'S’est-il un jour retrouvé ?',
+      ],
+    ],
+  },
+  {
+    id: 'petites-fulgurances',
+    title: 'Petites fulgurances',
+    subtitle: 'Rêve · Pas sage · Cliché · La pomme · De cœur à cœur',
+    date: 'Archives poétiques',
+    theme: 'voix',
+    themeLabel: 'Mots & Voix',
+    excerpt:
+      'Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
+    sourceNote: 'Carnets manuscrits & expressions libres — Mine de rien',
+    stanzas: [
+      [
+        'La pomme — Si t’es comme moi, comme une pomme,',
+        'la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
+      ],
+      [
+        'De cœur à cœur — Je crois aux aides que je n’ai pas toujours sous les yeux,',
+        'mais qui sont là, de cœur à cœur.',
+      ],
+      [
+        'Rêve — S’envoler, juste assez pour rêver de la réalité.',
+      ],
+      [
+        'Pas sage ! — Passage accessible qui mène vers une route imprévisible.',
+        'Te laisseras-tu tenter par un moment de légèreté ?',
+      ],
+      [
+        'Cliché — S’il te plaît, ne m’enferme pas dans le noir de ton cerveau.',
+      ],
+      [
+        'Cache-cache — Je me cache et m’étonne de ne plus me retrouver.',
+      ],
+      [
+        'Oublis — Oublier de plus en plus… et ne retenir que ça !',
       ],
     ],
   },
@@ -574,20 +574,20 @@ export const POEMS = [
 // Catalogue complet des 19 titres SoundCloud avec transcriptions accessibles
 export const SOUNDCLOUD_TRACKS = [
   {
-    title: 'J’existe',
-    duration: '1:44',
-    year: '2020',
-    url: 'https://soundcloud.com/user-778922505/jexiste-mireille',
-    transcript:
-      '« J’existe. Je me risque. J’ai dépassé sur le coloriage de la vie. J’ai même fait un gros gribouillis, juste comme ça, parce que j’en avais envie… Parfois je m’active tel un cheval : je saute les obstacles un par un, je cavale. Puis d’un coup, je freine. Je bride l’animal… S’il suffisait de respirer, de s’entraider, de s’écouter : pour ça il faut s’ouvrir, comme une fleur. Entre audace et maîtrise, c’est un peu la crise. La vie, c’est un peu se chercher. Exister, c’est risquer de tout déchirer. »',
-  },
-  {
     title: 'Imagine',
     duration: '1:40',
     year: '2021',
     url: 'https://soundcloud.com/user-778922505/imagine-mireille',
     transcript:
       '« Imagine une brise d’été, souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan, ces gestes déposés tendrement… Imagine la bête à bon Dieu, un ange sans ses ailes, le pouvoir des vœux, la porte qui ouvre les cieux… Imagine-nous, grains de sable dans l’univers. Imagine la poésie sans un brin de lumière. »',
+  },
+  {
+    title: 'J’existe',
+    duration: '1:44',
+    year: '2020',
+    url: 'https://soundcloud.com/user-778922505/jexiste-mireille',
+    transcript:
+      '« J’existe. Je me risque. J’ai dépassé sur le coloriage de la vie. J’ai même fait un gros gribouillis, juste comme ça, parce que j’en avais envie… Parfois je m’active tel un cheval : je saute les obstacles un par un, je cavale. Puis d’un coup, je freine. Je bride l’animal… S’il suffisait de respirer, de s’entraider, de s’écouter : pour ça il faut s’ouvrir, comme une fleur. Entre audace et maîtrise, c’est un peu la crise. La vie, c’est un peu se chercher. Exister, c’est risquer de tout déchirer. »',
   },
   {
     title: 'Les Mots',
@@ -604,6 +604,22 @@ export const SOUNDCLOUD_TRACKS = [
     url: 'https://soundcloud.com/user-778922505/confinementslam-mireille',
     transcript:
       '« Le train-train quotidien suit son chemin… Tout est à l’arrêt. Les repères se déplacent comme de petits esquifs sur l’océan de la vie : faudra trouver d’autres bateaux et les accrocher à d’autres ancres… Je cherche un équilibre dans mon chaos intérieur, extérieur… J’observe un instant au-delà des événements, de mon environnement. Je respire. Il y a pire. »',
+  },
+  {
+    title: 'Demain',
+    duration: '1:28',
+    year: '2020',
+    url: 'https://soundcloud.com/user-778922505/mireille-demain',
+    transcript:
+      '« L’obscurité est entrée en ce début de soirée. Le vent souffle sur une feuille morte… La feuille, l’homme, tout se transforme. Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille… Respiration, expiration. Je suis plus forte, je suis plus qu’un prolongement du passé. Aller vers la sagesse en gardant un air enfantin, qu’on puisse dresser demain, le rebâtir. »',
+  },
+  {
+    title: 'Instant Présent',
+    duration: '0:44',
+    year: '2020',
+    url: 'https://soundcloud.com/user-778922505/instant-present',
+    transcript:
+      '« Je t’ai oublié quelque part. Sans faire de bruit, tu es arrivé. J’ai oublié de te sentir, de t’entendre, de te cueillir entièrement. Et toi, tu es là, en cette seconde précise, vivant comme jamais, puissant et insignifiant. Instant présent : merci d’être là. »',
   },
   {
     title: 'Petit Bonhomme',
@@ -630,28 +646,36 @@ export const SOUNDCLOUD_TRACKS = [
       '« Tu es l’enfant qui persiste alors que l’adulte existe… Je cherche une consolation, tel le rugissement d’un lion. Toi mon démon qui me suit… Rien ne sert de m’exorciser, ni d’ignorer la réalité. Je me serre fort dans mon cœur : je veux croire au bonheur. »',
   },
   {
-    title: 'Demain',
-    duration: '1:28',
-    year: '2020',
-    url: 'https://soundcloud.com/user-778922505/mireille-demain',
-    transcript:
-      '« L’obscurité est entrée en ce début de soirée. Le vent souffle sur une feuille morte… La feuille, l’homme, tout se transforme. Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille… Respiration, expiration. Je suis plus forte, je suis plus qu’un prolongement du passé. Aller vers la sagesse en gardant un air enfantin, qu’on puisse dresser demain, le rebâtir. »',
-  },
-  {
-    title: 'Instant Présent',
-    duration: '0:44',
-    year: '2020',
-    url: 'https://soundcloud.com/user-778922505/instant-present',
-    transcript:
-      '« Je t’ai oublié quelque part. Sans faire de bruit, tu es arrivé. J’ai oublié de te sentir, de t’entendre, de te cueillir entièrement. Et toi, tu es là, en cette seconde précise, vivant comme jamais, puissant et insignifiant. Instant présent : merci d’être là. »',
-  },
-  {
     title: 'Lavoir : La vie d’un pantalon',
     duration: '2:08',
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/lavoir',
     transcript:
       '« Au lavoir, il y a des machines à laver… Moi j’suis comme le jeans, à force j’suis délavée. Je suis mélangée, remuée, programmée à tourner… À travers la vitre, tel un pantalon ballotté, je peux apercevoir au loin une bulle transparente aux reflets arc-en-ciel, légère comme l’air : est-ce ça la liberté ? Mais je suis là… et c’est tout un programme. »',
+  },
+  {
+    title: '22 juin (Enregistrement 5)',
+    duration: '1:49',
+    year: '2018',
+    url: 'https://soundcloud.com/user-778922505/enregistrement-5',
+    transcript:
+      '« 22 juin 2018 — Comme une petite fille, voici un poème que j’ai écrit… Un jour deux parents, un autre deux enfants : d’abord Timothée, puis moi, on ne s’est pas laissés enfermer, on a fait le pas d’oser sans même savoir marcher, on est nés… À nos 28 ans, santé ! Simplement le début de l’été : dans cette vie, on est entrés. »',
+  },
+  {
+    title: 'Robot',
+    duration: '1:02',
+    year: '2018',
+    url: 'https://soundcloud.com/user-778922505/mireille-robot',
+    transcript:
+      '« Brique par brique, j’assemble, machinalement, ce qu’il y a de ressemblant… Moi, le robot sans cœur, je regarde avec mépris les gens remplis de folie… Si on devait mettre tous les déments enfermés en isolement, qui serait là pour fermer les portes et les protéger ? Une seule case en moins et ça dérange tout le fonctionnement. Une brique s’effrite, puis le ciment, et tout s’écroule. »',
+  },
+  {
+    title: 'J’te parle',
+    duration: '2:58',
+    year: '2018',
+    url: 'https://soundcloud.com/user-778922505/jte-parles',
+    transcript:
+      '« Je te parle de la composition de ma tête : des idées qui voyagent sur un nuage, parfois gris, parfois rose, parfois noir… Ma bouillabaisse de tête mixe mes idées, elle bouillonne, s’évapore, se pose sur le papier pour ne pas être oubliée… Timide, extravertie ? Au fond de mon lit, sur la scène ? Donnez-moi le silence ! »',
   },
   {
     title: 'Clichés',
@@ -670,36 +694,12 @@ export const SOUNDCLOUD_TRACKS = [
       '« Eh, tu vas où ? Je me casse, dans un sens opposé. Je perds le nord, je suis à l’ouest, je vais là où il y a un peu de tendresse… Trois pas en avant, trente en arrière… Avec mon air, mon air de rien… Romantique, moi, je voyage dans mes pensées, remplie d’images, d’émotions et d’impulsions. »',
   },
   {
-    title: '22 juin (Enregistrement 5)',
-    duration: '1:49',
-    year: '2018',
-    url: 'https://soundcloud.com/user-778922505/enregistrement-5',
-    transcript:
-      '« 22 juin 2018 — Comme une petite fille, voici un poème que j’ai écrit… Un jour deux parents, un autre deux enfants : d’abord Timothée, puis moi, on ne s’est pas laissés enfermer, on a fait le pas d’oser sans même savoir marcher, on est nés… À nos 28 ans, santé ! Simplement le début de l’été : dans cette vie, on est entrés. »',
-  },
-  {
     title: 'Les Zakoustik’s (Radio Panik)',
     duration: 'Émission',
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/les-zakoustiks',
     transcript:
       'Émission radiophonique bruxelloise « Les Zakoustik’s » diffusée sur Radio Panik (105.4 FM) — disponible en écoute directe dans le lecteur ci-dessus.',
-  },
-  {
-    title: 'Robot',
-    duration: '1:02',
-    year: '2018',
-    url: 'https://soundcloud.com/user-778922505/mireille-robot',
-    transcript:
-      '« Brique par brique, j’assemble, machinalement, ce qu’il y a de ressemblant… Moi, le robot sans cœur, je regarde avec mépris les gens remplis de folie… Si on devait mettre tous les déments enfermés en isolement, qui serait là pour fermer les portes et les protéger ? Une seule case en moins et ça dérange tout le fonctionnement. Une brique s’effrite, puis le ciment, et tout s’écroule. »',
-  },
-  {
-    title: 'J’te parle',
-    duration: '2:58',
-    year: '2018',
-    url: 'https://soundcloud.com/user-778922505/jte-parles',
-    transcript:
-      '« Je te parle de la composition de ma tête : des idées qui voyagent sur un nuage, parfois gris, parfois rose, parfois noir… Ma bouillabaisse de tête mixe mes idées, elle bouillonne, s’évapore, se pose sur le papier pour ne pas être oubliée… Timide, extravertie ? Au fond de mon lit, sur la scène ? Donnez-moi le silence ! »',
   },
   {
     title: 'J’aime',
