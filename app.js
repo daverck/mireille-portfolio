@@ -172,11 +172,31 @@ themeToggle?.addEventListener('click', () => {
 // ==========================================================================
 // 5. Murmures poétiques du héros (rotation douce + pause / suivant)
 // ==========================================================================
+const whisperBox = document.querySelector('.hero-whisper');
 const whisperText = document.getElementById('hero-whisper-text');
 const whisperNext = document.getElementById('whisper-next');
 const whisperToggle = document.getElementById('whisper-toggle');
+const WHISPER_DELAY_MS = 12000;
 let whisperIndex = 0;
 let isWhisperPaused = prefersReducedMotion.matches;
+let isWhisperHovered = false;
+let whisperTimer = null;
+let whisperFadeTimer = null;
+
+function clearWhisperTimer() {
+  if (whisperTimer) {
+    clearTimeout(whisperTimer);
+    whisperTimer = null;
+  }
+}
+
+function scheduleNextWhisper() {
+  clearWhisperTimer();
+  if (isWhisperPaused || isWhisperHovered || document.hidden) return;
+  whisperTimer = setTimeout(() => {
+    showWhisper(whisperIndex + 1, false);
+  }, WHISPER_DELAY_MS);
+}
 
 function applyWhisperPauseState() {
   if (!whisperToggle) return;
@@ -185,30 +205,39 @@ function applyWhisperPauseState() {
   if (isWhisperPaused) {
     whisperToggle.setAttribute('aria-label', 'Reprendre le défilement des citations');
     if (label) label.textContent = 'Lecture';
+    clearWhisperTimer();
   } else {
     whisperToggle.setAttribute('aria-label', 'Mettre en pause le défilement des citations');
     if (label) label.textContent = 'Pause';
+    scheduleNextWhisper();
   }
 }
 
-applyWhisperPauseState();
-
 function showWhisper(nextIndex, userTriggered = false) {
   if (!whisperText) return;
+  clearWhisperTimer();
+  if (whisperFadeTimer) {
+    clearTimeout(whisperFadeTimer);
+    whisperFadeTimer = null;
+  }
+
   whisperIndex = (nextIndex + HERO_WHISPERS.length) % HERO_WHISPERS.length;
 
   if (prefersReducedMotion.matches) {
     whisperText.textContent = HERO_WHISPERS[whisperIndex];
     if (userTriggered) announce('Nouveau murmure poétique affiché.');
+    scheduleNextWhisper();
     return;
   }
 
   whisperText.classList.add('is-fading');
-  setTimeout(() => {
+  whisperFadeTimer = setTimeout(() => {
+    whisperFadeTimer = null;
     whisperText.textContent = HERO_WHISPERS[whisperIndex];
     whisperText.classList.remove('is-fading');
     if (userTriggered) announce('Nouveau murmure poétique affiché.');
-  }, 260);
+    scheduleNextWhisper();
+  }, 320);
 }
 
 whisperToggle?.addEventListener('click', () => {
@@ -225,11 +254,25 @@ whisperNext?.addEventListener('click', () => {
   showWhisper(whisperIndex + 1, true);
 });
 
-setInterval(() => {
-  if (!isWhisperPaused && !document.hidden) {
-    showWhisper(whisperIndex + 1, false);
+whisperBox?.addEventListener('mouseenter', () => {
+  isWhisperHovered = true;
+  clearWhisperTimer();
+});
+
+whisperBox?.addEventListener('mouseleave', () => {
+  isWhisperHovered = false;
+  scheduleNextWhisper();
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    clearWhisperTimer();
+  } else {
+    scheduleNextWhisper();
   }
-}, 8500);
+});
+
+applyWhisperPauseState();
 
 // ==========================================================================
 // 6. Florilège de poèmes & filtres thématiques

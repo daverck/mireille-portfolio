@@ -925,12 +925,13 @@ p {
 
 .hero-whisper blockquote {
   margin: 0 0 0.75rem;
+  min-block-size: 4.35rem;
   font-family: var(--font-serif);
   font-size: clamp(1.18rem, 1.05rem + 0.5vw, 1.42rem);
   font-style: italic;
   line-height: 1.45;
   color: var(--ink);
-  transition: opacity 0.3s ease;
+  transition: opacity 0.32s ease;
 }
 
 .hero-whisper blockquote.is-fading {
