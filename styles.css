@@ -2483,74 +2483,6 @@ p {
   font-size: 0.93rem;
 }
 
-/* ==================== FOOTER ==================== */
-.site-footer {
-  background: var(--bg-paper);
-  border-block-start: 1px solid var(--border);
-  padding-block: 2.5rem;
-}
-
-/* Cul-de-lampe littéraire en pied de page */
-.footer-colophon {
-  display: flex;
-  justify-content: center;
-  margin-block-end: 1.4rem;
-}
-
-.footer-colophon-img {
-  display: block;
-  inline-size: min(9.5rem, 42vw);
-  block-size: auto;
-  mix-blend-mode: multiply;
-  opacity: 0.92;
-}
-
-:root[data-theme="dark"] .footer-colophon-img {
-  mix-blend-mode: normal;
-  border-radius: var(--radius-sm);
-  padding: 0.28rem 0.65rem;
-  background: #eae0d2;
-  border: 1px solid rgba(226, 198, 158, 0.26);
-  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
-  filter: brightness(0.88) saturate(0.95) contrast(1.04);
-  opacity: 0.92;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .footer-colophon-img {
-    mix-blend-mode: normal;
-    border-radius: var(--radius-sm);
-    padding: 0.28rem 0.65rem;
-    background: #eae0d2;
-    border: 1px solid rgba(226, 198, 158, 0.26);
-    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.68);
-    filter: brightness(0.88) saturate(0.95) contrast(1.04);
-    opacity: 0.92;
-  }
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.footer-brand {
-  margin: 0 0 0.2rem;
-  font-family: var(--font-serif);
-  font-size: 1.35rem;
-  font-weight: 600;
-}
-
-.footer-sub,
-.footer-copy {
-  margin: 0;
-  font-size: 0.88rem;
-  color: var(--ink-subtle);
-}
-
 /* ==================== MODALE NATIVE <dialog> + TOP-LAYER ANIMATIONS ==================== */
 /* Règle mandatory (guide dialog) : empêcher le scroll de la page sous la modale */
 dialog:modal {
@@ -3102,7 +3034,6 @@ dialog::backdrop {
   .editorial-vignette,
   .pillar-art,
   .poem-card-art,
-  .footer-colophon,
   .soundwave,
   .embedded-player-card,
   .stage-card-actions,
