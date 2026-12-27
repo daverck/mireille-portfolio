@@ -1,4 +1,4 @@
-import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS } from './data/poems.js';
+import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS, RCF_EPISODES } from './data/poems.js';
 
 // ==========================================================================
 // 1. Polyfill Popover conditionnel (uniquement si non supporté nativement)
@@ -413,6 +413,94 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
 }
 
 renderPoems('all');
+
+// Catalogue Radio RCF (« Des mots sur des maux ») + lecteur officiel & transcriptions
+const rcfEpisodesList = document.getElementById('rcf-episodes-list');
+let rcfIframe = document.getElementById('rcf-player-iframe');
+const rcfTitle = document.getElementById('rcf-track-title');
+const rcfExtLink = document.getElementById('rcf-external-link');
+const rcfTranscriptText = document.getElementById('rcf-transcript-text');
+const rcfTranscriptDetails = document.getElementById('rcf-transcript-details');
+
+let activeRcfIndex = 0;
+
+function selectRcfEpisode(index, userTriggered = false) {
+  const episode = RCF_EPISODES[index];
+  if (!episode) return;
+  activeRcfIndex = index;
+
+  if (rcfTitle) {
+    rcfTitle.textContent = `${episode.title} — Des mots sur des maux (${episode.date})`;
+  }
+  if (rcfExtLink) {
+    rcfExtLink.href = episode.url;
+  }
+  if (rcfIframe) {
+    const freshIframe = document.createElement('iframe');
+    freshIframe.id = 'rcf-player-iframe';
+    freshIframe.title = `Lecteur audio Radio RCF — ${episode.title} par Mireille Serck (Mine de rien)`;
+    freshIframe.width = '100%';
+    freshIframe.height = '140';
+    freshIframe.loading = 'eager';
+    freshIframe.allowFullscreen = true;
+    freshIframe.src = episode.embedUrl;
+    rcfIframe.replaceWith(freshIframe);
+    rcfIframe = freshIframe;
+  }
+  if (rcfTranscriptText && rcfTranscriptDetails) {
+    if (episode.transcript) {
+      rcfTranscriptDetails.hidden = false;
+      rcfTranscriptText.textContent = episode.transcript;
+    } else {
+      rcfTranscriptDetails.hidden = true;
+      rcfTranscriptText.textContent = '';
+    }
+  }
+
+  renderRcfEpisodes();
+  if (userTriggered) {
+    announce(`Chronique Radio RCF chargée : ${episode.title} (${episode.date}).`);
+  }
+}
+
+function renderRcfEpisodes() {
+  if (!rcfEpisodesList) return;
+  rcfEpisodesList.innerHTML = '';
+
+  RCF_EPISODES.forEach((episode, i) => {
+    const li = document.createElement('li');
+    const isCurrent = i === activeRcfIndex;
+    const meta = [episode.date, episode.duration].filter(Boolean).join(' · ');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `track-btn${isCurrent ? ' is-playing' : ''}`;
+    btn.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+    btn.innerHTML = `
+      <span class="track-play" aria-hidden="true">${isCurrent ? '●' : '▶'}</span>
+      <span class="track-name">${episode.title}</span>
+      <span class="track-meta">${meta}</span>
+    `;
+    btn.addEventListener('click', () => {
+      selectRcfEpisode(i, true);
+      rcfIframe?.scrollIntoView({
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+        block: 'nearest',
+      });
+    });
+
+    li.appendChild(btn);
+    rcfEpisodesList.appendChild(li);
+  });
+}
+
+if (rcfTranscriptText && RCF_EPISODES[0]?.transcript) {
+  rcfTranscriptText.textContent = RCF_EPISODES[0].transcript;
+}
+if (rcfTitle && RCF_EPISODES[0]) {
+  rcfTitle.textContent = `${RCF_EPISODES[0].title} — Des mots sur des maux (${RCF_EPISODES[0].date})`;
+}
+renderRcfEpisodes();
 
 // Catalogue SoundCloud dynamique + lecteur audio intégré & transcription
 const tracksList = document.getElementById('soundcloud-tracks');

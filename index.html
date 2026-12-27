@@ -559,11 +559,61 @@
           </p>
         </div>
 
+        <!-- Lecteur officiel Radio RCF — Chronique « Des mots sur des maux » -->
+        <div class="embedded-player-card rcf-player-card reveal-up">
+          <div class="player-header">
+            <div>
+              <div class="card-topline rcf-topline">
+                <span class="badge-stage">Radio RCF · Namur</span>
+                <span class="card-date">Chronique bimensuelle · 8 épisodes</span>
+              </div>
+              <h3 id="rcf-track-title">L’obscurité est rentré — Des mots sur des maux</h3>
+              <p class="rcf-show-desc">
+                Un jeudi sur deux, la minute poétique de <em>Mine de rien</em> dans <em>L’Instant Présent</em> sur les ondes de <strong>Radio RCF</strong>.
+              </p>
+            </div>
+            <a
+              id="rcf-external-link"
+              href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="stage-link"
+            >
+              Ouvrir sur Radio RCF
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+
+          <div class="player-frame-wrap rcf-frame-wrap">
+            <iframe
+              id="rcf-player-iframe"
+              title="Lecteur audio Radio RCF — L'obscurité est rentré par Mireille Serck (Mine de rien)"
+              width="100%"
+              height="140"
+              loading="lazy"
+              allowfullscreen
+              src="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038"
+            ></iframe>
+          </div>
+
+          <ul class="track-list rcf-episodes-grid" id="rcf-episodes-list" role="list" aria-label="Épisodes de la chronique Des mots sur des maux sur Radio RCF">
+            <!-- Peuplé dynamiquement depuis data/poems.js -->
+          </ul>
+
+          <details class="player-transcript" id="rcf-transcript-details" open>
+            <summary>Lire la transcription de la chronique</summary>
+            <p id="rcf-transcript-text"></p>
+          </details>
+        </div>
+
         <!-- Lecteur audio intégré (SoundCloud officiel + transcription accessible) -->
         <div class="embedded-player-card reveal-up">
           <div class="player-header">
             <div>
-              <span class="badge-stage">Lecteur audio intégré</span>
+              <span class="badge-stage">Lecteur audio · SoundCloud</span>
               <h3 id="player-track-title">J’existe — Mireille (2020)</h3>
             </div>
             <a
@@ -599,38 +649,8 @@
           </details>
         </div>
 
-        <!-- Ondes & Radio (avec visualiseur d'onde sonore compositor-only) -->
+        <!-- Catalogue SoundCloud & Radios libres -->
         <div class="media-grid">
-          <article class="stage-card stage-card-featured reveal-up">
-            <div class="card-topline">
-              <span class="badge-stage">Radio RCF</span>
-              <span class="card-date">Septembre 2026</span>
-            </div>
-            <h3>« J’existe » — Émission <em>Des mots sur des maux</em></h3>
-            <p>
-              Passage sur les ondes de <strong>Radio RCF</strong> autour de son parcours poétique,
-              du slam comme exutoire et de la force de dire <em>« J’existe »</em> au-delà du diagnostic.
-            </p>
-            <div class="soundwave" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span><span></span><span></span><span></span><span></span>
-              <span></span>
-            </div>
-            <a
-              href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="stage-link"
-            >
-              Écouter l’épisode sur Radio RCF
-              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
-              </svg>
-            </a>
-          </article>
-
           <article class="stage-card reveal-up">
             <div class="card-topline">
               <span class="badge-stage">Audio · SoundCloud</span>
@@ -1047,13 +1067,13 @@
               </li>
               <li>
                 <a
-                  href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223"
+                  href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="social-card"
                 >
                   <span class="social-title">Radio RCF — Des mots sur des maux</span>
-                  <span class="social-desc">Épisode « J’existe » en réécoute</span>
+                  <span class="social-desc">Chronique poétique bimensuelle (8 épisodes en réécoute)</span>
                 </a>
               </li>
             </ul>

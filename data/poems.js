@@ -727,6 +727,89 @@ export const SOUNDCLOUD_TRACKS = [
   },
 ];
 
+export const RCF_EPISODES = [
+  {
+    id: '740038',
+    title: 'L’obscurité est rentré',
+    date: '17 déc. 2026',
+    duration: '1:57',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038',
+    transcript:
+      '« L’obscurité est entrée en ce début de soirée. Le vent souffle sur une feuille morte. Elle tombe, s’envole, le tout l’emporte. A-t-elle un moment résisté ou s’est-elle simplement laissé aller ? La feuille, l’homme, tout se transforme, échange, prend différentes formes. J’erre souvent entre la réalité et un monde que j’aime imaginer. Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille. Il y a toi, temps, qui engloutis tout ce qui passe : parfois je te vois comme un ami, parfois comme un rapace. Respiration. Expiration. Je laisse couler les idées, je suis plus forte, je suis plus qu’une continuité du passé. Je veux prendre le temps par la main et ne pas se détruire. Je veux dresser demain, le rebâtir. »',
+  },
+  {
+    id: '740036',
+    title: 'J’aime le soleil',
+    date: '3 déc. 2026',
+    duration: '1:38',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740036',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740036',
+    transcript:
+      '« Je vais d’une saison à l’autre, je cherche le soleil. Je sais que ses rayons me repénétreront un jour ou l’autre. Il repointe son nez déjà de temps en temps, et même derrière les nuages, il est là quelque part au fond de moi. J’aime, j’aime la chaleur. J’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui et s’enterre sous terre là où le sol en a besoin. J’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles. J’aime les regards des gens souriants, bienveillants. J’aime les gestes précis d’affection dont je suis la cible, et je vais là où les portes s’ouvrent, s’entrouvrent — et même parfois j’entre là où les portes étaient fermées. Je m’aventure, j’avance d’un pas décidé. Je m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois. Je crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur. Je crois en la coquille, image de mon être, de mes intentions qui se réalisent au fond du fond, dans le silence : un chemin de moi intérieur qui me prépare vers un moi extérieur. »',
+  },
+  {
+    id: '724184',
+    title: 'J’aime le soleil',
+    date: '19 nov. 2026',
+    duration: '1:38',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724184',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724184',
+    transcript:
+      '« Je vais d’une saison à l’autre, je cherche le soleil. Je sais que ses rayons me repénétreront un jour ou l’autre. Il repointe son nez déjà de temps en temps, et même derrière les nuages, il est là quelque part au fond de moi. J’aime, j’aime la chaleur. J’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui et s’enterre sous terre là où le sol en a besoin. J’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles. J’aime les regards des gens souriants, bienveillants. J’aime les gestes précis d’affection dont je suis la cible, et je vais là où les portes s’ouvrent, s’entrouvrent — et même parfois j’entre là où les portes étaient fermées. Je m’aventure, j’avance d’un pas décidé. Je m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois. Je crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur. Je crois en la coquille, image de mon être, de mes intentions qui se réalisent au fond du fond, dans le silence : un chemin de moi intérieur qui me prépare vers un moi extérieur. »',
+  },
+  {
+    id: '724183',
+    title: 'Imagine',
+    date: '5 nov. 2026',
+    duration: '1:28',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724183',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724183',
+    transcript:
+      '« Imagine une brise d’été. Souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan. Imagine ces gestes déposés tendrement. Imagine la bête à bon Dieu, si petite soit-elle. Imagine un ange sans ses ailes. Imagine le pouvoir des vœux. Imagine la porte qui ouvre les cieux. Imagine le domino responsable de nombreuses chutes. Imagine aussi la guerre qui débute. Imagine la touche de la cerise sur le gâteau. Imagine le vase qui déborde à cause de la goutte d’eau. Imagine-nous, grains de sable dans l’univers. Imagine la poésie sans un brin de lumière. Imagine-toi. Imagine une brise d’été et souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan, imagine ces gestes déposés tendrement. »',
+  },
+  {
+    id: '724182',
+    title: 'J’aide la chance',
+    date: '22 oct. 2026',
+    duration: '2:17',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724182',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724182',
+    transcript:
+      '« Ça commence. Ça commence avec toi. Ça commence avec moi. Tout petit moi, identité plurielle complexe et réel bordel, né il y a 36 ans ma foi. J’allume la lumière sur mes ténèbres. J’allume une bougie, je souris. Je m’assieds, je marche sur un fil, je bats des cils. Ma boule dans le thorax doucement se dissout et je pense à vous. Je pense à ce beau moment malgré mes humeurs qui déraillent, parfois se balancent, me racontent des histoires, je m’en balance. Voyager, ne pas partir, rester. Quelque chose de merveilleux peut encore arriver — et arrive. Et je pense, je pense à lui. J’ai de la chance, j’aide la chance. J’allume une bougie pour l’éclaircie de mes ténèbres, ténèbres qui m’appartiennent, t’appartiennent. Doucement on parle, la vie c’est ici maintenant, avec le cœur amour rouge passion. Parfois je lui ouvre une fenêtre, celui-là, chiffonné, a ses raisons de saigner ; je le raccommode avec un joli fil doré. Je ne peux que le cajoler et le remercier. Ça commence avec moi, ça commence avec lui, ça commence avec vous, ici, dans cette vie, maintenant, aujourd’hui. »',
+  },
+  {
+    id: '724181',
+    title: 'Miracle',
+    date: '8 oct. 2026',
+    duration: '3:20',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724181',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724181',
+    transcript:
+      '« Difficultés, obstacles à surmonter. Je trouve les ressources, la main d’un ange pour m’élever, ses ailes afin de me donner du zèle. Doser, oser son effort. C’est la course, la vie secoue, déborde, agite — qui en profite ? Dose, médicament. Je vais bien entre autres grâce à mon traitement : la main de l’ange, des béquilles psychologiques. Si je vais bien, si mon monde tourne enfin, c’est aussi grâce aux regards, paroles bienveillantes, paroles soignantes. Qu’est-ce que j’ai envie de cracher ce mot idiot, de le remettre à sa place, c’est-à-dire nulle part : personne ne mérite d’être diminué et amoindri. Quand je suis sévère envers moi-même, je m’en rappelle. À chacun ses forces, ses remèdes, à chacun ce qui l’aide. Je suis un miracle, tu es un miracle. Viens, propageons l’espoir, mettons de la lumière dans les yeux ainsi que dans les cœurs. Il en faut si peu. J’ai le droit d’être et même plus que ça : je suis, tu es, je suis. C’est déjà un combat : sortir, rentrer en soi, calmer l’agitation, la perfection, l’impression, l’apparence, la croyance ; ne pas être le mouvement dispersé, maladif, agité. Rien qu’une relation sincère me remplit de plaisir, ça m’aide à bien mûrir. Je me bats souvent, je me débats parfois — chacun ses galères, s’aider, s’entraider. Être dans mes godasses ou sauter bruyamment dans une flaque comme une gosse, être responsable de mon jeu, de ma narration : j’ai le droit d’être heureuse. Je me perds souvent, je le sais maintenant, mon esprit en est conscient. Il panique ; retrouver son chemin c’est important. Émotions dérangées, anxiété — quand je me retrouve ancrée, davantage posée. Je me rappelle mon passé qui souvent me fait des clins d’œil ; parfois j’aimerais m’en débarrasser, le traiter d’idiot, puis je détends mon regard : bienveillance envers nos lacunes, nos tracas, nos attentions fêlées. Difficultés, obstacles à surmonter : on trouve les ressources, la main d’un ange pour nous élever, ses ailes afin de nous donner du zèle. Je suis un miracle, tu es un miracle. Soyons tendres. L’instant présent est à construire, sans attendre. »',
+  },
+  {
+    id: '715224',
+    title: 'L’instant présent',
+    date: '24 sept. 2026',
+    duration: '1:12',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715224',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=715224',
+    transcript:
+      '« Je t’ai oublié quelque part. Sans faire de bruit, tu es arrivé. J’ai oublié de te sentir. J’ai oublié de t’entendre. Je n’ai pas pensé te regarder. Je ne t’ai pas assez bien goûté. Et toi, tu es là. En cette seconde précise, vivant comme jamais, puissant et insignifiant. L’instant présent. Merci d’être là. Merci d’être là. »',
+  },
+  {
+    id: '715223',
+    title: 'J’existe',
+    date: '10 sept. 2026',
+    duration: '2:17',
+    url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223',
+    embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=715223',
+    transcript:
+      '« Je… J’existe. J’existe. J’existe. Je me risque. Parfois j’ai envie de m’excuser. Allez, viens, je vais tout avouer. Mais est-ce que ça te regarde ? Tu sais, je suis sur mes gardes. J’ai dépassé sur le coloriage de la vie. J’ai même fait un gros gribouillis, juste comme ça pour le plaisir, parce que j’en avais envie. Puis j’ai crié, tout déchiré, comme une abrutie. Parfois je m’active comme un cheval : je saute les obstacles un par un, je cavale, je me sens pousser des ailes, c’est génial ! Puis d’un coup, je freine. Je bride l’animal. Il suffirait de respirer, et parfois de s’entraider, de s’écouter. Pour ça, il faut s’ouvrir comme une fleur, jusqu’à ce qu’il soit l’heure de tout quitter. Je peux exister sans mériter ? Qui je suis ? Je suis désolée si je t’ai perturbé. Victime, bourreau qui a faim, on l’est tous un peu pour quelqu’un. J’essaie de me positionner, mais ma météo orageuse ne veut pas me quitter : se positionner entre originalité et neutralité. Au fond, où est-ce que j’ai ma place ? Entre audace et maîtrise, c’est un peu le désordre, la crise. Bizarre, trop, pas assez : la vie c’est un peu se chercher. Exister, c’est risquer de tout déchirer et puis… puis de recommencer. »',
+  },
+];
+
 export const HERO_WHISPERS = [
   '« Avec tes yeux embrumés, tu es bienvenu dans mon univers — Je suis brouillard, tu peux t’avancer prudemment au travers. »',
   '« Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût. »',

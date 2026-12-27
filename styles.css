@@ -1915,6 +1915,49 @@ p {
   inline-size: 100%;
 }
 
+.rcf-topline {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+
+.rcf-show-desc {
+  margin: 0.35rem 0 0;
+  color: var(--stage-muted);
+  font-size: 0.94rem;
+  max-inline-size: 62ch;
+}
+
+.rcf-frame-wrap {
+  background: #0e1b33;
+}
+
+.rcf-episodes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  max-block-size: none;
+  overflow: visible;
+  padding-inline-end: 0;
+}
+
+@media (max-width: 42rem) {
+  .rcf-episodes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rcf-episodes-grid .track-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rcf-episodes-grid .track-meta {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .player-transcript {
   border-block-start: 1px solid var(--stage-border);
   padding-block-start: 0.85rem;
