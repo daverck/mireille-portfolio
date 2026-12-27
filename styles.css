@@ -2484,8 +2484,10 @@ p {
 
 .social-card {
   display: grid;
-  gap: 0.2rem;
-  padding: 1.15rem 1.35rem;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1.05rem 1.25rem;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -2495,6 +2497,30 @@ p {
 
 .social-card:hover {
   border-color: var(--poppy);
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.6rem;
+  block-size: 2.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--poppy-soft);
+  color: var(--poppy);
+  border: 1px solid color-mix(in oklab, var(--poppy) 22%, transparent);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.social-card:hover .social-icon {
+  background: var(--poppy);
+  color: #fffaf7;
+  border-color: var(--poppy);
+}
+
+.social-body {
+  display: grid;
+  gap: 0.2rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
