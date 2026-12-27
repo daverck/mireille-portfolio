@@ -489,13 +489,13 @@ export const POEMS = [
   {
     id: 'entre-deux-portes',
     title: 'Entre deux portes',
-    subtitle: 'Sur scène (Spoken Word)',
+    subtitle: 'Sur scène (poésie parlée)',
     date: 'Scène · 2019',
     theme: 'resilience',
     themeLabel: 'Résilience',
     excerpt:
       'La porte n’est ni ouverte, ni fermée : elle laisse simplement passer la liberté.',
-    sourceNote: 'Transcrit de la vidéo de scène « Spoken WORD POETRYYY » (2019)',
+    sourceNote: 'Transcrit d’une vidéo de scène (2019)',
     stanzas: [
       [
         'La porte n’est ni ouverte, ni fermée :',
