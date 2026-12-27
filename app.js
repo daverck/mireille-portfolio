@@ -859,11 +859,14 @@ function stepPoem(delta) {
   const targetPoem = POEMS[nextIdx];
   if (targetPoem) {
     populateDialog(targetPoem);
-    if (dialogBody && !prefersReducedMotion.matches) {
+    if (!prefersReducedMotion.matches) {
       const turnClass = delta > 0 ? 'is-turning-next' : 'is-turning-prev';
-      dialogBody.classList.remove('is-turning-next', 'is-turning-prev');
-      void dialogBody.offsetWidth;
-      dialogBody.classList.add(turnClass);
+      for (const el of [dialogBody, dialogTitle]) {
+        if (!el) continue;
+        el.classList.remove('is-turning-next', 'is-turning-prev');
+        void el.offsetWidth;
+        el.classList.add(turnClass);
+      }
     }
     resetShareButtonLabel();
     syncPoemHash(targetPoem.id);
@@ -871,9 +874,11 @@ function stepPoem(delta) {
   }
 }
 
-dialogBody?.addEventListener('animationend', () => {
-  dialogBody.classList.remove('is-turning-next', 'is-turning-prev');
-});
+for (const el of [dialogBody, dialogTitle]) {
+  el?.addEventListener('animationend', () => {
+    el.classList.remove('is-turning-next', 'is-turning-prev');
+  });
+}
 
 prevPoemBtn?.addEventListener('click', () => stepPoem(-1));
 nextPoemBtn?.addEventListener('click', () => stepPoem(1));
