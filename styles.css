@@ -2336,6 +2336,19 @@ p {
   color: var(--stage-ink);
 }
 
+.timeline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--stage-accent) 55%, transparent);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.timeline-link:hover {
+  color: var(--stage-accent);
+  text-decoration-color: var(--stage-accent);
+}
+
 .timeline-body p {
   margin: 0;
   font-size: 0.92rem;

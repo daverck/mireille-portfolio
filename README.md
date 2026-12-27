@@ -17,7 +17,7 @@ Le site est entièrement construit en **HTML5, CSS3 moderne et JavaScript vanill
 - **Voix, ondes & scènes** :
   - **Lecteur audio SoundCloud intégré** avec sélection parmi les **19 titres** (2017–2021) et **transcription accessible** pour les 18 slams solo.
   - Passage radio sur **Radio RCF** (*Des mots sur des maux — « J’existe »*) et lien vers *Les Zakoustik’s* (**Radio Panik**).
-  - Frise des scènes et duos musicaux avec son compagnon **Julien** (*Julien Turlututu*), dont le **QUATRE Festival**, un colloque santé mentale, la *Grande Marche pour la santé mentale* et *l’Olivier* près de Tournai.
+  - Frise des scènes et duos musicaux avec son compagnon **Julien** (*Julien Turlututu*), dont le **Quatre Quarts Festival**, un colloque santé mentale, la *Grande Marche pour la santé mentale* et *l’Olivier* près de Tournai.
 - **Pair-aidance & ateliers** : présentation générale de ses ateliers d’écriture créative à Bruxelles (aucune information confidentielle sur son lieu de travail).
 - **Contact** : lien e-mail (`serckmireille@gmail.com`), page Facebook *Mine de rien*, SoundCloud, Radio RCF, et compositeur de message prêt à copier pour Messenger.
 - **Accessibilité & thème** : mode clair (*Papier aquarelle*) / mode sombre (*Scène nocturne*), respect de `prefers-reduced-motion`, navigation clavier complète, barre de navigation adaptative et mode contraste forcé Windows (`forced-colors: active`).
