@@ -963,8 +963,8 @@
     <!-- ==================== CONTACT & RÉSEAUX ==================== -->
     <section id="contact" class="section section-tinted">
       <div class="container">
-        <div class="contact-grid">
-          <div class="contact-info reveal-up">
+        <div class="contact-header reveal-up">
+          <div class="contact-header-copy">
             <p class="eyebrow">Entrer en lien</p>
             <h2>Inviter Mireille, réserver un recueil ou proposer un atelier</h2>
             <p>
@@ -972,7 +972,36 @@
               organiser un atelier d’écriture créative à Bruxelles, inviter Mireille dans une émission
               ou commander un exemplaire de <em>« Mine de rien : J’existe »</em> ?
             </p>
+          </div>
+          <figure class="editorial-vignette editorial-vignette-contact" aria-hidden="true">
+            <picture class="media-picture">
+              <source
+                type="image/avif"
+                srcset="assets/contact-lettre-640.avif 640w, assets/contact-lettre-960.avif 798w"
+                sizes="(max-width: 56rem) 70vw, 19rem"
+              >
+              <source
+                type="image/webp"
+                srcset="assets/contact-lettre-640.webp 640w, assets/contact-lettre-960.webp 798w"
+                sizes="(max-width: 56rem) 70vw, 19rem"
+              >
+              <img
+                src="assets/contact-lettre-960.jpg"
+                srcset="assets/contact-lettre-640.jpg 640w, assets/contact-lettre-960.jpg 798w"
+                sizes="(max-width: 56rem) 70vw, 19rem"
+                alt=""
+                class="editorial-vignette-img editorial-vignette-contact-img"
+                width="798"
+                height="583"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
+          </figure>
+        </div>
 
+        <div class="contact-grid">
+          <div class="contact-info reveal-up">
             <div class="organizer-print-row">
               <button type="button" id="print-sheet-btn" class="btn btn-secondary">
                 <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1032,31 +1061,6 @@
 
           <!-- Compositeur de message prêt à copier pour Messenger -->
           <div class="contact-card reveal-up">
-            <figure class="editorial-vignette editorial-vignette-contact" aria-hidden="true">
-              <picture class="media-picture">
-                <source
-                  type="image/avif"
-                  srcset="assets/contact-lettre-640.avif 640w, assets/contact-lettre-960.avif 798w"
-                  sizes="(max-width: 56rem) 82vw, 24rem"
-                >
-                <source
-                  type="image/webp"
-                  srcset="assets/contact-lettre-640.webp 640w, assets/contact-lettre-960.webp 798w"
-                  sizes="(max-width: 56rem) 82vw, 24rem"
-                >
-                <img
-                  src="assets/contact-lettre-960.jpg"
-                  srcset="assets/contact-lettre-640.jpg 640w, assets/contact-lettre-960.jpg 798w"
-                  sizes="(max-width: 56rem) 82vw, 24rem"
-                  alt=""
-                  class="editorial-vignette-img editorial-vignette-contact-img"
-                  width="798"
-                  height="583"
-                  loading="lazy"
-                  decoding="async"
-                >
-              </picture>
-            </figure>
             <h3>Préparer un message pour Mireille</h3>
             <p class="form-intro">
               Composez votre message ici : il sera prêt à copier en un clic pour l’envoyer directement sur la messagerie de sa page Facebook <em>Mine de rien</em>.
