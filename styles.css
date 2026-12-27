@@ -2373,6 +2373,29 @@ p {
   font-size: 0.88rem;
 }
 
+.upcoming-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+}
+
+.stage-link-ics {
+  margin-block-start: 0;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--stage-accent) 48%, transparent);
+  background: color-mix(in oklab, var(--stage-accent) 14%, transparent);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.stage-link-ics:hover {
+  text-decoration: none;
+  border-color: var(--stage-accent);
+  background: color-mix(in oklab, var(--stage-accent) 24%, transparent);
+}
+
 .upcoming-event-cta {
   margin-block-start: 0;
   white-space: nowrap;
