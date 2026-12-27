@@ -3147,6 +3147,30 @@ dialog::backdrop {
   border-color: color-mix(in oklab, var(--poppy) 88%, #000);
 }
 
+.dialog-action-rcf {
+  border-color: color-mix(in oklab, var(--sage) 55%, transparent);
+  background: var(--sage-soft);
+  color: var(--sage);
+  font-weight: 600;
+}
+
+.dialog-action-rcf:hover {
+  border-color: var(--sage);
+  background: color-mix(in oklab, var(--sage) 20%, var(--bg-card));
+}
+
+.poem-rcf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--sage) 16%, transparent);
+  color: var(--sage);
+  font-weight: 600;
+  font-size: 0.74rem;
+}
+
 .poem-dialog-nav-row {
   display: flex;
   flex-wrap: wrap;

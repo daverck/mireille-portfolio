@@ -342,7 +342,7 @@ function getPoemOrnamentKey(poem) {
     return poem.id;
   }
   const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
-  if (/(flamme|lumiere|soleil|envol|etincelle)/.test(haystack)) {
+  if (/(flamme|lumiere|soleil|envol|etincelle|bougie|chance)/.test(haystack)) {
     return 'lumiere';
   }
   if (poem.theme === 'voix') return 'voix';
@@ -375,7 +375,10 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
     }
 
     const audioTag = poem.soundCloudUrl
-      ? '<span class="poem-audio-badge" title="Version audio disponible">♪ Audio</span>'
+      ? '<span class="poem-audio-badge" title="Version audio disponible sur SoundCloud">♪ Audio</span>'
+      : '';
+    const rcfTag = poem.rcfEpisodeId
+      ? '<span class="poem-rcf-badge" title="Chronique audio disponible sur Radio RCF">◉ Radio RCF</span>'
       : '';
     const ornamentKey = getPoemOrnamentKey(poem);
 
@@ -385,6 +388,7 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
           <span class="poem-card-badges">
             <span class="poem-theme-badge">${poem.themeLabel}</span>
             ${audioTag}
+            ${rcfTag}
           </span>
           <span>${poem.date}</span>
         </div>
@@ -658,6 +662,7 @@ const declamationPaceSelect = document.getElementById('declamation-pace');
 const fontDecBtn = document.getElementById('poem-font-dec');
 const fontIncBtn = document.getElementById('poem-font-inc');
 const listenPoemBtn = document.getElementById('poem-listen-btn');
+const rcfPoemBtn = document.getElementById('poem-rcf-btn');
 const sharePoemBtn = document.getElementById('poem-share-btn');
 const prevPoemBtn = document.getElementById('poem-prev-btn');
 const nextPoemBtn = document.getElementById('poem-next-btn');
@@ -832,6 +837,13 @@ function populateDialog(poem) {
     listenPoemBtn.hidden = trackIdx === -1;
     listenPoemBtn.dataset.trackIndex = trackIdx === -1 ? '' : String(trackIdx);
   }
+  if (rcfPoemBtn) {
+    const rcfIdx = poem.rcfEpisodeId
+      ? RCF_EPISODES.findIndex((ep) => ep.id === poem.rcfEpisodeId)
+      : -1;
+    rcfPoemBtn.hidden = rcfIdx === -1;
+    rcfPoemBtn.dataset.rcfIndex = rcfIdx === -1 ? '' : String(rcfIdx);
+  }
 
   if (dialogBody) {
     dialogBody.innerHTML = '';
@@ -935,6 +947,19 @@ listenPoemBtn?.addEventListener('click', async () => {
     await closeTopLayer(poemDialog);
   }
   selectSoundCloudTrack(idx, true);
+  playerIframe?.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+    block: 'center',
+  });
+});
+
+rcfPoemBtn?.addEventListener('click', async () => {
+  const idx = Number.parseInt(rcfPoemBtn.dataset.rcfIndex || '', 10);
+  if (Number.isNaN(idx) || idx < 0) return;
+  if (poemDialog) {
+    await closeTopLayer(poemDialog);
+  }
+  selectRcfEpisode(idx, true);
   document.getElementById('voix')?.scrollIntoView({
     behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
     block: 'start',

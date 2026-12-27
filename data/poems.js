@@ -3,6 +3,103 @@
 
 export const POEMS = [
   {
+    id: 'j-aide-la-chance',
+    title: 'J’aide la chance',
+    subtitle: 'Allumer une bougie sur ses ténèbres',
+    date: 'Octobre 2026',
+    theme: 'brume',
+    themeLabel: 'Brume & Lumière',
+    rcfEpisodeId: '724182',
+    excerpt:
+      'J’allume une bougie pour l’éclaircie de mes ténèbres… Je le raccommode avec un joli fil doré. Ça commence avec moi, avec lui, avec vous, ici, maintenant.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 22 octobre 2026',
+    stanzas: [
+      [
+        'Ça commence. Ça commence avec toi. Ça commence avec moi.',
+        'Tout petit moi, identité plurielle complexe et réel bordel,',
+        'né il y a 36 ans ma foi.',
+      ],
+      [
+        'J’allume la lumière sur mes ténèbres.',
+        'J’allume une bougie, je souris.',
+        'Je m’assieds, je marche sur un fil, je bats des cils.',
+        'Ma boule dans le thorax doucement se dissout et je pense à vous.',
+      ],
+      [
+        'Je pense à ce beau moment malgré mes humeurs qui déraillent,',
+        'parfois se balancent, me racontent des histoires, je m’en balance.',
+        'Voyager, ne pas partir, rester.',
+        'Quelque chose de merveilleux peut encore arriver — et arrive.',
+      ],
+      [
+        'Et je pense, je pense à lui.',
+        'J’ai de la chance, j’aide la chance.',
+        'J’allume une bougie pour l’éclaircie de mes ténèbres,',
+        'ténèbres qui m’appartiennent, t’appartiennent.',
+      ],
+      [
+        'Doucement on parle, la vie c’est ici maintenant,',
+        'avec le cœur amour rouge passion.',
+        'Parfois je lui ouvre une fenêtre, celui-là, chiffonné, a ses raisons de saigner ;',
+        'je le raccommode avec un joli fil doré. Je ne peux que le cajoler et le remercier.',
+      ],
+      [
+        'Ça commence avec moi, ça commence avec lui,',
+        'ça commence avec vous,',
+        'ici, dans cette vie, maintenant, aujourd’hui.',
+      ],
+    ],
+  },
+  {
+    id: 'miracle',
+    title: 'Miracle',
+    subtitle: 'Je suis un miracle, tu es un miracle',
+    date: 'Octobre 2026',
+    theme: 'resilience',
+    themeLabel: 'Résilience',
+    rcfEpisodeId: '724181',
+    excerpt:
+      'Je suis un miracle, tu es un miracle. Viens, propageons l’espoir, mettons de la lumière dans les yeux ainsi que dans les cœurs. Soyons tendres.',
+    sourceNote: 'Chronique « Des mots sur des maux » (Radio RCF) — 8 octobre 2026',
+    stanzas: [
+      [
+        'Difficultés, obstacles à surmonter.',
+        'Je trouve les ressources, la main d’un ange pour m’élever,',
+        'ses ailes afin de me donner du zèle. Doser, oser son effort.',
+      ],
+      [
+        'C’est la course, la vie secoue, déborde, agite — qui en profite ?',
+        'Dose, médicament. Je vais bien entre autres grâce à mon traitement :',
+        'la main de l’ange, des béquilles psychologiques.',
+        'Si mon monde tourne enfin, c’est aussi grâce aux regards, paroles bienveillantes, paroles soignantes.',
+      ],
+      [
+        'Qu’est-ce que j’ai envie de cracher ce mot idiot,',
+        'de le remettre à sa place, c’est-à-dire nulle part :',
+        'personne ne mérite d’être diminué et amoindri.',
+        'À chacun ses forces, ses remèdes, à chacun ce qui l’aide.',
+      ],
+      [
+        'Je suis un miracle, tu es un miracle.',
+        'Viens, propageons l’espoir, mettons de la lumière dans les yeux ainsi que dans les cœurs.',
+        'Il en faut si peu. J’ai le droit d’être et même plus que ça :',
+        'je suis, tu es, je suis.',
+      ],
+      [
+        'Rien qu’une relation sincère me remplit de plaisir, ça m’aide à bien mûrir.',
+        'Je me bats souvent, je me débats parfois — chacun ses galères, s’aider, s’entraider.',
+        'Être dans mes godasses ou sauter bruyamment dans une flaque comme une gosse,',
+        'être responsable de mon jeu, de ma narration : j’ai le droit d’être heureuse.',
+      ],
+      [
+        'Je me rappelle mon passé qui souvent me fait des clins d’œil ;',
+        'puis je détends mon regard : bienveillance envers nos lacunes, nos tracas, nos attentions fêlées.',
+        'Je suis un miracle, tu es un miracle. Soyons tendres.',
+        'L’instant présent est à construire, sans attendre.',
+      ],
+    ],
+  },
+  {
     id: 'langage-allie',
     title: 'Le langage comme allié',
     subtitle: 'Faire écho dans le brouillard',
@@ -305,6 +402,7 @@ export const POEMS = [
     theme: 'resilience',
     themeLabel: 'Résilience',
     soundCloudUrl: 'https://soundcloud.com/user-778922505/jexiste-mireille',
+    rcfEpisodeId: '715223',
     excerpt:
       'J’ai dépassé sur le coloriage de la vie. Entre audace et maîtrise, c’est un peu la crise. Exister, c’est risquer de tout déchirer.',
     sourceNote: 'Transcrit de l’enregistrement SoundCloud « J’existe » (2020)',
