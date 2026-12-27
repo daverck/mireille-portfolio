@@ -1643,6 +1643,53 @@ p {
   gap: 0.4rem;
 }
 
+.poem-card-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: 6.75rem;
+  margin-block: 0.45rem 0.8rem;
+}
+
+.poem-card-art-img {
+  display: block;
+  max-inline-size: min(11.5rem, 85%);
+  max-block-size: 6.5rem;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .poem-card-art-img {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .poem-card:hover .poem-card-art-img {
+    transform: scale(1.045);
+  }
+}
+
+:root[data-theme="dark"] .poem-card-art-img {
+  mix-blend-mode: normal;
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.55rem;
+  background: #f6f1e8;
+  opacity: 0.9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .poem-card-art-img {
+    mix-blend-mode: normal;
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.55rem;
+    background: #f6f1e8;
+    opacity: 0.9;
+  }
+}
+
 .poem-dialog-controls [hidden] {
   display: none;
 }
@@ -2866,6 +2913,7 @@ dialog::backdrop {
   .stage-gallery,
   .editorial-vignette,
   .pillar-art,
+  .poem-card-art,
   .footer-colophon,
   .soundwave,
   .embedded-player-card,

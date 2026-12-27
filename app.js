@@ -274,6 +274,39 @@ randomPoemBtn?.addEventListener('click', () => {
   }
 });
 
+const CUSTOM_POEM_ORNAMENTS = new Set([
+  'porte-secrete',
+  'tel-un-volcan',
+  'langage-allie',
+  'nuit-vers-jour',
+  'les-declics',
+  'effet-papillon',
+  'jexiste-slam',
+  'les-mots-slam',
+  'poesie-magique',
+  'petit-bonhomme',
+  'trop-cest-trop',
+  'kaleidoscope',
+  'petites-fulgurances',
+  'je-suis-vague',
+  'entre-deux-portes',
+  'une-danse-figee',
+  'les-yeux',
+]);
+
+function getPoemOrnamentKey(poem) {
+  if (CUSTOM_POEM_ORNAMENTS.has(poem.id)) {
+    return poem.id;
+  }
+  const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
+  if (/(flamme|lumiere|soleil|envol|etincelle)/.test(haystack)) {
+    return 'lumiere';
+  }
+  if (poem.theme === 'voix') return 'voix';
+  if (poem.theme === 'brume') return 'brume';
+  return 'resilience';
+}
+
 function renderPoems(filter = currentFilter, animate = false, query = currentQuery) {
   if (!poemsGrid) return;
   const filtered = getFilteredPoems(filter, query);
@@ -301,6 +334,7 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
     const audioTag = poem.soundCloudUrl
       ? '<span class="poem-audio-badge" title="Version audio disponible">♪ Audio</span>'
       : '';
+    const ornamentKey = getPoemOrnamentKey(poem);
 
     li.innerHTML = `
       <div>
@@ -310,6 +344,13 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
             ${audioTag}
           </span>
           <span>${poem.date}</span>
+        </div>
+        <div class="poem-card-art" aria-hidden="true">
+          <picture>
+            <source type="image/avif" srcset="assets/ornament-${ornamentKey}.avif">
+            <source type="image/webp" srcset="assets/ornament-${ornamentKey}.webp">
+            <img src="assets/ornament-${ornamentKey}.jpg" alt="" class="poem-card-art-img" loading="lazy" decoding="async">
+          </picture>
         </div>
         <h3>${poem.title}</h3>
         <p class="poem-excerpt">« ${poem.excerpt} »</p>
@@ -618,39 +659,6 @@ function startDeclamation(startAt = 0) {
 
   highlight();
   declamationTimer = setInterval(highlight, paceDelay);
-}
-
-const CUSTOM_POEM_ORNAMENTS = new Set([
-  'porte-secrete',
-  'tel-un-volcan',
-  'langage-allie',
-  'nuit-vers-jour',
-  'les-declics',
-  'effet-papillon',
-  'jexiste-slam',
-  'les-mots-slam',
-  'poesie-magique',
-  'petit-bonhomme',
-  'trop-cest-trop',
-  'kaleidoscope',
-  'petites-fulgurances',
-  'je-suis-vague',
-  'entre-deux-portes',
-  'une-danse-figee',
-  'les-yeux',
-]);
-
-function getPoemOrnamentKey(poem) {
-  if (CUSTOM_POEM_ORNAMENTS.has(poem.id)) {
-    return poem.id;
-  }
-  const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
-  if (/(flamme|lumiere|soleil|envol|etincelle)/.test(haystack)) {
-    return 'lumiere';
-  }
-  if (poem.theme === 'voix') return 'voix';
-  if (poem.theme === 'brume') return 'brume';
-  return 'resilience';
 }
 
 function createPoemOrnament(poem) {
