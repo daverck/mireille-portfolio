@@ -2324,15 +2324,48 @@ p {
   align-items: start;
 }
 
-.atelier-icon {
+.atelier-art {
   grid-row: span 2;
-  inline-size: 3rem;
-  block-size: 3rem;
-  border-radius: 50%;
-  background: var(--sage-soft);
-  color: var(--sage);
-  display: grid;
-  place-items: center;
+  inline-size: 4.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+}
+
+.atelier-art-img {
+  display: block;
+  max-inline-size: 4.75rem;
+  max-block-size: 4.1rem;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+:root[data-theme="dark"] .atelier-art-img {
+  mix-blend-mode: normal;
+  border-radius: var(--radius-sm);
+  padding: 0.22rem 0.35rem;
+  background: #eae0d2;
+  border: 1px solid rgba(226, 198, 158, 0.28);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.65);
+  filter: brightness(0.88) saturate(0.95) contrast(1.04);
+  opacity: 0.94;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .atelier-art-img {
+    mix-blend-mode: normal;
+    border-radius: var(--radius-sm);
+    padding: 0.22rem 0.35rem;
+    background: #eae0d2;
+    border: 1px solid rgba(226, 198, 158, 0.28);
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.65);
+    filter: brightness(0.88) saturate(0.95) contrast(1.04);
+    opacity: 0.94;
+  }
 }
 
 .atelier-card h3 {
@@ -3037,6 +3070,7 @@ dialog::backdrop {
   .stage-gallery,
   .editorial-vignette,
   .pillar-art,
+  .atelier-art,
   .poem-card-art,
   .soundwave,
   .embedded-player-card,
