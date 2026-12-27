@@ -2645,8 +2645,8 @@ dialog::backdrop {
 
 .poem-ornament-img {
   display: block;
-  max-inline-size: min(13.5rem, 62vw);
-  max-block-size: 7.25rem;
+  max-inline-size: min(17.5rem, 72vw);
+  max-block-size: 9.25rem;
   inline-size: auto;
   block-size: auto;
   object-fit: contain;
