@@ -1083,13 +1083,54 @@ p {
   }
 }
 
+.pillar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 0.65rem;
+}
+
 .pillar-num {
   display: inline-block;
   font-family: var(--font-serif);
   font-size: 1.35rem;
   font-weight: 600;
   color: var(--poppy);
-  margin-block-end: 0.5rem;
+  line-height: 1;
+}
+
+.pillar-art {
+  flex-shrink: 0;
+}
+
+.pillar-art-img {
+  display: block;
+  max-inline-size: 4.5rem;
+  max-block-size: 4.1rem;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+:root[data-theme="dark"] .pillar-art-img {
+  mix-blend-mode: normal;
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.35rem;
+  background: #f6f1e8;
+  opacity: 0.9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pillar-art-img {
+    mix-blend-mode: normal;
+    border-radius: var(--radius-sm);
+    padding: 0.2rem 0.35rem;
+    background: #f6f1e8;
+    opacity: 0.9;
+  }
 }
 
 .pillar-card h3 {
@@ -2824,6 +2865,7 @@ dialog::backdrop {
   .stage-motes,
   .stage-gallery,
   .editorial-vignette,
+  .pillar-art,
   .footer-colophon,
   .soundwave,
   .embedded-player-card,
