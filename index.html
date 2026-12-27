@@ -1158,18 +1158,30 @@
           <p class="poem-dialog-meta" id="poem-dialog-meta"></p>
           <h1 id="poem-dialog-title" class="poem-dialog-title"></h1>
         </div>
-        <button
-          type="button"
-          class="dialog-close"
-          id="poem-dialog-close"
-          aria-label="Fermer le poème"
-          autofocus
-        >
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="poem-dialog-header-actions">
+          <button type="button" id="poem-share-btn" class="dialog-icon-btn" aria-label="Partager ce poème">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"></circle>
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="19" r="3"></circle>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+            </svg>
+            <span class="poem-share-label">Partager</span>
+          </button>
+          <button
+            type="button"
+            class="dialog-close"
+            id="poem-dialog-close"
+            aria-label="Fermer le poème"
+            autofocus
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="poem-reader-toolbar">
@@ -1209,21 +1221,11 @@
 
       <div class="poem-dialog-footer">
         <div class="poem-dialog-actions">
-          <button type="button" id="declamation-toggle" class="btn btn-secondary">
+          <button type="button" id="declamation-toggle" class="dialog-action-btn">
             Mode déclamation
           </button>
-          <button type="button" id="poem-share-btn" class="btn btn-ghost">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="18" cy="5" r="3"></circle>
-              <circle cx="6" cy="12" r="3"></circle>
-              <circle cx="18" cy="19" r="3"></circle>
-              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-            </svg>
-            <span class="poem-share-label">Partager</span>
-          </button>
-          <button type="button" id="poem-listen-btn" class="btn btn-primary" hidden>
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="currentColor">
+          <button type="button" id="poem-listen-btn" class="dialog-action-btn dialog-action-primary" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
               <polygon points="7,5 19,12 7,19"></polygon>
             </svg>
             <span>Écouter la version slamée</span>
@@ -1233,10 +1235,10 @@
         <div class="poem-dialog-nav-row">
           <p class="poem-dialog-source" id="poem-dialog-source"></p>
           <div class="poem-dialog-nav">
-            <button type="button" id="poem-prev-btn" class="btn btn-ghost" aria-label="Poème précédent">
+            <button type="button" id="poem-prev-btn" class="dialog-nav-btn" aria-label="Poème précédent">
               ← Précédent
             </button>
-            <button type="button" id="poem-next-btn" class="btn btn-ghost" aria-label="Poème suivant">
+            <button type="button" id="poem-next-btn" class="dialog-nav-btn" aria-label="Poème suivant">
               Suivant →
             </button>
           </div>

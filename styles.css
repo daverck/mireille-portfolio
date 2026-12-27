@@ -2626,6 +2626,35 @@ dialog::backdrop {
   font-size: clamp(1.65rem, 1.35rem + 1.2vw, 2.3rem);
 }
 
+.poem-dialog-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.dialog-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-block-size: 2.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.dialog-icon-btn:hover {
+  background: var(--poppy-soft);
+  border-color: var(--poppy);
+  color: var(--ink);
+}
+
 .dialog-close {
   flex-shrink: 0;
   inline-size: 2.75rem;
@@ -2791,10 +2820,10 @@ dialog::backdrop {
 }
 
 .poem-dialog-footer {
-  padding: 1rem 1.75rem 1.25rem;
+  padding: 0.9rem 1.75rem 1.15rem;
   border-block-start: 1px solid var(--border);
   display: grid;
-  gap: 0.75rem;
+  gap: 0.7rem;
   background: var(--bg-tinted);
 }
 
@@ -2802,7 +2831,48 @@ dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
+}
+
+.dialog-action-btn,
+.dialog-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 2.35rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.dialog-action-btn[hidden],
+.btn[hidden] {
+  display: none;
+}
+
+.dialog-action-btn:hover,
+.dialog-nav-btn:hover {
+  border-color: var(--poppy);
+  background: var(--poppy-soft);
+}
+
+.dialog-action-primary {
+  background: var(--poppy);
+  border-color: var(--poppy);
+  color: var(--poppy-ink);
+  font-weight: 600;
+}
+
+.dialog-action-primary:hover {
+  background: color-mix(in oklab, var(--poppy) 88%, #000);
+  border-color: color-mix(in oklab, var(--poppy) 88%, #000);
 }
 
 .poem-dialog-nav-row {
@@ -2810,21 +2880,21 @@ dialog::backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem 1rem;
+  gap: 0.6rem 1rem;
   padding-block-start: 0.65rem;
   border-block-start: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
 }
 
 .poem-dialog-source {
   margin: 0;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   color: var(--ink-subtle);
 }
 
 .poem-dialog-nav {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-inline-start: auto;
   flex-shrink: 0;
 }
