@@ -2410,11 +2410,6 @@ p {
   background: color-mix(in oklab, var(--stage-accent) 24%, transparent);
 }
 
-.upcoming-event-cta {
-  margin-block-start: 0;
-  white-space: nowrap;
-}
-
 .timeline {
   list-style: none;
   margin: 0;
