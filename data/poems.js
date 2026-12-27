@@ -425,14 +425,22 @@ export const POEMS = [
   {
     id: 'petites-fulgurances',
     title: 'Petites fulgurances',
-    subtitle: 'Rêve · Pas sage · Cliché · Cache-cache · Oublis',
+    subtitle: 'Rêve · Pas sage · Cliché · La pomme · De cœur à cœur',
     date: 'Archives poétiques',
     theme: 'voix',
     themeLabel: 'Mots & Voix',
     excerpt:
-      'Rêve : s’envoler, juste assez pour rêver de la réalité. Cache-cache : je me cache et m’étonne de ne plus me retrouver.',
-    sourceNote: 'Expressions libres — Mine de rien',
+      'Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
+    sourceNote: 'Carnets manuscrits & expressions libres — Mine de rien',
     stanzas: [
+      [
+        'La pomme — Si t’es comme moi, comme une pomme,',
+        'la vie, les vers t’ont bouffée : ça prouve que t’as du goût.',
+      ],
+      [
+        'De cœur à cœur — Je crois aux aides que je n’ai pas toujours sous les yeux,',
+        'mais qui sont là, de cœur à cœur.',
+      ],
       [
         'Rêve — S’envoler, juste assez pour rêver de la réalité.',
       ],
@@ -721,6 +729,7 @@ export const SOUNDCLOUD_TRACKS = [
 
 export const HERO_WHISPERS = [
   '« Avec tes yeux embrumés, tu es bienvenu dans mon univers — Je suis brouillard, tu peux t’avancer prudemment au travers. »',
+  '« Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût. »',
   '« J’ai dépassé sur le coloriage de la vie… Exister, c’est risquer de tout déchirer. »',
   '« Les clichés que tu te fais restent figés, pendant que moi, j’avance : je suis en continuel mouvement. »',
   '« La poésie fabrique avec du fragile du doux qui touche et caresse le cœur des gens. »',
