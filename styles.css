@@ -2304,6 +2304,80 @@ p {
   font-weight: 600;
 }
 
+.upcoming-event-card {
+  margin-block-end: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.65rem);
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--stage-poppy) 14%, var(--stage-surface)) 0%,
+    color-mix(in oklab, var(--stage-surface) 90%, transparent) 65%
+  );
+  border: 1px solid color-mix(in oklab, var(--stage-accent) 52%, transparent);
+  display: grid;
+  gap: 0.85rem;
+}
+
+.upcoming-event-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.84rem;
+}
+
+.badge-upcoming {
+  background: color-mix(in oklab, var(--stage-poppy) 28%, transparent);
+  color: #ffd7cc;
+}
+
+.upcoming-event-date {
+  font-weight: 600;
+  color: var(--stage-accent);
+  letter-spacing: 0.02em;
+}
+
+.upcoming-event-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+}
+
+.upcoming-event-body > div {
+  flex: 1 1 28rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.upcoming-event-body h4 {
+  font-size: clamp(1.3rem, 1.12rem + 0.55vw, 1.58rem);
+  color: var(--stage-ink);
+  margin: 0;
+}
+
+.upcoming-event-body p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--stage-muted);
+  max-inline-size: 64ch;
+}
+
+.upcoming-event-body strong {
+  color: var(--stage-ink);
+}
+
+.upcoming-event-place {
+  font-size: 0.88rem;
+}
+
+.upcoming-event-cta {
+  margin-block-start: 0;
+  white-space: nowrap;
+}
+
 .timeline {
   list-style: none;
   margin: 0;
