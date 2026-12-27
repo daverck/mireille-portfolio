@@ -1052,3 +1052,50 @@ contactForm?.addEventListener('submit', async (event) => {
   }
   announce(copied ? 'Message copié dans le presse-papiers.' : 'Message prêt à envoyer.');
 });
+
+// ==========================================================================
+// 9. Bouton discret « Haut de page » après défilement
+// ==========================================================================
+const backToTopBtn = document.getElementById('back-to-top');
+
+if (backToTopBtn) {
+  let topTicking = false;
+
+  const updateBackToTop = () => {
+    topTicking = false;
+    const show = window.scrollY > 680;
+    if (show) {
+      if (backToTopBtn.hidden) backToTopBtn.hidden = false;
+      requestAnimationFrame(() => backToTopBtn.classList.add('is-visible'));
+    } else {
+      backToTopBtn.classList.remove('is-visible');
+      if (prefersReducedMotion.matches) backToTopBtn.hidden = true;
+    }
+  };
+
+  backToTopBtn.addEventListener('transitionend', () => {
+    if (!backToTopBtn.classList.contains('is-visible')) {
+      backToTopBtn.hidden = true;
+    }
+  });
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!topTicking) {
+        topTicking = true;
+        requestAnimationFrame(updateBackToTop);
+      }
+    },
+    { passive: true }
+  );
+
+  backToTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+    });
+  });
+
+  updateBackToTop();
+}

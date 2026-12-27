@@ -3017,6 +3017,52 @@ dialog::backdrop {
   margin-block: 1.25rem 0.5rem;
 }
 
+/* Bouton discret « Haut de page » */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: clamp(1rem, 3vw, 1.75rem);
+  inset-block-end: clamp(1rem, 3vw, 1.75rem);
+  z-index: 250;
+  inline-size: 2.85rem;
+  block-size: 2.85rem;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in oklab, var(--bg-card) 92%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
+
+.back-to-top:hover {
+  border-color: var(--poppy);
+  background: var(--poppy-soft);
+  color: var(--poppy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transform: none;
+    transition: opacity 0.1s ease;
+  }
+}
+
 /* ==================== VERSION IMPRIMABLE / FICHE PDF ORGANISATEURS ==================== */
 @media print {
   @page {
@@ -3062,7 +3108,8 @@ dialog::backdrop {
   .stage-card-actions,
   .organizer-print-row,
   .contact-card,
-  .poem-dialog {
+  .poem-dialog,
+  .back-to-top {
     display: none !important;
   }
 
