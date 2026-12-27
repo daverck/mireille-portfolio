@@ -1215,7 +1215,21 @@ contactForm?.addEventListener('submit', async (event) => {
 });
 
 // ==========================================================================
-// 9. Bouton discret « Haut de page » après défilement
+// 11. Masquage automatique des boutons d’événement une fois la date passée
+// ==========================================================================
+document.querySelectorAll('.upcoming-event-card[data-event-end]').forEach((card) => {
+  const endTs = Date.parse(card.dataset.eventEnd || '');
+  if (Number.isNaN(endTs) || Date.now() <= endTs) return;
+
+  card.classList.add('is-past');
+  const badge = card.querySelector('.badge-upcoming');
+  if (badge) badge.textContent = 'Rencontre passée';
+  const actions = card.querySelector('.upcoming-event-actions');
+  if (actions) actions.hidden = true;
+});
+
+// ==========================================================================
+// 12. Bouton discret « Haut de page » après défilement
 // ==========================================================================
 const backToTopBtn = document.getElementById('back-to-top');
 

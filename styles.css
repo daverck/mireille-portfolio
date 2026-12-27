@@ -2380,6 +2380,20 @@ p {
   gap: 0.65rem 1.15rem;
 }
 
+.upcoming-event-actions[hidden] {
+  display: none;
+}
+
+.upcoming-event-card.is-past {
+  border-color: var(--stage-border);
+  background: color-mix(in oklab, var(--stage-surface) 78%, transparent);
+}
+
+.upcoming-event-card.is-past .badge-upcoming {
+  background: color-mix(in oklab, var(--stage-muted) 18%, transparent);
+  color: var(--stage-muted);
+}
+
 .stage-link-ics {
   margin-block-start: 0;
   padding: 0.35rem 0.85rem;
