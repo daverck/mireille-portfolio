@@ -19,7 +19,7 @@ Le site est entièrement construit en **HTML5, CSS3 moderne et JavaScript vanill
   - Passage radio sur **Radio RCF** (*Des mots sur des maux — « J’existe »*) et lien vers *Les Zakoustik’s* (**Radio Panik**).
   - Frise des scènes et duos musicaux avec son compagnon **Julien** (*Julien Turlututu*), dont le **QUATRE Festival**, un colloque santé mentale, la *Grande Marche pour la santé mentale* et *l’Olivier* près de Tournai.
 - **Pair-aidance & ateliers** : présentation générale de ses ateliers d’écriture créative à Bruxelles (aucune information confidentielle sur son lieu de travail).
-- **Contact** : lien e-mail (`serckmireille@gmail.com`), blog (*Le blog de Mimi*), page Facebook *Mine de rien*, SoundCloud, et compositeur de message prêt à copier pour Messenger.
+- **Contact** : lien e-mail (`serckmireille@gmail.com`), page Facebook *Mine de rien*, SoundCloud, Radio RCF, et compositeur de message prêt à copier pour Messenger.
 - **Accessibilité & thème** : mode clair (*Papier aquarelle*) / mode sombre (*Scène nocturne*), respect de `prefers-reduced-motion`, navigation clavier complète, barre de navigation adaptative et mode contraste forcé Windows (`forced-colors: active`).
 
 ---
@@ -84,4 +84,4 @@ Aucun build n’est nécessaire. Déposez simplement les fichiers du dossier sur
 ## Droits & sources
 
 Textes, poèmes et enregistrements © **Mireille Serck** (*Mine de rien* / *Do ré mi reille*).  
-Sources publiques utilisées : page Facebook *Mine de rien*, *Le blog de Mimi*, profil SoundCloud public, fiches du recueil *Mine de rien : J’existe* (BoD).
+Sources publiques utilisées : page Facebook *Mine de rien*, profil SoundCloud public, Radio RCF, fiches du recueil *Mine de rien : J’existe* (BoD).

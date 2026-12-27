@@ -1,5 +1,5 @@
 // Catalogue des textes originaux et pistes audio de Mireille Serck (« Mine de rien » / « Do ré mi reille »)
-// Sources : page Facebook « Mine de rien », blog « Le blog de Mimi » (webnode.be) et SoundCloud public.
+// Sources : page Facebook « Mine de rien » et SoundCloud public.
 
 export const POEMS = [
   {
@@ -105,13 +105,13 @@ export const POEMS = [
     id: 'tel-un-volcan',
     title: 'Tel un volcan',
     subtitle: 'Il y a l’être et le paraître…',
-    date: 'Le blog de Mimi',
+    date: 'Archives poétiques',
     theme: 'resilience',
     themeLabel: 'Résilience',
     soundCloudUrl: 'https://soundcloud.com/user-778922505/la-timide',
     excerpt:
       'Tu vois, ce que tu appelles la timidité, c’est un combat entre l’expression et la pression, entre l’être et le paraître.',
-    sourceNote: 'Issu du blog « Le blog de Mimi » (À propos)',
+    sourceNote: 'Archives poétiques — Mine de rien',
     stanzas: [
       [
         'Qu’est-ce qui la tracasse ? Qu’est-ce qu’elle cache ?',
@@ -372,12 +372,12 @@ export const POEMS = [
     id: 'trop-cest-trop',
     title: 'Trop c’est trop !',
     subtitle: 'Celui qui n’a jamais été perdu…',
-    date: 'Le blog de Mimi',
+    date: 'Archives poétiques',
     theme: 'brume',
     themeLabel: 'Brume & Lumière',
     excerpt:
       'Celui qui n’a jamais été perdu a-t-il un jour trouvé, s’est-il un jour retrouvé ?',
-    sourceNote: 'Issu du blog « Le blog de Mimi »',
+    sourceNote: 'Archives poétiques — Mine de rien',
     stanzas: [
       [
         'Y’a trop à digérer ! Trop à porter !',
@@ -426,12 +426,12 @@ export const POEMS = [
     id: 'petites-fulgurances',
     title: 'Petites fulgurances',
     subtitle: 'Rêve · Pas sage · Cliché · Cache-cache · Oublis',
-    date: 'Le blog de Mimi',
+    date: 'Archives poétiques',
     theme: 'voix',
     themeLabel: 'Mots & Voix',
     excerpt:
       'Rêve : s’envoler, juste assez pour rêver de la réalité. Cache-cache : je me cache et m’étonne de ne plus me retrouver.',
-    sourceNote: 'Expressions libres — « Le blog de Mimi » & page « Mine de rien »',
+    sourceNote: 'Expressions libres — Mine de rien',
     stanzas: [
       [
         'Rêve — S’envoler, juste assez pour rêver de la réalité.',
