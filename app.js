@@ -630,8 +630,12 @@ const CUSTOM_POEM_ORNAMENTS = new Set([
   'jexiste-slam',
   'les-mots-slam',
   'poesie-magique',
+  'petit-bonhomme',
   'trop-cest-trop',
   'kaleidoscope',
+  'entre-deux-portes',
+  'une-danse-figee',
+  'les-yeux',
 ]);
 
 function getPoemOrnamentKey(poem) {
