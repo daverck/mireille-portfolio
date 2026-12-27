@@ -633,6 +633,8 @@ const CUSTOM_POEM_ORNAMENTS = new Set([
   'petit-bonhomme',
   'trop-cest-trop',
   'kaleidoscope',
+  'petites-fulgurances',
+  'je-suis-vague',
   'entre-deux-portes',
   'une-danse-figee',
   'les-yeux',
