@@ -2505,6 +2505,41 @@ p {
   background: #0d0a09;
 }
 
+.stage-photo-trigger {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  text-align: start;
+}
+
+.stage-photo-zoom {
+  position: absolute;
+  inset-inline-end: 0.7rem;
+  inset-block-end: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.1rem;
+  block-size: 2.1rem;
+  border-radius: 999px;
+  background: rgba(18, 14, 15, 0.72);
+  color: var(--stage-ink);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(4px);
+  opacity: 0.75;
+  transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.stage-photo-trigger:hover .stage-photo-zoom,
+.stage-photo-trigger:focus-visible .stage-photo-zoom {
+  opacity: 1;
+  background: var(--stage-poppy);
+  border-color: var(--stage-poppy);
+  transform: scale(1.06);
+}
+
 .stage-photo-img {
   inline-size: 100%;
   block-size: 100%;
@@ -3531,6 +3566,152 @@ dialog::backdrop {
   }
 }
 
+/* ==================== LIGHTBOX PHOTOS DE SCÈNE ==================== */
+.photo-lightbox {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--stage-border);
+  border-radius: var(--radius-lg);
+  inline-size: min(58rem, calc(100dvw - 2rem));
+  max-block-size: min(92dvh, 56rem);
+  background: #141112;
+  color: var(--stage-ink);
+  box-shadow: 0 32px 80px -18px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.28s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.96);
+  }
+}
+
+.photo-lightbox[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+:is(.photo-lightbox[open]):where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.96);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(10, 8, 9, 0.82);
+    backdrop-filter: blur(6px);
+
+    @starting-style {
+      background-color: rgba(10, 8, 9, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+.lightbox-inner {
+  display: flex;
+  flex-direction: column;
+  max-block-size: min(92dvh, 56rem);
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1.25rem;
+  border-block-end: 1px solid var(--stage-border);
+}
+
+.lightbox-counter {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--stage-accent);
+}
+
+.lightbox-close {
+  border-color: var(--stage-border);
+  background: color-mix(in oklab, var(--stage-surface) 75%, transparent);
+  color: var(--stage-ink);
+}
+
+.lightbox-close:hover {
+  border-color: var(--stage-accent);
+  background: color-mix(in oklab, var(--stage-accent) 20%, transparent);
+}
+
+.lightbox-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b090a;
+  padding: 0.75rem;
+  min-block-size: 14rem;
+  overflow: hidden;
+}
+
+.lightbox-img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: min(68dvh, 40rem);
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+}
+
+.lightbox-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  padding: 0.95rem 1.25rem;
+  border-block-start: 1px solid var(--stage-border);
+}
+
+.lightbox-caption {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--stage-muted);
+  flex: 1 1 20rem;
+}
+
+.lightbox-caption strong {
+  color: var(--stage-ink);
+}
+
+.lightbox-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-inline-start: auto;
+}
+
+.lightbox-nav-btn {
+  border-color: var(--stage-border);
+  background: color-mix(in oklab, var(--stage-surface) 80%, transparent);
+  color: var(--stage-ink);
+}
+
+.lightbox-nav-btn:hover {
+  border-color: var(--stage-accent);
+  background: color-mix(in oklab, var(--stage-accent) 20%, transparent);
+}
+
 /* ==================== VERSION IMPRIMABLE / FICHE PDF ORGANISATEURS ==================== */
 @media print {
   @page {
@@ -3578,6 +3759,7 @@ dialog::backdrop {
   .organizer-print-row,
   .contact-card,
   .poem-dialog,
+  .photo-lightbox,
   .back-to-top {
     display: none !important;
   }

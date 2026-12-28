@@ -826,7 +826,12 @@
 
           <div class="stage-gallery">
             <figure class="stage-photo-card">
-              <div class="stage-photo-frame">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="0"
+                aria-label="Agrandir la photo : Au micro — Déclamation de slam sur scène"
+              >
                 <picture class="media-picture">
                   <source
                     type="image/avif"
@@ -850,14 +855,27 @@
                     decoding="async"
                   >
                 </picture>
-              </div>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
               <figcaption class="stage-photo-caption">
                 <strong>Au micro</strong> — Déclamation de slam sur scène, entre souffle intime et intensité vocale.
               </figcaption>
             </figure>
 
             <figure class="stage-photo-card">
-              <div class="stage-photo-frame">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="1"
+                aria-label="Agrandir la photo : En duo avec Julien au Quatre Quarts Festival"
+              >
                 <picture class="media-picture">
                   <source
                     type="image/avif"
@@ -881,14 +899,27 @@
                     decoding="async"
                   >
                 </picture>
-              </div>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
               <figcaption class="stage-photo-caption">
                 <strong>En duo avec Julien</strong> — Poésie parlée et clarinette en direct sur scène (Quatre Quarts Festival).
               </figcaption>
             </figure>
 
             <figure class="stage-photo-card">
-              <div class="stage-photo-frame">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="2"
+                aria-label="Agrandir la photo : En solo sur scène"
+              >
                 <picture class="media-picture">
                   <source
                     type="image/avif"
@@ -912,7 +943,15 @@
                     decoding="async"
                   >
                 </picture>
-              </div>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
               <figcaption class="stage-photo-caption">
                 <strong>En solo sur scène</strong> — Textes en main, présence habitée et parole vivante.
               </figcaption>
@@ -1411,6 +1450,41 @@
               Suivant →
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==================== LIGHTBOX PHOTOS DE SCÈNE ==================== -->
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="dialog-close lightbox-close"
+          aria-label="Fermer la photo"
+          autofocus
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" class="dialog-nav-btn lightbox-nav-btn" aria-label="Photo précédente">
+            ← Précédente
+          </button>
+          <button type="button" id="lightbox-next" class="dialog-nav-btn lightbox-nav-btn" aria-label="Photo suivante">
+            Suivante →
+          </button>
         </div>
       </div>
     </div>

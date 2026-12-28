@@ -1583,7 +1583,103 @@ contactForm?.addEventListener('submit', async (event) => {
 });
 
 // ==========================================================================
-// 11. Masquage automatique des boutons d’événement une fois la date passée
+// 11. Lightbox native <dialog> pour les photos de scène
+// ==========================================================================
+const photoLightbox = document.getElementById('photo-lightbox');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxCaption = document.getElementById('lightbox-caption');
+const lightboxCounter = document.getElementById('lightbox-counter');
+const lightboxClose = document.getElementById('lightbox-close');
+const lightboxPrev = document.getElementById('lightbox-prev');
+const lightboxNext = document.getElementById('lightbox-next');
+const stagePhotoTriggers = Array.from(document.querySelectorAll('.stage-photo-trigger[data-lightbox-index]'));
+
+const stagePhotos = stagePhotoTriggers.map((trigger) => {
+  const card = trigger.closest('.stage-photo-card');
+  const img = trigger.querySelector('img');
+  const caption = card?.querySelector('.stage-photo-caption');
+  return {
+    src: img?.getAttribute('src') || '',
+    alt: img?.getAttribute('alt') || '',
+    captionHtml: caption?.innerHTML || '',
+    captionText: caption?.textContent?.trim() || '',
+  };
+});
+
+let activePhotoIndex = 0;
+
+function showLightboxPhoto(index, announceChange = false) {
+  if (stagePhotos.length === 0) return;
+  activePhotoIndex = (index + stagePhotos.length) % stagePhotos.length;
+  const item = stagePhotos[activePhotoIndex];
+  if (lightboxImg) {
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+  }
+  if (lightboxCaption) {
+    lightboxCaption.innerHTML = item.captionHtml;
+  }
+  if (lightboxCounter) {
+    lightboxCounter.textContent = `${activePhotoIndex + 1} / ${stagePhotos.length}`;
+  }
+  if (announceChange) {
+    announce(`Photo ${activePhotoIndex + 1} sur ${stagePhotos.length} : ${item.captionText}`);
+  }
+}
+
+stagePhotoTriggers.forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const idx = Number.parseInt(trigger.dataset.lightboxIndex || '0', 10);
+    if (!photoLightbox || Number.isNaN(idx)) return;
+    showLightboxPhoto(idx, false);
+    if (!photoLightbox.open) {
+      photoLightbox.showModal();
+    }
+    announce(`Photo agrandie : ${stagePhotos[activePhotoIndex]?.captionText || ''}`);
+  });
+});
+
+lightboxClose?.addEventListener('click', () => {
+  if (photoLightbox) closeTopLayer(photoLightbox);
+});
+
+lightboxPrev?.addEventListener('click', () => showLightboxPhoto(activePhotoIndex - 1, true));
+lightboxNext?.addEventListener('click', () => showLightboxPhoto(activePhotoIndex + 1, true));
+
+photoLightbox?.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeTopLayer(photoLightbox);
+});
+
+photoLightbox?.addEventListener('keydown', (event) => {
+  if (!photoLightbox.open) return;
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    showLightboxPhoto(activePhotoIndex + 1, true);
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    showLightboxPhoto(activePhotoIndex - 1, true);
+  }
+});
+
+if (photoLightbox && !('closedBy' in HTMLDialogElement.prototype)) {
+  const isOutside = (e, dialog) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  photoLightbox.addEventListener('pointerdown', (e) => {
+    pressedOutside = isOutside(e, photoLightbox);
+  });
+  photoLightbox.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutside(e, photoLightbox)) {
+      closeTopLayer(photoLightbox);
+    }
+  });
+}
+
+// ==========================================================================
+// 11b. Masquage automatique des boutons d’événement une fois la date passée
 // ==========================================================================
 document.querySelectorAll('.upcoming-event-card[data-event-end]').forEach((card) => {
   const endTs = Date.parse(card.dataset.eventEnd || '');
