@@ -1529,6 +1529,16 @@ p {
   text-align: center;
 }
 
+.poems-more-wrap {
+  margin-block-start: 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.poems-more-wrap[hidden] {
+  display: none;
+}
+
 .poems-empty[hidden] {
   display: none;
 }
@@ -3553,6 +3563,7 @@ dialog::backdrop {
   .whisper-actions,
   .book-actions,
   .anthology-controls,
+  .poems-more-wrap,
   .poem-open-btn,
   .stage-bg,
   .stage-motes,

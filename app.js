@@ -284,6 +284,10 @@ const poemSearchInput = document.getElementById('poem-search');
 const poemsEmpty = document.getElementById('poems-empty');
 const poemsEmptyText = document.getElementById('poems-empty-text');
 const poemsResetBtn = document.getElementById('poems-reset-btn');
+const poemsMoreWrap = document.getElementById('poems-more-wrap');
+const poemsMoreBtn = document.getElementById('poems-more-btn');
+const INITIAL_POEMS_COUNT = 6;
+let showAllPoems = false;
 let currentFilter = 'all';
 let currentQuery = '';
 let searchAnnounceTimer = null;
@@ -350,9 +354,12 @@ function getPoemOrnamentKey(poem) {
   return 'resilience';
 }
 
-function renderPoems(filter = currentFilter, animate = false, query = currentQuery) {
+function renderPoems(filter = currentFilter, animate = false, query = currentQuery, animateFrom = 0) {
   if (!poemsGrid) return;
   const filtered = getFilteredPoems(filter, query);
+  const isSearching = query.trim().length > 0;
+  const limit = showAllPoems || isSearching ? filtered.length : Math.min(INITIAL_POEMS_COUNT, filtered.length);
+  const visible = filtered.slice(0, limit);
 
   poemsGrid.innerHTML = '';
 
@@ -367,11 +374,12 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
     }
   }
 
-  filtered.forEach((poem, idx) => {
+  visible.forEach((poem, idx) => {
     const li = document.createElement('li');
-    li.className = animate ? 'poem-card is-stagger-in' : 'poem-card';
-    if (animate) {
-      li.style.setProperty('--stagger-i', String(Math.min(idx, 10)));
+    const shouldAnimate = animate && idx >= animateFrom;
+    li.className = shouldAnimate ? 'poem-card is-stagger-in' : 'poem-card';
+    if (shouldAnimate) {
+      li.style.setProperty('--stagger-i', String(Math.min(idx - animateFrom, 10)));
     }
 
     const audioTag = poem.soundCloudUrl
@@ -414,7 +422,36 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
 
     poemsGrid.appendChild(li);
   });
+
+  if (poemsMoreWrap && poemsMoreBtn) {
+    const canToggle = !isSearching && filtered.length > INITIAL_POEMS_COUNT;
+    poemsMoreWrap.hidden = !canToggle;
+    if (canToggle) {
+      const remaining = filtered.length - INITIAL_POEMS_COUNT;
+      poemsMoreBtn.setAttribute('aria-expanded', String(showAllPoems));
+      poemsMoreBtn.textContent = showAllPoems
+        ? `Réduire à ${INITIAL_POEMS_COUNT} textes`
+        : `Afficher les ${remaining} autres textes (${filtered.length} au total)`;
+    }
+  }
 }
+
+poemsMoreBtn?.addEventListener('click', () => {
+  showAllPoems = !showAllPoems;
+  renderPoems(currentFilter, showAllPoems, currentQuery, showAllPoems ? INITIAL_POEMS_COUNT : 0);
+  const total = getFilteredPoems(currentFilter, currentQuery).length;
+  announce(
+    showAllPoems
+      ? `Tous les ${total} textes sont affichés.`
+      : `Affichage réduit aux ${INITIAL_POEMS_COUNT} textes les plus récents.`
+  );
+  if (!showAllPoems) {
+    document.getElementById('textes')?.scrollIntoView({
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  }
+});
 
 renderPoems('all');
 
@@ -941,6 +978,7 @@ tracksToggle?.addEventListener('click', () => {
 for (const btn of filterButtons) {
   btn.addEventListener('click', () => {
     currentFilter = btn.dataset.filter || 'all';
+    showAllPoems = false;
     for (const b of filterButtons) {
       const active = b === btn;
       b.classList.toggle('is-active', active);

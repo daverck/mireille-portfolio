@@ -509,6 +509,18 @@
           <!-- Peuplé dynamiquement depuis data/poems.js avec fallback noscript -->
         </ul>
 
+        <div id="poems-more-wrap" class="poems-more-wrap" hidden>
+          <button
+            type="button"
+            id="poems-more-btn"
+            class="btn btn-secondary"
+            aria-expanded="false"
+            aria-controls="poems-grid"
+          >
+            Afficher tous les textes
+          </button>
+        </div>
+
         <div id="poems-empty" class="poems-empty" hidden>
           <p id="poems-empty-text"></p>
           <button type="button" id="poems-reset-btn" class="btn btn-secondary">Afficher tous les textes</button>
