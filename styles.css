@@ -1962,13 +1962,12 @@ p {
   padding-inline-end: 0;
 }
 
-@media (max-width: 42rem) {
-  .rcf-episodes-grid {
-    grid-template-columns: 1fr;
-  }
+.rcf-episodes-grid > li {
+  min-inline-size: 0;
 }
 
 .rcf-episodes-grid .track-name {
+  min-inline-size: 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1977,6 +1976,28 @@ p {
 .rcf-episodes-grid .track-meta {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+@media (max-width: 42rem) {
+  .rcf-episodes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rcf-episodes-grid .track-btn {
+    flex-wrap: wrap;
+    row-gap: 0.18rem;
+  }
+
+  .rcf-episodes-grid .track-name {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .rcf-episodes-grid .track-meta {
+    flex-basis: 100%;
+    margin-inline-start: 1.4rem;
+  }
 }
 
 .player-transcript {
