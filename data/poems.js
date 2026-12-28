@@ -824,7 +824,7 @@ export const POEMS = [
   },
 ];
 
-// Catalogue complet des 19 titres SoundCloud avec transcriptions accessibles
+// Catalogue complet des 19 titres SoundCloud avec transcriptions aérées (vers & strophes)
 export const SOUNDCLOUD_TRACKS = [
   {
     title: 'Imagine',
@@ -832,7 +832,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2021',
     url: 'https://soundcloud.com/user-778922505/imagine-mireille',
     transcript:
-      '« Imagine une brise d’été, souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan, ces gestes déposés tendrement… Imagine la bête à bon Dieu, un ange sans ses ailes, le pouvoir des vœux, la porte qui ouvre les cieux… Imagine-nous, grains de sable dans l’univers. Imagine la poésie sans un brin de lumière. »',
+      'Imagine une brise d’été,\nsouviens-toi du dernier baiser échangé.\nImagine la douce caresse de l’écume sur l’océan,\nces gestes déposés tendrement…\n\nImagine la bête à bon Dieu,\nun ange sans ses ailes,\nle pouvoir des vœux,\nla porte qui ouvre les cieux…\n\nImagine-nous, grains de sable dans l’univers.\nImagine la poésie sans un brin de lumière.',
   },
   {
     title: 'J’existe',
@@ -840,7 +840,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2020',
     url: 'https://soundcloud.com/user-778922505/jexiste-mireille',
     transcript:
-      '« J’existe. Je me risque. J’ai dépassé sur le coloriage de la vie. J’ai même fait un gros gribouillis, juste comme ça, parce que j’en avais envie… Parfois je m’active tel un cheval : je saute les obstacles un par un, je cavale. Puis d’un coup, je freine. Je bride l’animal… S’il suffisait de respirer, de s’entraider, de s’écouter : pour ça il faut s’ouvrir, comme une fleur. Entre audace et maîtrise, c’est un peu la crise. La vie, c’est un peu se chercher. Exister, c’est risquer de tout déchirer. »',
+      'J’existe. Je me risque.\nJ’ai dépassé sur le coloriage de la vie.\nJ’ai même fait un gros gribouillis,\njuste comme ça, parce que j’en avais envie…\n\nParfois je m’active tel un cheval :\nje saute les obstacles un par un, je cavale.\nPuis d’un coup, je freine.\nJe bride l’animal…\n\nS’il suffisait de respirer, de s’entraider, de s’écouter :\npour ça il faut s’ouvrir, comme une fleur.\nEntre audace et maîtrise, c’est un peu la crise.\nLa vie, c’est un peu se chercher.\nExister, c’est risquer de tout déchirer.',
   },
   {
     title: 'Les Mots',
@@ -848,7 +848,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2020',
     url: 'https://soundcloud.com/user-778922505/les-mots-mireille-bnc1',
     transcript:
-      '« Les mots pour ne rien dire et ceux qui en disent long… Il y a ceux qui ricochent, me touchent dans les tripes, le cœur : des images, des formes, des envies, des couleurs… En déclamant ces lignes tu t’alignes, tu te courbes, tu rages, tu laisses tout sortir de sa cage. Avant et après chaque chose, il y a le blanc : un espace qui prend la place qu’il faut. C’est un ange qui danse entre les situations : les mots. »',
+      'Les mots pour ne rien dire\net ceux qui en disent long…\nIl y a ceux qui ricochent, me touchent dans les tripes, le cœur :\ndes images, des formes, des envies, des couleurs…\n\nEn déclamant ces lignes tu t’alignes, tu te courbes, tu rages,\ntu laisses tout sortir de sa cage.\n\nAvant et après chaque chose, il y a le blanc :\nun espace qui prend la place qu’il faut.\nC’est un ange qui danse entre les situations :\nles mots.',
   },
   {
     title: 'Confinement (Slam)',
@@ -856,7 +856,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2020',
     url: 'https://soundcloud.com/user-778922505/confinementslam-mireille',
     transcript:
-      '« Le train-train quotidien suit son chemin… Tout est à l’arrêt. Les repères se déplacent comme de petits esquifs sur l’océan de la vie : faudra trouver d’autres bateaux et les accrocher à d’autres ancres… Je cherche un équilibre dans mon chaos intérieur, extérieur… J’observe un instant au-delà des événements, de mon environnement. Je respire. Il y a pire. »',
+      'Le train-train quotidien suit son chemin…\nTout est à l’arrêt.\nLes repères se déplacent comme de petits esquifs sur l’océan de la vie :\nfaudra trouver d’autres bateaux et les accrocher à d’autres ancres…\n\nJe cherche un équilibre dans mon chaos intérieur, extérieur…\nJ’observe un instant au-delà des événements, de mon environnement.\nJe respire. Il y a pire.',
   },
   {
     title: 'Demain',
@@ -864,7 +864,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2020',
     url: 'https://soundcloud.com/user-778922505/mireille-demain',
     transcript:
-      '« L’obscurité est entrée en ce début de soirée. Le vent souffle sur une feuille morte… La feuille, l’homme, tout se transforme. Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille… Respiration, expiration. Je suis plus forte, je suis plus qu’un prolongement du passé. Aller vers la sagesse en gardant un air enfantin, qu’on puisse dresser demain, le rebâtir. »',
+      'L’obscurité est entrée en ce début de soirée.\nLe vent souffle sur une feuille morte…\nLa feuille, l’homme, tout se transforme.\n\nJe veux m’enfuir de cette bataille,\nje veux respirer, pas une médaille…\n\nRespiration, expiration.\nJe suis plus forte, je suis plus qu’un prolongement du passé.\nAller vers la sagesse en gardant un air enfantin,\nqu’on puisse dresser demain, le rebâtir.',
   },
   {
     title: 'Instant Présent',
@@ -872,7 +872,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2020',
     url: 'https://soundcloud.com/user-778922505/instant-present',
     transcript:
-      '« Je t’ai oublié quelque part. Sans faire de bruit, tu es arrivé. J’ai oublié de te sentir, de t’entendre, de te cueillir entièrement. Et toi, tu es là, en cette seconde précise, vivant comme jamais, puissant et insignifiant. Instant présent : merci d’être là. »',
+      'Je t’ai oublié quelque part.\nSans faire de bruit, tu es arrivé.\n\nJ’ai oublié de te sentir, de t’entendre,\nde te cueillir entièrement.\n\nEt toi, tu es là, en cette seconde précise,\nvivant comme jamais, puissant et insignifiant.\nInstant présent : merci d’être là.',
   },
   {
     title: 'Petit Bonhomme',
@@ -880,7 +880,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/petit-bonhomme',
     transcript:
-      '« Savez-vous que je vous vois et vous entends, même quand vous ne parlez pas ? Il y a quelqu’un que je perçois à l’intérieur de moi… Il me dit : “Méfie-toi, tu devrais parler moins fort.” Mon petit bonhomme pense qu’il faut au moins paraître normal, au moins être dans la norme. Et quand quelqu’un m’interpelle, il me rappelle un des petits bonhommes, qui a lui-même un petit bonhomme dans la tête. Il paraît que c’est normal. »',
+      'Savez-vous que je vous vois et vous entends,\nmême quand vous ne parlez pas ?\nIl y a quelqu’un que je perçois à l’intérieur de moi…\nIl me dit : « Méfie-toi, tu devrais parler moins fort. »\n\nMon petit bonhomme pense qu’il faut au moins paraître normal,\nau moins être dans la norme.\n\nEt quand quelqu’un m’interpelle, il me rappelle un des petits bonhommes,\nqui a lui-même un petit bonhomme dans la tête.\nIl paraît que c’est normal.',
   },
   {
     title: 'C’est La Vie',
@@ -888,7 +888,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/cest-la-vie-mireille',
     transcript:
-      '« Tout peut basculer : il suffit de permettre à sa vision de changer. Laisser les saisons s’enchaîner… Moi, multiple, changeante, unique et persévérante, j’appelle l’ascenseur qui monte parfois jusqu’au ciel et reste parfois bloqué… Mes humeurs jouent au yo-yo. Au fond du fond, d’un bout à l’autre de l’accordéon, il y a la musique, loin d’être classique : moi qui marche sur le fil des lignes de la partition. Cette mélodie, elle s’appelle la vie. »',
+      'Tout peut basculer : il suffit de permettre à sa vision de changer.\nLaisser les saisons s’enchaîner…\n\nMoi, multiple, changeante, unique et persévérante,\nj’appelle l’ascenseur qui monte parfois jusqu’au ciel\net reste parfois bloqué… Mes humeurs jouent au yo-yo.\n\nAu fond du fond, d’un bout à l’autre de l’accordéon,\nil y a la musique, loin d’être classique :\nmoi qui marche sur le fil des lignes de la partition.\nCette mélodie, elle s’appelle la vie.',
   },
   {
     title: 'Rugissement',
@@ -896,7 +896,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/rugissement-mireille',
     transcript:
-      '« Tu es l’enfant qui persiste alors que l’adulte existe… Je cherche une consolation, tel le rugissement d’un lion. Toi mon démon qui me suit… Rien ne sert de m’exorciser, ni d’ignorer la réalité. Je me serre fort dans mon cœur : je veux croire au bonheur. »',
+      'Tu es l’enfant qui persiste alors que l’adulte existe…\nJe cherche une consolation, tel le rugissement d’un lion.\n\nToi mon démon qui me suit…\nRien ne sert de m’exorciser, ni d’ignorer la réalité.\n\nJe me serre fort dans mon cœur :\nje veux croire au bonheur.',
   },
   {
     title: 'Lavoir : La vie d’un pantalon',
@@ -904,7 +904,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/lavoir',
     transcript:
-      '« Au lavoir, il y a des machines à laver… Moi j’suis comme le jeans, à force j’suis délavée. Je suis mélangée, remuée, programmée à tourner… À travers la vitre, tel un pantalon ballotté, je peux apercevoir au loin une bulle transparente aux reflets arc-en-ciel, légère comme l’air : est-ce ça la liberté ? Mais je suis là… et c’est tout un programme. »',
+      'Au lavoir, il y a des machines à laver…\nMoi j’suis comme le jeans, à force j’suis délavée.\nJe suis mélangée, remuée, programmée à tourner…\n\nÀ travers la vitre, tel un pantalon ballotté,\nje peux apercevoir au loin une bulle transparente aux reflets arc-en-ciel,\nlégère comme l’air : est-ce ça la liberté ?\n\nMais je suis là…\net c’est tout un programme.',
   },
   {
     title: '22 juin (Enregistrement 5)',
@@ -912,7 +912,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/enregistrement-5',
     transcript:
-      '« 22 juin 2018 — Comme une petite fille, voici un poème que j’ai écrit… Un jour deux parents, un autre deux enfants : d’abord Timothée, puis moi, on ne s’est pas laissés enfermer, on a fait le pas d’oser sans même savoir marcher, on est nés… À nos 28 ans, santé ! Simplement le début de l’été : dans cette vie, on est entrés. »',
+      '22 juin 2018 — Comme une petite fille, voici un poème que j’ai écrit…\n\nUn jour deux parents, un autre deux enfants :\nd’abord Timothée, puis moi, on ne s’est pas laissés enfermer,\non a fait le pas d’oser sans même savoir marcher, on est nés…\n\nÀ nos 28 ans, santé !\nSimplement le début de l’été :\ndans cette vie, on est entrés.',
   },
   {
     title: 'Robot',
@@ -920,7 +920,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/mireille-robot',
     transcript:
-      '« Brique par brique, j’assemble, machinalement, ce qu’il y a de ressemblant… Moi, le robot sans cœur, je regarde avec mépris les gens remplis de folie… Si on devait mettre tous les déments enfermés en isolement, qui serait là pour fermer les portes et les protéger ? Une seule case en moins et ça dérange tout le fonctionnement. Une brique s’effrite, puis le ciment, et tout s’écroule. »',
+      'Brique par brique, j’assemble, machinalement,\nce qu’il y a de ressemblant…\nMoi, le robot sans cœur, je regarde avec mépris les gens remplis de folie…\n\nSi on devait mettre tous les déments enfermés en isolement,\nqui serait là pour fermer les portes et les protéger ?\n\nUne seule case en moins et ça dérange tout le fonctionnement.\nUne brique s’effrite, puis le ciment, et tout s’écroule.',
   },
   {
     title: 'J’te parle',
@@ -928,7 +928,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2018',
     url: 'https://soundcloud.com/user-778922505/jte-parles',
     transcript:
-      '« Je te parle de la composition de ma tête : des idées qui voyagent sur un nuage, parfois gris, parfois rose, parfois noir… Ma bouillabaisse de tête mixe mes idées, elle bouillonne, s’évapore, se pose sur le papier pour ne pas être oubliée… Timide, extravertie ? Au fond de mon lit, sur la scène ? Donnez-moi le silence ! »',
+      'Je te parle de la composition de ma tête :\ndes idées qui voyagent sur un nuage,\nparfois gris, parfois rose, parfois noir…\n\nMa bouillabaisse de tête mixe mes idées,\nelle bouillonne, s’évapore,\nse pose sur le papier pour ne pas être oubliée…\n\nTimide, extravertie ?\nAu fond de mon lit, sur la scène ?\nDonnez-moi le silence !',
   },
   {
     title: 'Clichés',
@@ -936,7 +936,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/cliches',
     transcript:
-      '« On m’a rangée, placée, mais je tremble et fais tomber les choses autour de moi : ma vie est celle d’une désétiquetée… Tu es diagnostiqué fragile ? Je n’accepte pas ce que tu t’imagines que je suis. Je ne suis pas limitée à cette image que tu enfermes dans le noir. N’empêche que les clichés que tu te fais restent figés, pendant que moi, j’avance : je suis en continuel mouvement. »',
+      'On m’a rangée, placée, mais je tremble et fais tomber les choses autour de moi :\nma vie est celle d’une désétiquetée…\n\nTu es diagnostiqué fragile ?\nJe n’accepte pas ce que tu t’imagines que je suis.\nJe ne suis pas limitée à cette image que tu enfermes dans le noir.\n\nN’empêche que les clichés que tu te fais restent figés,\npendant que moi, j’avance :\nje suis en continuel mouvement.',
   },
   {
     title: 'Tu Vas Où',
@@ -944,7 +944,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/mireille-tu-vas-ou',
     transcript:
-      '« Eh, tu vas où ? Je me casse, dans un sens opposé. Je perds le nord, je suis à l’ouest, je vais là où il y a un peu de tendresse… Trois pas en avant, trente en arrière… Avec mon air, mon air de rien… Romantique, moi, je voyage dans mes pensées, remplie d’images, d’émotions et d’impulsions. »',
+      'Eh, tu vas où ?\nJe me casse, dans un sens opposé.\nJe perds le nord, je suis à l’ouest,\nje vais là où il y a un peu de tendresse…\n\nTrois pas en avant, trente en arrière…\nAvec mon air, mon air de rien…\n\nRomantique, moi, je voyage dans mes pensées,\nremplie d’images, d’émotions et d’impulsions.',
   },
   {
     title: 'Les Zakoustik’s (Radio Panik)',
@@ -960,7 +960,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/jaime-le-soleil-bnc-final',
     transcript:
-      '« Je vais, d’une saison à l’autre, je cherche le soleil… Même derrière les nuages, il est là quelque part au fond de moi. J’aime la chaleur, la pluie torrentielle, la nuance de gris dans les cieux, les regards des gens souriants, bienveillants… J’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois. Un chemin de moi intérieur qui me prépare vers un moi extérieur. »',
+      'Je vais, d’une saison à l’autre, je cherche le soleil…\nMême derrière les nuages, il est là quelque part au fond de moi.\n\nJ’aime la chaleur, la pluie torrentielle,\nla nuance de gris dans les cieux,\nles regards des gens souriants, bienveillants…\n\nJ’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois.\nUn chemin de moi intérieur qui me prépare vers un moi extérieur.',
   },
   {
     title: 'Quoi de prévu ce soir',
@@ -968,7 +968,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/quoi-de-prevu-ce-soir',
     transcript:
-      '« Quoi de prévu ce soir ? Seule avec moi-même, même accompagnée, dans ma propre tête… Libérer : c’est bien trouvé, un combat d’une vie. Explorer, exploser ses chaînes, trouver les clés, délivrer les fardeaux et dormir en paix… Laisser passer les nuages, tant qu’il n’y a pas de pluie ou d’orage. »',
+      'Quoi de prévu ce soir ?\nSeule avec moi-même, même accompagnée, dans ma propre tête…\n\nLibérer : c’est bien trouvé, un combat d’une vie.\nExplorer, exploser ses chaînes, trouver les clés,\ndélivrer les fardeaux et dormir en paix…\n\nLaisser passer les nuages,\ntant qu’il n’y a pas de pluie ou d’orage.',
   },
   {
     title: 'La Timide',
@@ -976,7 +976,7 @@ export const SOUNDCLOUD_TRACKS = [
     year: '2017',
     url: 'https://soundcloud.com/user-778922505/la-timide',
     transcript:
-      '« Qu’est-ce qui la tracasse ? Qu’est-ce qu’elle cache ? Un peu de gentillesse ça passe, trop ça lasse… Petite, j’étais pathologiquement normale. Le volcan de folie a explosé aux yeux de tous… Ce que tu appelles la timidité, c’est un combat entre l’expression et la pression, entre l’être et le paraître. Trop d’expression ça passe, trop de pression ça casse. »',
+      'Qu’est-ce qui la tracasse ? Qu’est-ce qu’elle cache ?\nUn peu de gentillesse ça passe, trop ça lasse…\n\nPetite, j’étais pathologiquement normale.\nLe volcan de folie a explosé aux yeux de tous…\n\nCe que tu appelles la timidité,\nc’est un combat entre l’expression et la pression, entre l’être et le paraître.\nTrop d’expression ça passe, trop de pression ça casse.',
   },
 ];
 
@@ -986,80 +986,96 @@ export const RCF_EPISODES = [
     title: 'L’obscurité est rentré',
     date: '17 déc. 2026',
     duration: '1:57',
+    introSec: 14,
+    outroSec: 12,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038',
     transcript:
-      '« L’obscurité est entrée en ce début de soirée. Le vent souffle sur une feuille morte. Elle tombe, s’envole, le tout l’emporte. A-t-elle un moment résisté ou s’est-elle simplement laissé aller ? La feuille, l’homme, tout se transforme, échange, prend différentes formes. J’erre souvent entre la réalité et un monde que j’aime imaginer. Je veux m’enfuir de cette bataille, je veux respirer, pas une médaille. Il y a toi, temps, qui engloutis tout ce qui passe : parfois je te vois comme un ami, parfois comme un rapace. Respiration. Expiration. Je laisse couler les idées, je suis plus forte, je suis plus qu’une continuité du passé. Je veux prendre le temps par la main et ne pas se détruire. Je veux dresser demain, le rebâtir. »',
+      'L’obscurité est entrée en ce début de soirée.\nLe vent souffle sur une feuille morte.\nElle tombe, s’envole, le tout l’emporte.\nA-t-elle un moment résisté ou s’est-elle simplement laissé aller ?\n\nLa feuille, l’homme, tout se transforme, échange, prend différentes formes.\nJ’erre souvent entre la réalité et un monde que j’aime imaginer.\nJe veux m’enfuir de cette bataille, je veux respirer, pas une médaille.\n\nIl y a toi, temps, qui engloutis tout ce qui passe :\nparfois je te vois comme un ami, parfois comme un rapace.\nRespiration. Expiration.\n\nJe laisse couler les idées, je suis plus forte,\nje suis plus qu’une continuité du passé.\nJe veux prendre le temps par la main et ne pas se détruire.\nJe veux dresser demain, le rebâtir.',
   },
   {
     id: '740036',
     title: 'J’aime le soleil',
     date: '3 déc. 2026',
     duration: '1:38',
+    introSec: 14,
+    outroSec: 10,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740036',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740036',
     transcript:
-      '« Je vais d’une saison à l’autre, je cherche le soleil. Je sais que ses rayons me repénétreront un jour ou l’autre. Il repointe son nez déjà de temps en temps, et même derrière les nuages, il est là quelque part au fond de moi. J’aime, j’aime la chaleur. J’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui et s’enterre sous terre là où le sol en a besoin. J’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles. J’aime les regards des gens souriants, bienveillants. J’aime les gestes précis d’affection dont je suis la cible, et je vais là où les portes s’ouvrent, s’entrouvrent — et même parfois j’entre là où les portes étaient fermées. Je m’aventure, j’avance d’un pas décidé. Je m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois. Je crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur. Je crois en la coquille, image de mon être, de mes intentions qui se réalisent au fond du fond, dans le silence : un chemin de moi intérieur qui me prépare vers un moi extérieur. »',
+      'Je vais d’une saison à l’autre, je cherche le soleil.\nJe sais que ses rayons me repénétreront un jour ou l’autre.\nIl repointe son nez déjà de temps en temps,\net même derrière les nuages, il est là quelque part au fond de moi.\n\nJ’aime, j’aime la chaleur.\nJ’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui\net s’enterre sous terre là où le sol en a besoin.\nJ’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles.\n\nJ’aime les regards des gens souriants, bienveillants.\nJ’aime les gestes précis d’affection dont je suis la cible,\net je vais là où les portes s’ouvrent, s’entrouvrent —\net même parfois j’entre là où les portes étaient fermées.\n\nJe m’aventure, j’avance d’un pas décidé.\nJe m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois.\nJe crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur.\n\nJe crois en la coquille, image de mon être,\nde mes intentions qui se réalisent au fond du fond, dans le silence :\nun chemin de moi intérieur qui me prépare vers un moi extérieur.',
   },
   {
     id: '724184',
     title: 'J’aime le soleil',
     date: '19 nov. 2026',
     duration: '1:38',
+    introSec: 14,
+    outroSec: 10,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724184',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724184',
     transcript:
-      '« Je vais d’une saison à l’autre, je cherche le soleil. Je sais que ses rayons me repénétreront un jour ou l’autre. Il repointe son nez déjà de temps en temps, et même derrière les nuages, il est là quelque part au fond de moi. J’aime, j’aime la chaleur. J’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui et s’enterre sous terre là où le sol en a besoin. J’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles. J’aime les regards des gens souriants, bienveillants. J’aime les gestes précis d’affection dont je suis la cible, et je vais là où les portes s’ouvrent, s’entrouvrent — et même parfois j’entre là où les portes étaient fermées. Je m’aventure, j’avance d’un pas décidé. Je m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois. Je crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur. Je crois en la coquille, image de mon être, de mes intentions qui se réalisent au fond du fond, dans le silence : un chemin de moi intérieur qui me prépare vers un moi extérieur. »',
+      'Je vais d’une saison à l’autre, je cherche le soleil.\nJe sais que ses rayons me repénétreront un jour ou l’autre.\nIl repointe son nez déjà de temps en temps,\net même derrière les nuages, il est là quelque part au fond de moi.\n\nJ’aime, j’aime la chaleur.\nJ’aime l’abondance de la pluie torrentielle qui tombe aujourd’hui\net s’enterre sous terre là où le sol en a besoin.\nJ’aime la nuance de gris dans les cieux et j’aime les couleurs des feuilles.\n\nJ’aime les regards des gens souriants, bienveillants.\nJ’aime les gestes précis d’affection dont je suis la cible,\net je vais là où les portes s’ouvrent, s’entrouvrent —\net même parfois j’entre là où les portes étaient fermées.\n\nJe m’aventure, j’avance d’un pas décidé.\nJe m’aime, j’ai décidé de croire en l’amour, et même s’il n’est pas parfait, j’y crois.\nJe crois aux aides que je n’ai pas toujours sous les yeux, mais qui sont là, de cœur à cœur.\n\nJe crois en la coquille, image de mon être,\nde mes intentions qui se réalisent au fond du fond, dans le silence :\nun chemin de moi intérieur qui me prépare vers un moi extérieur.',
   },
   {
     id: '724183',
     title: 'Imagine',
     date: '5 nov. 2026',
     duration: '1:28',
+    introSec: 14,
+    outroSec: 8,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724183',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724183',
     transcript:
-      '« Imagine une brise d’été. Souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan. Imagine ces gestes déposés tendrement. Imagine la bête à bon Dieu, si petite soit-elle. Imagine un ange sans ses ailes. Imagine le pouvoir des vœux. Imagine la porte qui ouvre les cieux. Imagine le domino responsable de nombreuses chutes. Imagine aussi la guerre qui débute. Imagine la touche de la cerise sur le gâteau. Imagine le vase qui déborde à cause de la goutte d’eau. Imagine-nous, grains de sable dans l’univers. Imagine la poésie sans un brin de lumière. Imagine-toi. Imagine une brise d’été et souviens-toi du dernier baiser échangé. Imagine la douce caresse de l’écume sur l’océan, imagine ces gestes déposés tendrement. »',
+      'Imagine une brise d’été.\nSouviens-toi du dernier baiser échangé.\nImagine la douce caresse de l’écume sur l’océan.\nImagine ces gestes déposés tendrement.\n\nImagine la bête à bon Dieu, si petite soit-elle.\nImagine un ange sans ses ailes.\nImagine le pouvoir des vœux.\nImagine la porte qui ouvre les cieux.\n\nImagine le domino responsable de nombreuses chutes.\nImagine aussi la guerre qui débute.\nImagine la touche de la cerise sur le gâteau.\nImagine le vase qui déborde à cause de la goutte d’eau.\n\nImagine-nous, grains de sable dans l’univers.\nImagine la poésie sans un brin de lumière.\nImagine-toi.\n\nImagine une brise d’été et souviens-toi du dernier baiser échangé.\nImagine la douce caresse de l’écume sur l’océan,\nimagine ces gestes déposés tendrement.',
   },
   {
     id: '724182',
     title: 'J’aide la chance',
     date: '22 oct. 2026',
     duration: '2:17',
+    introSec: 14,
+    outroSec: 12,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724182',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724182',
     transcript:
-      '« Ça commence. Ça commence avec toi. Ça commence avec moi. Tout petit moi, identité plurielle complexe et réel bordel, né il y a 36 ans ma foi. J’allume la lumière sur mes ténèbres. J’allume une bougie, je souris. Je m’assieds, je marche sur un fil, je bats des cils. Ma boule dans le thorax doucement se dissout et je pense à vous. Je pense à ce beau moment malgré mes humeurs qui déraillent, parfois se balancent, me racontent des histoires, je m’en balance. Voyager, ne pas partir, rester. Quelque chose de merveilleux peut encore arriver — et arrive. Et je pense, je pense à lui. J’ai de la chance, j’aide la chance. J’allume une bougie pour l’éclaircie de mes ténèbres, ténèbres qui m’appartiennent, t’appartiennent. Doucement on parle, la vie c’est ici maintenant, avec le cœur amour rouge passion. Parfois je lui ouvre une fenêtre, celui-là, chiffonné, a ses raisons de saigner ; je le raccommode avec un joli fil doré. Je ne peux que le cajoler et le remercier. Ça commence avec moi, ça commence avec lui, ça commence avec vous, ici, dans cette vie, maintenant, aujourd’hui. »',
+      'Ça commence. Ça commence avec toi. Ça commence avec moi.\nTout petit moi, identité plurielle complexe et réel bordel,\nné il y a 36 ans ma foi.\n\nJ’allume la lumière sur mes ténèbres.\nJ’allume une bougie, je souris.\nJe m’assieds, je marche sur un fil, je bats des cils.\nMa boule dans le thorax doucement se dissout et je pense à vous.\n\nJe pense à ce beau moment malgré mes humeurs qui déraillent,\nparfois se balancent, me racontent des histoires, je m’en balance.\nVoyager, ne pas partir, rester.\nQuelque chose de merveilleux peut encore arriver — et arrive.\n\nEt je pense, je pense à lui.\nJ’ai de la chance, j’aide la chance.\nJ’allume une bougie pour l’éclaircie de mes ténèbres,\nténèbres qui m’appartiennent, t’appartiennent.\n\nDoucement on parle, la vie c’est ici maintenant,\navec le cœur amour rouge passion.\nParfois je lui ouvre une fenêtre, celui-là, chiffonné, a ses raisons de saigner ;\nje le raccommode avec un joli fil doré. Je ne peux que le cajoler et le remercier.\n\nÇa commence avec moi, ça commence avec lui, ça commence avec vous,\nici, dans cette vie, maintenant, aujourd’hui.',
   },
   {
     id: '724181',
     title: 'Miracle',
     date: '8 oct. 2026',
     duration: '3:20',
+    introSec: 14,
+    outroSec: 14,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=724181',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=724181',
     transcript:
-      '« Difficultés, obstacles à surmonter. Je trouve les ressources, la main d’un ange pour m’élever, ses ailes afin de me donner du zèle. Doser, oser son effort. C’est la course, la vie secoue, déborde, agite — qui en profite ? Dose, médicament. Je vais bien entre autres grâce à mon traitement : la main de l’ange, des béquilles psychologiques. Si je vais bien, si mon monde tourne enfin, c’est aussi grâce aux regards, paroles bienveillantes, paroles soignantes. Qu’est-ce que j’ai envie de cracher ce mot idiot, de le remettre à sa place, c’est-à-dire nulle part : personne ne mérite d’être diminué et amoindri. Quand je suis sévère envers moi-même, je m’en rappelle. À chacun ses forces, ses remèdes, à chacun ce qui l’aide. Je suis un miracle, tu es un miracle. Viens, propageons l’espoir, mettons de la lumière dans les yeux ainsi que dans les cœurs. Il en faut si peu. J’ai le droit d’être et même plus que ça : je suis, tu es, je suis. C’est déjà un combat : sortir, rentrer en soi, calmer l’agitation, la perfection, l’impression, l’apparence, la croyance ; ne pas être le mouvement dispersé, maladif, agité. Rien qu’une relation sincère me remplit de plaisir, ça m’aide à bien mûrir. Je me bats souvent, je me débats parfois — chacun ses galères, s’aider, s’entraider. Être dans mes godasses ou sauter bruyamment dans une flaque comme une gosse, être responsable de mon jeu, de ma narration : j’ai le droit d’être heureuse. Je me perds souvent, je le sais maintenant, mon esprit en est conscient. Il panique ; retrouver son chemin c’est important. Émotions dérangées, anxiété — quand je me retrouve ancrée, davantage posée. Je me rappelle mon passé qui souvent me fait des clins d’œil ; parfois j’aimerais m’en débarrasser, le traiter d’idiot, puis je détends mon regard : bienveillance envers nos lacunes, nos tracas, nos attentions fêlées. Difficultés, obstacles à surmonter : on trouve les ressources, la main d’un ange pour nous élever, ses ailes afin de nous donner du zèle. Je suis un miracle, tu es un miracle. Soyons tendres. L’instant présent est à construire, sans attendre. »',
+      'Difficultés, obstacles à surmonter.\nJe trouve les ressources, la main d’un ange pour m’élever,\nses ailes afin de me donner du zèle. Doser, oser son effort.\n\nC’est la course, la vie secoue, déborde, agite — qui en profite ?\nDose, médicament. Je vais bien entre autres grâce à mon traitement :\nla main de l’ange, des béquilles psychologiques.\nSi je vais bien, si mon monde tourne enfin, c’est aussi grâce aux regards, paroles bienveillantes, paroles soignantes.\n\nQu’est-ce que j’ai envie de cracher ce mot idiot,\nde le remettre à sa place, c’est-à-dire nulle part :\npersonne ne mérite d’être diminué et amoindri.\nQuand je suis sévère envers moi-même, je m’en rappelle.\nÀ chacun ses forces, ses remèdes, à chacun ce qui l’aide.\n\nJe suis un miracle, tu es un miracle.\nViens, propageons l’espoir, mettons de la lumière dans les yeux ainsi que dans les cœurs.\nIl en faut si peu. J’ai le droit d’être et même plus que ça :\nje suis, tu es, je suis.\n\nC’est déjà un combat : sortir, rentrer en soi, calmer l’agitation,\nla perfection, l’impression, l’apparence, la croyance ;\nne pas être le mouvement dispersé, maladif, agité.\nRien qu’une relation sincère me remplit de plaisir, ça m’aide à bien mûrir.\n\nJe me bats souvent, je me débats parfois — chacun ses galères, s’aider, s’entraider.\nÊtre dans mes godasses ou sauter bruyamment dans une flaque comme une gosse,\nêtre responsable de mon jeu, de ma narration : j’ai le droit d’être heureuse.\n\nJe me perds souvent, je le sais maintenant, mon esprit en est conscient.\nIl panique ; retrouver son chemin c’est important.\nÉmotions dérangées, anxiété — quand je me retrouve ancrée, davantage posée.\n\nJe me rappelle mon passé qui souvent me fait des clins d’œil ;\nparfois j’aimerais m’en débarrasser, le traiter d’idiot, puis je détends mon regard :\nbienveillance envers nos lacunes, nos tracas, nos attentions fêlées.\n\nDifficultés, obstacles à surmonter : on trouve les ressources,\nla main d’un ange pour nous élever, ses ailes afin de nous donner du zèle.\nJe suis un miracle, tu es un miracle. Soyons tendres.\nL’instant présent est à construire, sans attendre.',
   },
   {
     id: '715224',
     title: 'L’instant présent',
     date: '24 sept. 2026',
     duration: '1:12',
+    introSec: 18,
+    outroSec: 12,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715224',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=715224',
     transcript:
-      '« Je t’ai oublié quelque part. Sans faire de bruit, tu es arrivé. J’ai oublié de te sentir. J’ai oublié de t’entendre. Je n’ai pas pensé te regarder. Je ne t’ai pas assez bien goûté. Et toi, tu es là. En cette seconde précise, vivant comme jamais, puissant et insignifiant. L’instant présent. Merci d’être là. Merci d’être là. »',
+      'Je t’ai oublié quelque part.\nSans faire de bruit, tu es arrivé.\n\nJ’ai oublié de te sentir.\nJ’ai oublié de t’entendre.\nJe n’ai pas pensé te regarder.\nJe ne t’ai pas assez bien goûté.\n\nEt toi, tu es là.\nEn cette seconde précise, vivant comme jamais,\npuissant et insignifiant.\nL’instant présent. Merci d’être là. Merci d’être là.',
   },
   {
     id: '715223',
     title: 'J’existe',
     date: '10 sept. 2026',
     duration: '2:17',
+    introSec: 14,
+    outroSec: 14,
     url: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223',
     embedUrl: 'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=715223',
     transcript:
-      '« Je… J’existe. J’existe. J’existe. Je me risque. Parfois j’ai envie de m’excuser. Allez, viens, je vais tout avouer. Mais est-ce que ça te regarde ? Tu sais, je suis sur mes gardes. J’ai dépassé sur le coloriage de la vie. J’ai même fait un gros gribouillis, juste comme ça pour le plaisir, parce que j’en avais envie. Puis j’ai crié, tout déchiré, comme une abrutie. Parfois je m’active comme un cheval : je saute les obstacles un par un, je cavale, je me sens pousser des ailes, c’est génial ! Puis d’un coup, je freine. Je bride l’animal. Il suffirait de respirer, et parfois de s’entraider, de s’écouter. Pour ça, il faut s’ouvrir comme une fleur, jusqu’à ce qu’il soit l’heure de tout quitter. Je peux exister sans mériter ? Qui je suis ? Je suis désolée si je t’ai perturbé. Victime, bourreau qui a faim, on l’est tous un peu pour quelqu’un. J’essaie de me positionner, mais ma météo orageuse ne veut pas me quitter : se positionner entre originalité et neutralité. Au fond, où est-ce que j’ai ma place ? Entre audace et maîtrise, c’est un peu le désordre, la crise. Bizarre, trop, pas assez : la vie c’est un peu se chercher. Exister, c’est risquer de tout déchirer et puis… puis de recommencer. »',
+      'Je… J’existe. J’existe. J’existe.\nJe me risque.\nParfois j’ai envie de m’excuser.\nAllez, viens, je vais tout avouer.\nMais est-ce que ça te regarde ? Tu sais, je suis sur mes gardes.\n\nJ’ai dépassé sur le coloriage de la vie.\nJ’ai même fait un gros gribouillis, juste comme ça pour le plaisir,\nparce que j’en avais envie.\nPuis j’ai crié, tout déchiré, comme une abrutie.\n\nParfois je m’active comme un cheval :\nje saute les obstacles un par un, je cavale, je me sens pousser des ailes, c’est génial !\nPuis d’un coup, je freine.\nJe bride l’animal.\n\nIl suffirait de respirer, et parfois de s’entraider, de s’écouter.\nPour ça, il faut s’ouvrir comme une fleur,\njusqu’à ce qu’il soit l’heure de tout quitter.\n\nJe peux exister sans mériter ? Qui je suis ?\nJe suis désolée si je t’ai perturbé.\nVictime, bourreau qui a faim, on l’est tous un peu pour quelqu’un.\n\nJ’essaie de me positionner, mais ma météo orageuse ne veut pas me quitter :\nse positionner entre originalité et neutralité.\nAu fond, où est-ce que j’ai ma place ?\n\nEntre audace et maîtrise, c’est un peu le désordre, la crise.\nBizarre, trop, pas assez : la vie c’est un peu se chercher.\nExister, c’est risquer de tout déchirer\net puis… puis de recommencer.',
   },
 ];
 

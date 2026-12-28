@@ -627,7 +627,19 @@
 
           <details class="player-transcript" id="rcf-transcript-details" open>
             <summary>Lire la transcription de la chronique</summary>
-            <p id="rcf-transcript-text"></p>
+            <div class="transcript-toolbar">
+              <div class="transcript-toolbar-btns">
+                <button type="button" id="rcf-sync-toggle" class="transcript-sync-btn" aria-pressed="false">
+                  <span class="transcript-sync-dot" aria-hidden="true"></span>
+                  <span class="transcript-sync-label">Suivre la lecture</span>
+                </button>
+                <button type="button" id="rcf-sync-reset" class="transcript-sync-btn transcript-sync-reset" aria-label="Remettre le suivi au début" title="Remettre au début">
+                  ↺
+                </button>
+              </div>
+              <span id="rcf-sync-status" class="transcript-sync-status">Lancez l’audio puis cliquez sur « Suivre » (ou cliquez sur un vers)</span>
+            </div>
+            <div id="rcf-transcript-text" class="transcript-body"></div>
           </details>
         </div>
 
@@ -667,7 +679,10 @@
 
           <details class="player-transcript" id="player-transcript-details" open>
             <summary>Lire la transcription de l’enregistrement</summary>
-            <p id="player-transcript-text"></p>
+            <div class="transcript-toolbar">
+              <span id="sc-sync-status" class="transcript-sync-status">Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder</span>
+            </div>
+            <div id="player-transcript-text" class="transcript-body"></div>
           </details>
         </div>
 
@@ -1364,6 +1379,7 @@
     </svg>
   </button>
 
+  <script src="https://w.soundcloud.com/player/api.js" defer></script>
   <script type="module" src="app.js"></script>
 </body>
 </html>

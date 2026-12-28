@@ -418,15 +418,229 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
 
 renderPoems('all');
 
-// Catalogue Radio RCF (« Des mots sur des maux ») + lecteur officiel & transcriptions
+// ==========================================================================
+// 6b. Helpers de transcription aérée & synchronisation audio (RCF + SoundCloud)
+// ==========================================================================
+function parseDurationSec(durationStr) {
+  if (!durationStr || !durationStr.includes(':')) return 0;
+  const [m, s] = durationStr.split(':').map((n) => Number.parseInt(n, 10));
+  if (Number.isNaN(m) || Number.isNaN(s)) return 0;
+  return m * 60 + s;
+}
+
+function renderSyncedTranscript(container, transcript, onLineClick) {
+  if (!container) return { lines: [], weights: [] };
+  container.innerHTML = '';
+  if (!transcript) return { lines: [], weights: [] };
+
+  const stanzas = transcript
+    .split(/\n{2,}/)
+    .map((block) => block.split('\n').map((l) => l.trim()).filter(Boolean))
+    .filter((block) => block.length > 0);
+
+  const lines = [];
+  const rawLengths = [];
+
+  stanzas.forEach((stanza) => {
+    const stanzaEl = document.createElement('div');
+    stanzaEl.className = 'transcript-stanza';
+    stanza.forEach((lineText) => {
+      const idx = lines.length;
+      const p = document.createElement('p');
+      p.className = 'transcript-line';
+      p.textContent = lineText;
+      p.dataset.lineIndex = String(idx);
+      p.tabIndex = 0;
+      p.setAttribute('role', 'button');
+      p.addEventListener('click', () => onLineClick?.(idx));
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onLineClick?.(idx);
+        }
+      });
+      stanzaEl.appendChild(p);
+      lines.push(p);
+      rawLengths.push(Math.max(12, lineText.length));
+    });
+    container.appendChild(stanzaEl);
+  });
+
+  const totalWeight = rawLengths.reduce((acc, n) => acc + n, 0) || 1;
+  let acc = 0;
+  const weights = rawLengths.map((len) => {
+    const startRatio = acc / totalWeight;
+    acc += len;
+    return { startRatio, endRatio: acc / totalWeight };
+  });
+
+  container.scrollTop = 0;
+  return { lines, weights };
+}
+
+function highlightTranscriptLine(container, lines, activeIdx) {
+  if (!lines || lines.length === 0) return;
+  lines.forEach((line, i) => {
+    line.classList.toggle('is-active', i === activeIdx);
+    line.classList.toggle('is-past', activeIdx >= 0 && i < activeIdx);
+  });
+
+  if (container && activeIdx >= 0 && lines[activeIdx]) {
+    const target = lines[activeIdx];
+    const targetTop = target.offsetTop - container.offsetTop;
+    const desired = targetTop - container.clientHeight * 0.36;
+    if (desired > 0 || container.scrollTop > 0) {
+      container.scrollTo({
+        top: Math.max(0, desired),
+        behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+      });
+    }
+  }
+}
+
+function ratioToLineIndex(weights, ratio) {
+  if (!weights || weights.length === 0) return -1;
+  const clamped = Math.max(0, Math.min(0.9999, ratio));
+  const idx = weights.findIndex((w) => clamped >= w.startRatio && clamped < w.endRatio);
+  return idx === -1 ? weights.length - 1 : idx;
+}
+
+// Catalogue Radio RCF (« Des mots sur des maux ») + lecteur officiel & suivi synchronisé
 const rcfEpisodesList = document.getElementById('rcf-episodes-list');
 let rcfIframe = document.getElementById('rcf-player-iframe');
 const rcfTitle = document.getElementById('rcf-track-title');
 const rcfExtLink = document.getElementById('rcf-external-link');
 const rcfTranscriptText = document.getElementById('rcf-transcript-text');
 const rcfTranscriptDetails = document.getElementById('rcf-transcript-details');
+const rcfSyncToggle = document.getElementById('rcf-sync-toggle');
+const rcfSyncReset = document.getElementById('rcf-sync-reset');
+const rcfSyncStatus = document.getElementById('rcf-sync-status');
 
 let activeRcfIndex = 0;
+let rcfTranscriptState = { lines: [], weights: [] };
+let rcfSyncRunning = false;
+let rcfSyncTimer = null;
+let rcfSyncElapsedSec = 0;
+let rcfSyncLastTick = 0;
+let rcfLastHighlighted = -1;
+
+function updateRcfSyncUi() {
+  if (!rcfSyncToggle) return;
+  rcfSyncToggle.classList.toggle('is-running', rcfSyncRunning);
+  rcfSyncToggle.setAttribute('aria-pressed', String(rcfSyncRunning));
+  const label = rcfSyncToggle.querySelector('.transcript-sync-label');
+  if (label) label.textContent = rcfSyncRunning ? 'Pause suivi' : 'Suivre la lecture';
+}
+
+function stopRcfSync(reset = false) {
+  rcfSyncRunning = false;
+  if (rcfSyncTimer) {
+    clearInterval(rcfSyncTimer);
+    rcfSyncTimer = null;
+  }
+  if (reset) {
+    rcfSyncElapsedSec = 0;
+    rcfLastHighlighted = -1;
+    highlightTranscriptLine(rcfTranscriptText, rcfTranscriptState.lines, -1);
+    if (rcfSyncStatus) {
+      rcfSyncStatus.textContent = 'Lancez l’audio puis cliquez sur « Suivre » (ou cliquez sur un vers)';
+    }
+  }
+  updateRcfSyncUi();
+}
+
+function applyRcfSyncProgress() {
+  const episode = RCF_EPISODES[activeRcfIndex];
+  if (!episode) return;
+  const totalSec = parseDurationSec(episode.duration) || 95;
+  const introSec = episode.introSec ?? 14;
+  const outroSec = episode.outroSec ?? 10;
+  const speechSpan = Math.max(15, totalSec - introSec - outroSec);
+
+  if (rcfSyncElapsedSec < introSec) {
+    const remaining = Math.ceil(introSec - rcfSyncElapsedSec);
+    if (rcfSyncStatus) {
+      rcfSyncStatus.textContent = `Intro musicale RCF… (${remaining} s)`;
+    }
+    return;
+  }
+
+  const speechElapsed = rcfSyncElapsedSec - introSec;
+  if (speechElapsed >= speechSpan) {
+    const lastIdx = rcfTranscriptState.lines.length - 1;
+    if (rcfLastHighlighted !== lastIdx) {
+      rcfLastHighlighted = lastIdx;
+      highlightTranscriptLine(rcfTranscriptText, rcfTranscriptState.lines, lastIdx);
+    }
+    if (rcfSyncStatus) rcfSyncStatus.textContent = 'Fin de la chronique';
+    stopRcfSync(false);
+    return;
+  }
+
+  const ratio = speechElapsed / speechSpan;
+  const idx = ratioToLineIndex(rcfTranscriptState.weights, ratio);
+  if (idx !== rcfLastHighlighted) {
+    rcfLastHighlighted = idx;
+    highlightTranscriptLine(rcfTranscriptText, rcfTranscriptState.lines, idx);
+  }
+  if (rcfSyncStatus) {
+    rcfSyncStatus.textContent = `Vers ${idx + 1} / ${rcfTranscriptState.lines.length} — cliquez sur un vers pour recaler`;
+  }
+}
+
+function startRcfSync() {
+  if (rcfSyncRunning) return;
+  rcfSyncRunning = true;
+  rcfSyncLastTick = performance.now();
+  updateRcfSyncUi();
+  applyRcfSyncProgress();
+  rcfSyncTimer = setInterval(() => {
+    const now = performance.now();
+    rcfSyncElapsedSec += (now - rcfSyncLastTick) / 1000;
+    rcfSyncLastTick = now;
+    applyRcfSyncProgress();
+  }, 200);
+}
+
+function renderRcfTranscriptFor(episode) {
+  stopRcfSync(true);
+  if (!rcfTranscriptText || !rcfTranscriptDetails) return;
+  if (episode?.transcript) {
+    rcfTranscriptDetails.hidden = false;
+    rcfTranscriptState = renderSyncedTranscript(rcfTranscriptText, episode.transcript, (lineIdx) => {
+      const totalSec = parseDurationSec(episode.duration) || 95;
+      const introSec = episode.introSec ?? 14;
+      const outroSec = episode.outroSec ?? 10;
+      const speechSpan = Math.max(15, totalSec - introSec - outroSec);
+      const weight = rcfTranscriptState.weights[lineIdx];
+      if (!weight) return;
+      rcfSyncElapsedSec = introSec + weight.startRatio * speechSpan;
+      rcfSyncLastTick = performance.now();
+      rcfLastHighlighted = lineIdx;
+      highlightTranscriptLine(rcfTranscriptText, rcfTranscriptState.lines, lineIdx);
+      if (rcfSyncStatus) {
+        rcfSyncStatus.textContent = `Recalé sur le vers ${lineIdx + 1} / ${rcfTranscriptState.lines.length}`;
+      }
+    });
+  } else {
+    rcfTranscriptDetails.hidden = true;
+    rcfTranscriptText.innerHTML = '';
+    rcfTranscriptState = { lines: [], weights: [] };
+  }
+}
+
+rcfSyncToggle?.addEventListener('click', () => {
+  if (rcfSyncRunning) {
+    stopRcfSync(false);
+    if (rcfSyncStatus) rcfSyncStatus.textContent = 'Suivi en pause — cliquez pour reprendre';
+  } else {
+    startRcfSync();
+  }
+});
+
+rcfSyncReset?.addEventListener('click', () => {
+  stopRcfSync(true);
+});
 
 function selectRcfEpisode(index, userTriggered = false) {
   const episode = RCF_EPISODES[index];
@@ -451,15 +665,7 @@ function selectRcfEpisode(index, userTriggered = false) {
     rcfIframe.replaceWith(freshIframe);
     rcfIframe = freshIframe;
   }
-  if (rcfTranscriptText && rcfTranscriptDetails) {
-    if (episode.transcript) {
-      rcfTranscriptDetails.hidden = false;
-      rcfTranscriptText.textContent = episode.transcript;
-    } else {
-      rcfTranscriptDetails.hidden = true;
-      rcfTranscriptText.textContent = '';
-    }
-  }
+  renderRcfTranscriptFor(episode);
 
   renderRcfEpisodes();
   if (userTriggered) {
@@ -498,15 +704,15 @@ function renderRcfEpisodes() {
   });
 }
 
-if (rcfTranscriptText && RCF_EPISODES[0]?.transcript) {
-  rcfTranscriptText.textContent = RCF_EPISODES[0].transcript;
-}
-if (rcfTitle && RCF_EPISODES[0]) {
-  rcfTitle.textContent = `${RCF_EPISODES[0].title} — Des mots sur des maux (${RCF_EPISODES[0].date})`;
+if (RCF_EPISODES[0]) {
+  renderRcfTranscriptFor(RCF_EPISODES[0]);
+  if (rcfTitle) {
+    rcfTitle.textContent = `${RCF_EPISODES[0].title} — Des mots sur des maux (${RCF_EPISODES[0].date})`;
+  }
 }
 renderRcfEpisodes();
 
-// Catalogue SoundCloud dynamique + lecteur audio intégré & transcription
+// Catalogue SoundCloud dynamique + lecteur audio intégré & synchronisation temps réel (SC.Widget)
 const tracksList = document.getElementById('soundcloud-tracks');
 const tracksToggle = document.getElementById('tracks-toggle');
 const playerIframe = document.getElementById('sc-player-iframe');
@@ -514,9 +720,82 @@ const playerTitle = document.getElementById('player-track-title');
 const playerExtLink = document.getElementById('player-external-link');
 const playerTranscriptText = document.getElementById('player-transcript-text');
 const playerTranscriptDetails = document.getElementById('player-transcript-details');
+const scSyncStatus = document.getElementById('sc-sync-status');
 
 let showAllTracks = false;
 let activeTrackIndex = 0;
+let scTranscriptState = { lines: [], weights: [] };
+let scWidget = null;
+let scLastHighlighted = -1;
+
+function bindSoundCloudWidget() {
+  if (!playerIframe || typeof window.SC?.Widget !== 'function') return;
+  try {
+    scWidget = window.SC.Widget(playerIframe);
+    const Events = window.SC.Widget.Events;
+
+    scWidget.bind(Events.PLAY_PROGRESS, (e) => {
+      if (!e || typeof e.relativePosition !== 'number') return;
+      if (scTranscriptState.lines.length <= 1) return;
+      // Légère marge de 2% début/fin pour correspondre au souffle d'entrée/sortie
+      const adj = Math.max(0, Math.min(0.9999, (e.relativePosition - 0.02) / 0.96));
+      const idx = ratioToLineIndex(scTranscriptState.weights, adj);
+      if (idx !== scLastHighlighted) {
+        scLastHighlighted = idx;
+        highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, idx);
+        if (scSyncStatus) {
+          scSyncStatus.textContent = `Lecture en cours — vers ${idx + 1} / ${scTranscriptState.lines.length}`;
+        }
+      }
+    });
+
+    scWidget.bind(Events.PAUSE, () => {
+      if (scSyncStatus && scLastHighlighted >= 0) {
+        scSyncStatus.textContent = `En pause — vers ${scLastHighlighted + 1} / ${scTranscriptState.lines.length}`;
+      }
+    });
+
+    scWidget.bind(Events.FINISH, () => {
+      scLastHighlighted = -1;
+      highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, -1);
+      if (scSyncStatus) {
+        scSyncStatus.textContent = 'Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder';
+      }
+    });
+  } catch {
+    scWidget = null;
+  }
+}
+
+function renderSoundCloudTranscriptFor(track) {
+  scLastHighlighted = -1;
+  if (!playerTranscriptText || !playerTranscriptDetails) return;
+  if (track?.transcript) {
+    playerTranscriptDetails.hidden = false;
+    scTranscriptState = renderSyncedTranscript(playerTranscriptText, track.transcript, (lineIdx) => {
+      const weight = scTranscriptState.weights[lineIdx];
+      if (!weight) return;
+      scLastHighlighted = lineIdx;
+      highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, lineIdx);
+      if (scWidget) {
+        scWidget.getDuration((durMs) => {
+          if (durMs > 0) {
+            const targetRatio = 0.02 + weight.startRatio * 0.96;
+            scWidget.seekTo(Math.round(durMs * targetRatio));
+            scWidget.play();
+          }
+        });
+      }
+    });
+    if (scSyncStatus) {
+      scSyncStatus.textContent = 'Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder';
+    }
+  } else {
+    playerTranscriptDetails.hidden = true;
+    playerTranscriptText.innerHTML = '';
+    scTranscriptState = { lines: [], weights: [] };
+  }
+}
 
 function selectSoundCloudTrack(index, autoplay = true) {
   const track = SOUNDCLOUD_TRACKS[index];
@@ -533,16 +812,9 @@ function selectSoundCloudTrack(index, autoplay = true) {
     const encoded = encodeURIComponent(track.url);
     playerIframe.title = `Lecteur audio SoundCloud — ${track.title} par Mireille Serck`;
     playerIframe.src = `https://w.soundcloud.com/player/?url=${encoded}&color=%23c94435&auto_play=${autoplay ? 'true' : 'false'}&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
+    playerIframe.addEventListener('load', () => bindSoundCloudWidget(), { once: true });
   }
-  if (playerTranscriptText && playerTranscriptDetails) {
-    if (track.transcript) {
-      playerTranscriptDetails.hidden = false;
-      playerTranscriptText.textContent = track.transcript;
-    } else {
-      playerTranscriptDetails.hidden = true;
-      playerTranscriptText.textContent = '';
-    }
-  }
+  renderSoundCloudTranscriptFor(track);
 
   renderSoundCloudTracks();
   if (autoplay) {
@@ -594,9 +866,14 @@ function renderSoundCloudTracks(animateFrom = Infinity) {
   }
 }
 
-// Initialise la transcription de la première piste sans relancer l'iframe en autoplay
-if (playerTranscriptText && SOUNDCLOUD_TRACKS[0]?.transcript) {
-  playerTranscriptText.textContent = SOUNDCLOUD_TRACKS[0].transcript;
+// Initialise la transcription aérée de la première piste SoundCloud + attache SC.Widget
+if (SOUNDCLOUD_TRACKS[0]) {
+  renderSoundCloudTranscriptFor(SOUNDCLOUD_TRACKS[0]);
+}
+if (typeof window.SC?.Widget === 'function') {
+  bindSoundCloudWidget();
+} else {
+  window.addEventListener('load', () => bindSoundCloudWidget(), { once: true });
 }
 renderSoundCloudTracks();
 
