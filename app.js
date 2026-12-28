@@ -453,6 +453,17 @@ poemsMoreBtn?.addEventListener('click', () => {
   }
 });
 
+function updateFilterChipCounts() {
+  for (const btn of filterButtons) {
+    const key = btn.dataset.filter || 'all';
+    const baseLabel = btn.dataset.baseLabel || btn.textContent.replace(/\s*\(\d+\)\s*$/, '').trim();
+    btn.dataset.baseLabel = baseLabel;
+    const count = key === 'all' ? POEMS.length : POEMS.filter((p) => p.theme === key).length;
+    btn.textContent = `${baseLabel} (${count})`;
+  }
+}
+
+updateFilterChipCounts();
 renderPoems('all');
 
 // ==========================================================================
