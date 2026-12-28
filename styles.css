@@ -2084,14 +2084,37 @@ p {
   max-block-size: 21rem;
   overflow-y: auto;
   padding-block: 0.25rem 0.35rem;
-  padding-inline-end: 0.6rem;
-  max-inline-size: 66ch;
+  padding-inline-end: 0.75rem;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--stage-accent) 42%, transparent) transparent;
+}
+
+.transcript-body::-webkit-scrollbar,
+.track-list::-webkit-scrollbar {
+  inline-size: 6px;
+}
+
+.transcript-body::-webkit-scrollbar-track,
+.track-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transcript-body::-webkit-scrollbar-thumb,
+.track-list::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--stage-accent) 38%, transparent);
+  border-radius: 999px;
+}
+
+.transcript-body::-webkit-scrollbar-thumb:hover,
+.track-list::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--stage-accent) 65%, transparent);
 }
 
 .transcript-stanza {
   display: grid;
   gap: 0.28rem;
+  max-inline-size: 66ch;
 }
 
 .transcript-line {
