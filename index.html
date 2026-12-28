@@ -565,141 +565,169 @@
           </p>
         </div>
 
-        <!-- Lecteur officiel Radio RCF — Chronique « Des mots sur des maux » -->
-        <div class="embedded-player-card rcf-player-card reveal-up">
-          <div class="player-header">
-            <div>
-              <div class="card-topline rcf-topline">
-                <span class="badge-stage">Radio RCF · Namur</span>
-                <span class="card-date">Chronique bimensuelle · 8 épisodes</span>
-              </div>
-              <h3 id="rcf-track-title">L’obscurité est rentré — Des mots sur des maux</h3>
-              <p class="rcf-show-desc">
-                Un jeudi sur deux, la minute poétique de <em>Mine de rien</em> dans <em>L’Instant Présent</em> sur les ondes de <strong>Radio RCF</strong>.
-              </p>
-            </div>
-            <div class="player-header-links">
-              <a
-                href="https://www.rcf.fr/feed/show/70109"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="stage-link stage-link-rss"
-                title="S’abonner au flux RSS / podcast de l’émission sur Radio RCF"
-              >
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 11a9 9 0 0 1 9 9"></path>
-                  <path d="M4 4a16 16 0 0 1 16 16"></path>
-                  <circle cx="5" cy="19" r="1.2" fill="currentColor"></circle>
-                </svg>
-                <span>Flux RSS</span>
-              </a>
-              <a
-                id="rcf-external-link"
-                href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="stage-link"
-              >
-                Ouvrir sur Radio RCF
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </a>
-            </div>
-          </div>
-
-          <div class="player-frame-wrap rcf-frame-wrap">
-            <iframe
-              id="rcf-player-iframe"
-              title="Lecteur audio Radio RCF — L'obscurité est rentré par Mireille Serck (Mine de rien)"
-              width="100%"
-              height="140"
-              loading="lazy"
-              allowfullscreen
-              src="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038"
-            ></iframe>
-          </div>
-
-          <ul class="track-list rcf-episodes-grid" id="rcf-episodes-list" role="list" aria-label="Épisodes de la chronique Des mots sur des maux sur Radio RCF">
-            <!-- Peuplé dynamiquement depuis data/poems.js -->
-          </ul>
-
-          <details class="player-transcript" id="rcf-transcript-details" open>
-            <summary>Lire la transcription de la chronique</summary>
-            <div class="transcript-toolbar">
-              <div class="transcript-toolbar-btns">
-                <button type="button" id="rcf-sync-toggle" class="transcript-sync-btn" aria-pressed="false">
-                  <span class="transcript-sync-dot" aria-hidden="true"></span>
-                  <span class="transcript-sync-label">Suivre la lecture</span>
-                </button>
-                <button type="button" id="rcf-sync-reset" class="transcript-sync-btn transcript-sync-reset" aria-label="Remettre le suivi au début" title="Remettre au début">
-                  ↺
-                </button>
-              </div>
-              <span id="rcf-sync-status" class="transcript-sync-status">Lancez l’audio puis cliquez sur « Suivre » (ou cliquez sur un vers)</span>
-            </div>
-            <div id="rcf-transcript-text" class="transcript-body"></div>
-          </details>
-        </div>
-
-        <!-- Lecteur audio intégré (SoundCloud officiel + transcription accessible) -->
-        <div class="embedded-player-card reveal-up">
-          <div class="player-header">
-            <div>
-              <span class="badge-stage">Lecteur audio · SoundCloud</span>
-              <h3 id="player-track-title">Imagine — Mireille (2021)</h3>
-            </div>
-            <a
-              id="player-external-link"
-              href="https://soundcloud.com/user-778922505/imagine-mireille"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="stage-link"
+        <!-- Lecteur audio unifié : onglets Radio RCF & SoundCloud -->
+        <div class="embedded-player-card unified-player-card reveal-up" id="audio-player-card">
+          <div class="audio-tabs" role="tablist" aria-label="Choisir une source audio">
+            <button
+              type="button"
+              role="tab"
+              id="tab-rcf"
+              class="audio-tab is-active"
+              aria-selected="true"
+              aria-controls="panel-rcf"
+              data-audio-tab="rcf"
             >
-              Ouvrir sur SoundCloud
               <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 17 17 7"></path>
-                <path d="M7 7h10v10"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M8.5 15.5a5 5 0 0 1 0-7"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M5.6 18.4a9 9 0 0 1 0-12.8"></path>
+                <path d="M18.4 5.6a9 9 0 0 1 0 12.8"></path>
               </svg>
-            </a>
+              <span>Radio RCF</span>
+              <span class="audio-tab-count">8 chroniques</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-soundcloud"
+              class="audio-tab"
+              aria-selected="false"
+              aria-controls="panel-soundcloud"
+              data-audio-tab="soundcloud"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14v3"></path>
+                <path d="M6 12v5"></path>
+                <path d="M9 10.5V17"></path>
+                <path d="M12 17h6.5a3 3 0 0 0 .4-5.97A4.5 4.5 0 0 0 12 9.5V17Z"></path>
+              </svg>
+              <span>SoundCloud</span>
+              <span class="audio-tab-count">19 titres</span>
+            </button>
           </div>
 
-          <div class="player-frame-wrap">
-            <iframe
-              id="sc-player-iframe"
-              title="Lecteur audio SoundCloud — Imagine par Mireille Serck"
-              width="100%"
-              height="166"
-              loading="lazy"
-              allow="autoplay"
-              src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fuser-778922505%2Fimagine-mireille&color=%23c94435&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
-            ></iframe>
-          </div>
-
-          <details class="player-transcript" id="player-transcript-details" open>
-            <summary>Lire la transcription de l’enregistrement</summary>
-            <div class="transcript-toolbar">
-              <span id="sc-sync-status" class="transcript-sync-status">Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder</span>
+          <!-- Panneau 1 : Radio RCF -->
+          <div id="panel-rcf" class="audio-panel" role="tabpanel" aria-labelledby="tab-rcf">
+            <div class="player-header">
+              <div>
+                <div class="card-topline rcf-topline">
+                  <span class="badge-stage">Radio RCF · Namur</span>
+                  <span class="card-date">Chronique bimensuelle · 8 épisodes</span>
+                </div>
+                <h3 id="rcf-track-title">L’obscurité est rentré — Des mots sur des maux</h3>
+                <p class="rcf-show-desc">
+                  Un jeudi sur deux, la minute poétique de <em>Mine de rien</em> dans <em>L’Instant Présent</em> sur les ondes de <strong>Radio RCF</strong>.
+                </p>
+              </div>
+              <div class="player-header-links">
+                <a
+                  href="https://www.rcf.fr/feed/show/70109"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link stage-link-rss"
+                  title="S’abonner au flux RSS / podcast de l’émission sur Radio RCF"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                    <circle cx="5" cy="19" r="1.2" fill="currentColor"></circle>
+                  </svg>
+                  <span>Flux RSS</span>
+                </a>
+                <a
+                  id="rcf-external-link"
+                  href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  Ouvrir sur Radio RCF
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
             </div>
-            <div id="player-transcript-text" class="transcript-body"></div>
-          </details>
-        </div>
 
-        <!-- Catalogue SoundCloud & Radios libres -->
-        <div class="media-grid">
-          <article class="stage-card reveal-up">
-            <div class="card-topline">
-              <span class="badge-stage">Audio · SoundCloud</span>
-              <span class="card-date">19 titres (2017 – 2021)</span>
+            <div class="player-frame-wrap rcf-frame-wrap">
+              <iframe
+                id="rcf-player-iframe"
+                title="Lecteur audio Radio RCF — L'obscurité est rentré par Mireille Serck (Mine de rien)"
+                width="100%"
+                height="140"
+                loading="lazy"
+                allowfullscreen
+                src="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038"
+              ></iframe>
             </div>
-            <h3>Choisir un slam à écouter</h3>
-            <p>
-              Cliquez sur un titre pour le lancer dans le lecteur audio ci-dessus et afficher sa transcription :
-            </p>
-            <ul class="track-list" id="soundcloud-tracks" role="list">
+
+            <ul class="track-list rcf-episodes-grid" id="rcf-episodes-list" role="list" aria-label="Épisodes de la chronique Des mots sur des maux sur Radio RCF">
               <!-- Peuplé dynamiquement depuis data/poems.js -->
             </ul>
+
+            <details class="player-transcript" id="rcf-transcript-details" open>
+              <summary>Lire la transcription de la chronique</summary>
+              <div class="transcript-toolbar">
+                <div class="transcript-toolbar-btns">
+                  <button type="button" id="rcf-sync-toggle" class="transcript-sync-btn" aria-pressed="false">
+                    <span class="transcript-sync-dot" aria-hidden="true"></span>
+                    <span class="transcript-sync-label">Suivre la lecture</span>
+                  </button>
+                  <button type="button" id="rcf-sync-reset" class="transcript-sync-btn transcript-sync-reset" aria-label="Remettre le suivi au début" title="Remettre au début">
+                    ↺
+                  </button>
+                </div>
+                <span id="rcf-sync-status" class="transcript-sync-status">Lancez l’audio puis cliquez sur « Suivre » (ou cliquez sur un vers)</span>
+              </div>
+              <div id="rcf-transcript-text" class="transcript-body"></div>
+            </details>
+          </div>
+
+          <!-- Panneau 2 : SoundCloud -->
+          <div id="panel-soundcloud" class="audio-panel" role="tabpanel" aria-labelledby="tab-soundcloud" hidden>
+            <div class="player-header">
+              <div>
+                <div class="card-topline rcf-topline">
+                  <span class="badge-stage">Audio · SoundCloud</span>
+                  <span class="card-date">19 titres (2017 – 2021)</span>
+                </div>
+                <h3 id="player-track-title">Imagine — Mireille (2021)</h3>
+              </div>
+              <div class="player-header-links">
+                <a
+                  id="player-external-link"
+                  href="https://soundcloud.com/user-778922505/imagine-mireille"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  Ouvrir sur SoundCloud
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="player-frame-wrap">
+              <iframe
+                id="sc-player-iframe"
+                title="Lecteur audio SoundCloud — Imagine par Mireille Serck"
+                width="100%"
+                height="166"
+                loading="lazy"
+                allow="autoplay"
+                src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fuser-778922505%2Fimagine-mireille&color=%23c94435&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+              ></iframe>
+            </div>
+
+            <ul class="track-list rcf-episodes-grid" id="soundcloud-tracks" role="list" aria-label="Enregistrements SoundCloud de Mireille">
+              <!-- Peuplé dynamiquement depuis data/poems.js -->
+            </ul>
+
             <div class="stage-card-actions">
               <button
                 type="button"
@@ -723,10 +751,21 @@
                 </svg>
               </a>
             </div>
-          </article>
 
-          <article class="stage-card reveal-up">
-            <div class="card-topline">
+            <details class="player-transcript" id="player-transcript-details" open>
+              <summary>Lire la transcription de l’enregistrement</summary>
+              <div class="transcript-toolbar">
+                <span id="sc-sync-status" class="transcript-sync-status">Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder</span>
+              </div>
+              <div id="player-transcript-text" class="transcript-body"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Déclamations filmées & radios libres (sur sa propre ligne dédiée) -->
+        <article class="stage-card stage-card-wide reveal-up">
+          <div class="stage-card-wide-copy">
+            <div class="card-topline rcf-topline">
               <span class="badge-stage">Vidéo &amp; Ondes bruxelloises</span>
               <span class="card-date">2017 – 2025</span>
             </div>
@@ -736,34 +775,34 @@
               et croise les ondes indépendantes bruxelloises, de son passage sur <strong>Radio Panik</strong>
               (<em>Les Zakoustik’s</em>) aux voix engagées de <em>Psylence Radio</em> (105.4 FM).
             </p>
-            <div class="stage-links-stack">
-              <a
-                href="https://www.facebook.com/reel/754258844353856"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="stage-link"
-              >
-                Regarder « La flamme — Mine de rien »
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </a>
-              <a
-                href="https://soundcloud.com/user-778922505/les-zakoustiks"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="stage-link"
-              >
-                Écouter « Les Zakoustik’s » (Radio Panik)
-                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M7 17 17 7"></path>
-                  <path d="M7 7h10v10"></path>
-                </svg>
-              </a>
-            </div>
-          </article>
-        </div>
+          </div>
+          <div class="stage-links-stack stage-card-wide-links">
+            <a
+              href="https://www.facebook.com/reel/754258844353856"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="stage-link"
+            >
+              Regarder « La flamme — Mine de rien »
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+            <a
+              href="https://soundcloud.com/user-778922505/les-zakoustiks"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="stage-link"
+            >
+              Écouter « Les Zakoustik’s » (Radio Panik)
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
 
         <!-- Frise des scènes & collaborations -->
         <div class="scenes-block reveal-up">

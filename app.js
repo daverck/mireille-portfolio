@@ -505,6 +505,57 @@ function ratioToLineIndex(weights, ratio) {
   return idx === -1 ? weights.length - 1 : idx;
 }
 
+// ==========================================================================
+// 6c. Onglets du lecteur audio unifié (Radio RCF <-> SoundCloud)
+// ==========================================================================
+const audioTabs = Array.from(document.querySelectorAll('.audio-tab[data-audio-tab]'));
+const panelRcf = document.getElementById('panel-rcf');
+const panelSoundCloud = document.getElementById('panel-soundcloud');
+const audioPlayerCard = document.getElementById('audio-player-card');
+let activeAudioTab = 'rcf';
+
+function switchAudioTab(tabName, userTriggered = false) {
+  if (tabName !== 'rcf' && tabName !== 'soundcloud') return;
+  activeAudioTab = tabName;
+
+  audioTabs.forEach((tab) => {
+    const isActive = tab.dataset.audioTab === tabName;
+    tab.classList.toggle('is-active', isActive);
+    tab.setAttribute('aria-selected', String(isActive));
+  });
+
+  if (panelRcf) panelRcf.hidden = tabName !== 'rcf';
+  if (panelSoundCloud) panelSoundCloud.hidden = tabName !== 'soundcloud';
+
+  // Pause automatique de l'autre source au changement d'onglet
+  if (tabName === 'soundcloud') {
+    stopRcfSync(false);
+    if (!scWidget && typeof window.SC?.Widget === 'function') {
+      bindSoundCloudWidget();
+    }
+  } else if (tabName === 'rcf') {
+    try {
+      scWidget?.pause();
+    } catch {
+      // Ignore if widget not ready
+    }
+  }
+
+  if (userTriggered) {
+    announce(
+      tabName === 'rcf'
+        ? 'Onglet Radio RCF affiché (8 chroniques).'
+        : 'Onglet SoundCloud affiché (19 titres).'
+    );
+  }
+}
+
+audioTabs.forEach((tab) => {
+  tab.addEventListener('click', () => {
+    switchAudioTab(tab.dataset.audioTab, true);
+  });
+});
+
 // Catalogue Radio RCF (« Des mots sur des maux ») + lecteur officiel & suivi synchronisé
 const rcfEpisodesList = document.getElementById('rcf-episodes-list');
 let rcfIframe = document.getElementById('rcf-player-iframe');
@@ -824,7 +875,7 @@ function selectSoundCloudTrack(index, autoplay = true) {
 
 function renderSoundCloudTracks(animateFrom = Infinity) {
   if (!tracksList) return;
-  const visibleCount = showAllTracks ? SOUNDCLOUD_TRACKS.length : 5;
+  const visibleCount = showAllTracks ? SOUNDCLOUD_TRACKS.length : 6;
   tracksList.innerHTML = '';
 
   for (let i = 0; i < visibleCount; i += 1) {
@@ -879,11 +930,11 @@ renderSoundCloudTracks();
 
 tracksToggle?.addEventListener('click', () => {
   showAllTracks = !showAllTracks;
-  renderSoundCloudTracks(showAllTracks ? 5 : Infinity);
+  renderSoundCloudTracks(showAllTracks ? 6 : Infinity);
   announce(
     showAllTracks
       ? `${SOUNDCLOUD_TRACKS.length} titres SoundCloud affichés.`
-      : 'Liste réduite aux 5 titres principaux.'
+      : 'Liste réduite aux 6 titres principaux.'
   );
 });
 
@@ -1223,10 +1274,11 @@ listenPoemBtn?.addEventListener('click', async () => {
   if (poemDialog) {
     await closeTopLayer(poemDialog);
   }
+  switchAudioTab('soundcloud', false);
   selectSoundCloudTrack(idx, true);
-  playerIframe?.scrollIntoView({
+  audioPlayerCard?.scrollIntoView({
     behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
-    block: 'center',
+    block: 'start',
   });
 });
 
@@ -1236,8 +1288,9 @@ rcfPoemBtn?.addEventListener('click', async () => {
   if (poemDialog) {
     await closeTopLayer(poemDialog);
   }
+  switchAudioTab('rcf', false);
   selectRcfEpisode(idx, true);
-  document.getElementById('voix')?.scrollIntoView({
+  audioPlayerCard?.scrollIntoView({
     behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
     block: 'start',
   });
