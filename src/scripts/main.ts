@@ -1,4 +1,7 @@
-import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS, RCF_EPISODES } from './data/poems.js';
+// @ts-nocheck
+import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS, RCF_EPISODES, RADIO_PANIK_SHOW } from '../data/poems';
+import { getPoemOrnamentKey } from '../data/ornaments';
+import { initSeasonalAnimations } from './seasonal';
 
 // ==========================================================================
 // 1. Polyfill Popover conditionnel (uniquement si non supporté nativement)
@@ -15,6 +18,9 @@ function announce(message) {
     announcer.textContent = message;
   });
 }
+
+// Ambiance saisonnière discrète (Hero + Scène)
+initSeasonalAnimations(announce);
 
 // ==========================================================================
 // 2. Navigation adaptative (un seul <nav>, mesure dynamique sans breakpoint)
@@ -321,38 +327,10 @@ randomPoemBtn?.addEventListener('click', () => {
   }
 });
 
-const CUSTOM_POEM_ORNAMENTS = new Set([
-  'porte-secrete',
-  'tel-un-volcan',
-  'langage-allie',
-  'nuit-vers-jour',
-  'les-declics',
-  'effet-papillon',
-  'jexiste-slam',
-  'les-mots-slam',
-  'poesie-magique',
-  'petit-bonhomme',
-  'trop-cest-trop',
-  'kaleidoscope',
-  'petites-fulgurances',
-  'je-suis-vague',
-  'entre-deux-portes',
-  'une-danse-figee',
-  'les-yeux',
-]);
 
-function getPoemOrnamentKey(poem) {
-  if (CUSTOM_POEM_ORNAMENTS.has(poem.id)) {
-    return poem.id;
-  }
-  const haystack = normalizeText(`${poem.id} ${poem.title} ${poem.subtitle || ''}`);
-  if (/(flamme|lumiere|soleil|envol|etincelle|bougie|chance)/.test(haystack)) {
-    return 'lumiere';
-  }
-  if (poem.theme === 'voix') return 'voix';
-  if (poem.theme === 'brume') return 'brume';
-  return 'resilience';
-}
+const poemCardById = new Map(
+  Array.from(poemsGrid?.querySelectorAll('li[data-poem-id]') || []).map((el) => [el.dataset.poemId, el])
+);
 
 function renderPoems(filter = currentFilter, animate = false, query = currentQuery, animateFrom = 0) {
   if (!poemsGrid) return;
@@ -360,8 +338,7 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
   const isSearching = query.trim().length > 0;
   const limit = showAllPoems || isSearching ? filtered.length : Math.min(INITIAL_POEMS_COUNT, filtered.length);
   const visible = filtered.slice(0, limit);
-
-  poemsGrid.innerHTML = '';
+  const visibleIndexById = new Map(visible.map((poem, idx) => [poem.id, idx]));
 
   if (poemsEmpty && poemsEmptyText) {
     if (filtered.length === 0) {
@@ -374,54 +351,20 @@ function renderPoems(filter = currentFilter, animate = false, query = currentQue
     }
   }
 
-  visible.forEach((poem, idx) => {
-    const li = document.createElement('li');
-    const shouldAnimate = animate && idx >= animateFrom;
-    li.className = shouldAnimate ? 'poem-card is-stagger-in' : 'poem-card';
-    if (shouldAnimate) {
-      li.style.setProperty('--stagger-i', String(Math.min(idx - animateFrom, 10)));
+  for (const [id, li] of poemCardById) {
+    const idx = visibleIndexById.get(id);
+    if (idx === undefined) {
+      li.hidden = true;
+      li.classList.remove('is-stagger-in');
+    } else {
+      li.hidden = false;
+      const shouldAnimate = animate && idx >= animateFrom;
+      li.classList.toggle('is-stagger-in', shouldAnimate);
+      if (shouldAnimate) {
+        li.style.setProperty('--stagger-i', String(Math.min(idx - animateFrom, 10)));
+      }
     }
-
-    const audioTag = poem.soundCloudUrl
-      ? '<span class="poem-audio-badge" title="Version audio disponible sur SoundCloud">♪ Audio</span>'
-      : '';
-    const rcfTag = poem.rcfEpisodeId
-      ? '<span class="poem-rcf-badge" title="Chronique audio disponible sur Radio RCF">◉ Radio RCF</span>'
-      : '';
-    const ornamentKey = getPoemOrnamentKey(poem);
-
-    li.innerHTML = `
-      <div>
-        <div class="poem-card-meta">
-          <span class="poem-card-badges">
-            <span class="poem-theme-badge">${poem.themeLabel}</span>
-            ${audioTag}
-            ${rcfTag}
-          </span>
-          <span>${poem.date}</span>
-        </div>
-        <div class="poem-card-art" aria-hidden="true">
-          <picture>
-            <source type="image/avif" srcset="assets/ornament-${ornamentKey}.avif">
-            <source type="image/webp" srcset="assets/ornament-${ornamentKey}.webp">
-            <img src="assets/ornament-${ornamentKey}.jpg" alt="" class="poem-card-art-img" loading="lazy" decoding="async">
-          </picture>
-        </div>
-        <h3>${poem.title}</h3>
-        <p class="poem-excerpt">« ${poem.excerpt} »</p>
-      </div>
-      <button type="button" class="poem-open-btn" data-open-poem="${poem.id}">
-        <span>Lire le texte</span>
-        <span class="visually-hidden"> — ${poem.title}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M5 12h14"></path>
-          <path d="m13 6 6 6-6 6"></path>
-        </svg>
-      </button>
-    `;
-
-    poemsGrid.appendChild(li);
-  });
+  }
 
   if (poemsMoreWrap && poemsMoreBtn) {
     const canToggle = !isSearching && filtered.length > INITIAL_POEMS_COUNT;
@@ -463,8 +406,7 @@ function updateFilterChipCounts() {
   }
 }
 
-updateFilterChipCounts();
-renderPoems('all');
+// Les 6 premiers poèmes et les compteurs sont déjà pré-rendus côté Astro !
 
 // ==========================================================================
 // 6b. Helpers de transcription aérée & synchronisation audio (RCF + SoundCloud)
@@ -523,7 +465,99 @@ function renderSyncedTranscript(container, transcript, onLineClick) {
   });
 
   container.scrollTop = 0;
-  return { lines, weights };
+  return { mode: 'ratio', lines, weights, timings: [] };
+}
+
+function renderSyncedSegments(container, track, onSeekSec) {
+  if (!container) return { mode: 'timed', lines: [], weights: [], timings: [] };
+  container.innerHTML = '';
+  const segments = track?.segments || [];
+  if (segments.length === 0) return { mode: 'timed', lines: [], weights: [], timings: [] };
+
+  if (track.intro) {
+    const introEl = document.createElement('p');
+    introEl.className = 'transcript-intro';
+    introEl.textContent = track.intro;
+    container.appendChild(introEl);
+  }
+
+  const chaptersNav = document.createElement('div');
+  chaptersNav.className = 'transcript-chapters';
+  chaptersNav.setAttribute('aria-label', 'Accès direct aux passages de Mireille');
+  segments.forEach((seg) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'transcript-chapter-chip';
+    chip.innerHTML = `<span class="transcript-chapter-time">${seg.timeLabel}</span><span>${seg.shortLabel || seg.label}</span>`;
+    chip.addEventListener('click', () => onSeekSec?.(seg.startSec, seg));
+    chaptersNav.appendChild(chip);
+  });
+  container.appendChild(chaptersNav);
+
+  const lines = [];
+  const timings = [];
+
+  segments.forEach((seg) => {
+    const segEl = document.createElement('section');
+    segEl.className = 'transcript-segment';
+
+    const headerBtn = document.createElement('button');
+    headerBtn.type = 'button';
+    headerBtn.className = 'transcript-segment-header';
+    headerBtn.innerHTML = `<span class="transcript-segment-time">${seg.timeLabel}</span><span class="transcript-segment-title">${seg.label}</span>`;
+    headerBtn.addEventListener('click', () => onSeekSec?.(seg.startSec, seg));
+    segEl.appendChild(headerBtn);
+
+    const stanzas = (seg.text || '')
+      .split(/\n{2,}/)
+      .map((block) => block.split('\n').map((l) => l.trim()).filter(Boolean))
+      .filter((block) => block.length > 0);
+
+    const segLines = [];
+    const segWeights = [];
+    stanzas.forEach((stanza) => {
+      const stanzaEl = document.createElement('div');
+      stanzaEl.className = 'transcript-stanza';
+      stanza.forEach((lineText) => {
+        const idx = lines.length;
+        const p = document.createElement('p');
+        p.className = 'transcript-line';
+        p.textContent = lineText;
+        p.dataset.lineIndex = String(idx);
+        p.tabIndex = 0;
+        p.setAttribute('role', 'button');
+        stanzaEl.appendChild(p);
+        lines.push(p);
+        segLines.push(p);
+        segWeights.push(Math.max(12, lineText.length));
+      });
+      segEl.appendChild(stanzaEl);
+    });
+
+    const totalW = segWeights.reduce((a, b) => a + b, 0) || 1;
+    const span = Math.max(1, seg.endSec - seg.startSec);
+    let acc = 0;
+    segLines.forEach((p, i) => {
+      const startSec = seg.startSec + (acc / totalW) * span;
+      acc += segWeights[i];
+      const endSec = seg.startSec + (acc / totalW) * span;
+      const lineIdx = Number.parseInt(p.dataset.lineIndex, 10);
+      timings.push({ startSec, endSec, label: seg.shortLabel || seg.label });
+      const trigger = () => onSeekSec?.(startSec, seg, lineIdx);
+      p.addEventListener('click', trigger);
+      p.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          trigger();
+        }
+      });
+    });
+
+    container.appendChild(segEl);
+  });
+
+  container.scrollTop = 0;
+  return { mode: 'timed', lines, weights: [], timings };
 }
 
 function highlightTranscriptLine(container, lines, activeIdx) {
@@ -559,54 +593,138 @@ function ratioToLineIndex(weights, ratio) {
 const audioTabs = Array.from(document.querySelectorAll('.audio-tab[data-audio-tab]'));
 const panelRcf = document.getElementById('panel-rcf');
 const panelSoundCloud = document.getElementById('panel-soundcloud');
+const panelPanik = document.getElementById('panel-panik');
 const audioPlayerCard = document.getElementById('audio-player-card');
 let activeAudioTab = 'rcf';
 
+let scApiPromise = null;
+function ensureSoundCloudApi() {
+  if (typeof window.SC?.Widget === 'function') return Promise.resolve();
+  if (scApiPromise) return scApiPromise;
+  scApiPromise = new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'https://w.soundcloud.com/player/api.js';
+    script.async = true;
+    script.onload = () => resolve();
+    script.onerror = () => resolve();
+    document.head.appendChild(script);
+  });
+  return scApiPromise;
+}
+
+function hydrateLazyIframe(iframe, onReady) {
+  if (!iframe) return;
+  const loadAndBind = () => {
+    ensureSoundCloudApi().then(() => onReady?.());
+  };
+  if (!iframe.getAttribute('src') && iframe.dataset.src) {
+    iframe.addEventListener('load', loadAndBind, { once: true });
+    iframe.src = iframe.dataset.src;
+  } else {
+    loadAndBind();
+  }
+}
+
 function switchAudioTab(tabName, userTriggered = false) {
-  if (tabName !== 'rcf' && tabName !== 'soundcloud') return;
+  if (tabName !== 'rcf' && tabName !== 'soundcloud' && tabName !== 'panik') return;
   activeAudioTab = tabName;
 
   audioTabs.forEach((tab) => {
     const isActive = tab.dataset.audioTab === tabName;
     tab.classList.toggle('is-active', isActive);
     tab.setAttribute('aria-selected', String(isActive));
+    tab.tabIndex = isActive ? 0 : -1;
   });
 
   if (panelRcf) panelRcf.hidden = tabName !== 'rcf';
   if (panelSoundCloud) panelSoundCloud.hidden = tabName !== 'soundcloud';
+  if (panelPanik) panelPanik.hidden = tabName !== 'panik';
 
-  // Pause automatique de l'autre source au changement d'onglet
-  if (tabName === 'soundcloud') {
+  // Pause automatique des autres sources au changement d'onglet
+  if (tabName !== 'rcf') {
     stopRcfSync(false);
-    if (!scWidget && typeof window.SC?.Widget === 'function') {
-      bindSoundCloudWidget();
+  }
+  if (tabName === 'soundcloud') {
+    hydrateLazyIframe(playerIframe, () => {
+      if (!scWidget) bindSoundCloudWidget();
+    });
+    try {
+      panikWidget?.pause();
+    } catch {
+      // Ignore if widget not ready
+    }
+  } else if (tabName === 'panik') {
+    hydrateLazyIframe(panikIframe, () => {
+      if (!panikWidget) bindPanikWidget();
+    });
+    try {
+      scWidget?.pause();
+    } catch {
+      // Ignore if widget not ready
     }
   } else if (tabName === 'rcf') {
     try {
       scWidget?.pause();
+      panikWidget?.pause();
     } catch {
       // Ignore if widget not ready
     }
   }
 
   if (userTriggered) {
-    announce(
-      tabName === 'rcf'
-        ? 'Onglet Radio RCF affiché (8 chroniques).'
-        : 'Onglet SoundCloud affiché (19 titres).'
-    );
+    const messages = {
+      rcf: 'Onglet Radio RCF affiché (8 chroniques).',
+      soundcloud: `Onglet SoundCloud affiché (${SOUNDCLOUD_TRACKS.length} slams).`,
+      panik: 'Onglet Radio Panik affiché (Les Zakoustik’s, 1h21).',
+    };
+    announce(messages[tabName]);
   }
 }
 
-audioTabs.forEach((tab) => {
+audioTabs.forEach((tab, index) => {
   tab.addEventListener('click', () => {
     switchAudioTab(tab.dataset.audioTab, true);
+  });
+  tab.addEventListener('keydown', (e) => {
+    let nextIdx = -1;
+    if (e.key === 'ArrowRight') nextIdx = (index + 1) % audioTabs.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (index - 1 + audioTabs.length) % audioTabs.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = audioTabs.length - 1;
+    else return;
+
+    e.preventDefault();
+    const nextTab = audioTabs[nextIdx];
+    if (nextTab) {
+      switchAudioTab(nextTab.dataset.audioTab, true);
+      nextTab.focus();
+    }
   });
 });
 
 // Catalogue Radio RCF (« Des mots sur des maux ») + lecteur officiel & suivi synchronisé
 const rcfEpisodesList = document.getElementById('rcf-episodes-list');
 let rcfIframe = document.getElementById('rcf-player-iframe');
+const voixSection = document.getElementById('voix');
+
+function hydrateRcfIframe() {
+  if (rcfIframe && !rcfIframe.getAttribute('src') && rcfIframe.dataset.src) {
+    rcfIframe.src = rcfIframe.dataset.src;
+  }
+}
+
+if (voixSection && rcfIframe) {
+  const rcfObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) {
+        hydrateRcfIframe();
+        rcfObserver.disconnect();
+      }
+    },
+    { rootMargin: '400px 0px' }
+  );
+  rcfObserver.observe(voixSection);
+}
 const rcfTitle = document.getElementById('rcf-track-title');
 const rcfExtLink = document.getElementById('rcf-external-link');
 const rcfTranscriptText = document.getElementById('rcf-transcript-text');
@@ -820,9 +938,33 @@ const playerExtLink = document.getElementById('player-external-link');
 const playerTranscriptText = document.getElementById('player-transcript-text');
 const playerTranscriptDetails = document.getElementById('player-transcript-details');
 const scSyncStatus = document.getElementById('sc-sync-status');
+const scContinuousToggle = document.getElementById('sc-continuous-toggle');
 
 let showAllTracks = false;
 let activeTrackIndex = 0;
+let scContinuousPlay = localStorage.getItem('mireille-sc-continuous') === '1';
+
+function updateScContinuousUi() {
+  if (!scContinuousToggle) return;
+  scContinuousToggle.setAttribute('aria-pressed', String(scContinuousPlay));
+  scContinuousToggle.classList.toggle('is-active', scContinuousPlay);
+  const label = scContinuousToggle.querySelector('.sc-continuous-label');
+  if (label) {
+    label.textContent = scContinuousPlay ? 'Enchaînement actif' : 'Enchaîner les pistes';
+  }
+}
+
+updateScContinuousUi();
+scContinuousToggle?.addEventListener('click', () => {
+  scContinuousPlay = !scContinuousPlay;
+  localStorage.setItem('mireille-sc-continuous', scContinuousPlay ? '1' : '0');
+  updateScContinuousUi();
+  announce(
+    scContinuousPlay
+      ? 'Lecture enchaînée activée : les slams s’enchaîneront automatiquement.'
+      : 'Lecture enchaînée désactivée.'
+  );
+});
 let scTranscriptState = { lines: [], weights: [] };
 let scWidget = null;
 let scLastHighlighted = -1;
@@ -836,6 +978,28 @@ function bindSoundCloudWidget() {
     scWidget.bind(Events.PLAY_PROGRESS, (e) => {
       if (!e || typeof e.relativePosition !== 'number') return;
       if (scTranscriptState.lines.length <= 1) return;
+
+      if (scTranscriptState.mode === 'timed' && typeof e.currentPosition === 'number') {
+        const posSec = e.currentPosition / 1000;
+        const idx = scTranscriptState.timings.findIndex(
+          (t) => posSec >= t.startSec - 0.5 && posSec < t.endSec + 0.5
+        );
+        if (idx !== scLastHighlighted) {
+          scLastHighlighted = idx;
+          highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, idx);
+          if (scSyncStatus) {
+            if (idx >= 0) {
+              const segLabel = scTranscriptState.timings[idx]?.label || 'Passage de Mireille';
+              scSyncStatus.textContent = `Lecture en cours — ${segLabel}`;
+            } else {
+              scSyncStatus.textContent =
+                'Autre intervenant·e de l’émission — cliquez sur un repère ci-dessous pour sauter aux passages de Mireille';
+            }
+          }
+        }
+        return;
+      }
+
       // Légère marge de 2% début/fin pour correspondre au souffle d'entrée/sortie
       const adj = Math.max(0, Math.min(0.9999, (e.relativePosition - 0.02) / 0.96));
       const idx = ratioToLineIndex(scTranscriptState.weights, adj);
@@ -857,6 +1021,17 @@ function bindSoundCloudWidget() {
     scWidget.bind(Events.FINISH, () => {
       scLastHighlighted = -1;
       highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, -1);
+      if (scContinuousPlay && SOUNDCLOUD_TRACKS.length > 1) {
+        const nextIdx = (activeTrackIndex + 1) % SOUNDCLOUD_TRACKS.length;
+        if (nextIdx >= 6 && !showAllTracks) {
+          showAllTracks = true;
+        }
+        selectSoundCloudTrack(nextIdx, true);
+        if (scSyncStatus) {
+          scSyncStatus.textContent = `Enchaînement automatique — ${SOUNDCLOUD_TRACKS[nextIdx].title}`;
+        }
+        return;
+      }
       if (scSyncStatus) {
         scSyncStatus.textContent = 'Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder';
       }
@@ -869,7 +1044,31 @@ function bindSoundCloudWidget() {
 function renderSoundCloudTranscriptFor(track) {
   scLastHighlighted = -1;
   if (!playerTranscriptText || !playerTranscriptDetails) return;
-  if (track?.transcript) {
+  if (track?.segments?.length) {
+    playerTranscriptDetails.hidden = false;
+    scTranscriptState = renderSyncedSegments(playerTranscriptText, track, (targetSec, seg, lineIdx) => {
+      if (typeof lineIdx === 'number') {
+        scLastHighlighted = lineIdx;
+        highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, lineIdx);
+      } else {
+        const firstIdx = scTranscriptState.timings.findIndex((t) => Math.abs(t.startSec - targetSec) < 0.2);
+        if (firstIdx >= 0) {
+          scLastHighlighted = firstIdx;
+          highlightTranscriptLine(playerTranscriptText, scTranscriptState.lines, firstIdx);
+        }
+      }
+      if (scSyncStatus) {
+        scSyncStatus.textContent = `Saut vers ${seg?.timeLabel || ''} — ${seg?.shortLabel || seg?.label || ''}`;
+      }
+      if (scWidget) {
+        scWidget.seekTo(Math.round(targetSec * 1000));
+        scWidget.play();
+      }
+    });
+    if (scSyncStatus) {
+      scSyncStatus.textContent = 'Passages de Mireille horodatés — cliquez sur un repère ou un vers pour y accéder';
+    }
+  } else if (track?.transcript) {
     playerTranscriptDetails.hidden = false;
     scTranscriptState = renderSyncedTranscript(playerTranscriptText, track.transcript, (lineIdx) => {
       const weight = scTranscriptState.weights[lineIdx];
@@ -892,7 +1091,7 @@ function renderSoundCloudTranscriptFor(track) {
   } else {
     playerTranscriptDetails.hidden = true;
     playerTranscriptText.innerHTML = '';
-    scTranscriptState = { lines: [], weights: [] };
+    scTranscriptState = { mode: 'ratio', lines: [], weights: [], timings: [] };
   }
 }
 
@@ -911,7 +1110,9 @@ function selectSoundCloudTrack(index, autoplay = true) {
     const encoded = encodeURIComponent(track.url);
     playerIframe.title = `Lecteur audio SoundCloud — ${track.title} par Mireille Serck`;
     playerIframe.src = `https://w.soundcloud.com/player/?url=${encoded}&color=%23c94435&auto_play=${autoplay ? 'true' : 'false'}&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
-    playerIframe.addEventListener('load', () => bindSoundCloudWidget(), { once: true });
+    playerIframe.addEventListener('load', () => {
+      ensureSoundCloudApi().then(() => bindSoundCloudWidget());
+    }, { once: true });
   }
   renderSoundCloudTranscriptFor(track);
 
@@ -919,6 +1120,129 @@ function selectSoundCloudTrack(index, autoplay = true) {
   if (autoplay) {
     announce(`Piste chargée dans le lecteur : ${track.title}.`);
   }
+}
+
+document.addEventListener('click', (event) => {
+  const panikBtn = event.target.closest('[data-play-panik]');
+  if (panikBtn) {
+    switchAudioTab('panik', true);
+    if (panikTranscriptDetails) {
+      panikTranscriptDetails.open = true;
+    }
+    audioPlayerCard?.scrollIntoView({
+      behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    try {
+      panikWidget?.play();
+    } catch {
+      // Widget may still be initializing
+    }
+    return;
+  }
+
+  const scBtn = event.target.closest('[data-play-sc]');
+  if (!scBtn) return;
+  const slug = scBtn.dataset.playSc;
+  const idx = SOUNDCLOUD_TRACKS.findIndex((t) => t.url.includes(slug));
+  if (idx === -1) return;
+
+  switchAudioTab('soundcloud', true);
+  if (idx >= 6 && !showAllTracks) {
+    showAllTracks = true;
+  }
+  selectSoundCloudTrack(idx, true);
+  if (playerTranscriptDetails) {
+    playerTranscriptDetails.open = true;
+  }
+  audioPlayerCard?.scrollIntoView({
+    behavior: prefersReducedMotion.matches ? 'auto' : 'smooth',
+    block: 'start',
+  });
+});
+
+// ==========================================================================
+// 6d. Radio Panik — Les Zakoustik's (lecteur dédié & transcription horodatée)
+// ==========================================================================
+const panikIframe = document.getElementById('panik-player-iframe');
+const panikTranscriptText = document.getElementById('panik-transcript-text');
+const panikTranscriptDetails = document.getElementById('panik-transcript-details');
+const panikSyncStatus = document.getElementById('panik-sync-status');
+
+let panikWidget = null;
+let panikTranscriptState = { mode: 'timed', lines: [], weights: [], timings: [] };
+let panikLastHighlighted = -1;
+
+function bindPanikWidget() {
+  if (!panikIframe || typeof window.SC?.Widget !== 'function') return;
+  try {
+    panikWidget = window.SC.Widget(panikIframe);
+    const Events = window.SC.Widget.Events;
+
+    panikWidget.bind(Events.PLAY_PROGRESS, (e) => {
+      if (!e || typeof e.currentPosition !== 'number') return;
+      if (panikTranscriptState.lines.length <= 1) return;
+      const posSec = e.currentPosition / 1000;
+      const idx = panikTranscriptState.timings.findIndex(
+        (t) => posSec >= t.startSec - 0.5 && posSec < t.endSec + 0.5
+      );
+      if (idx !== panikLastHighlighted) {
+        panikLastHighlighted = idx;
+        highlightTranscriptLine(panikTranscriptText, panikTranscriptState.lines, idx);
+        if (panikSyncStatus) {
+          if (idx >= 0) {
+            const segLabel = panikTranscriptState.timings[idx]?.label || 'Passage de Mireille';
+            panikSyncStatus.textContent = `Lecture en cours — ${segLabel}`;
+          } else {
+            panikSyncStatus.textContent =
+              'Autre intervenant·e de l’émission — cliquez sur un repère ci-dessous pour sauter aux passages de Mireille';
+          }
+        }
+      }
+    });
+
+    panikWidget.bind(Events.PAUSE, () => {
+      if (panikSyncStatus && panikLastHighlighted >= 0) {
+        const segLabel = panikTranscriptState.timings[panikLastHighlighted]?.label || 'Passage de Mireille';
+        panikSyncStatus.textContent = `En pause — ${segLabel}`;
+      }
+    });
+
+    panikWidget.bind(Events.FINISH, () => {
+      panikLastHighlighted = -1;
+      highlightTranscriptLine(panikTranscriptText, panikTranscriptState.lines, -1);
+      if (panikSyncStatus) {
+        panikSyncStatus.textContent = 'Passages de Mireille horodatés — cliquez sur un repère ou un vers pour y accéder';
+      }
+    });
+  } catch {
+    panikWidget = null;
+  }
+}
+
+if (panikTranscriptText && RADIO_PANIK_SHOW?.segments?.length) {
+  panikTranscriptState = renderSyncedSegments(panikTranscriptText, RADIO_PANIK_SHOW, (targetSec, seg, lineIdx) => {
+    if (typeof lineIdx === 'number') {
+      panikLastHighlighted = lineIdx;
+      highlightTranscriptLine(panikTranscriptText, panikTranscriptState.lines, lineIdx);
+    } else {
+      const firstIdx = panikTranscriptState.timings.findIndex((t) => Math.abs(t.startSec - targetSec) < 0.2);
+      if (firstIdx >= 0) {
+        panikLastHighlighted = firstIdx;
+        highlightTranscriptLine(panikTranscriptText, panikTranscriptState.lines, firstIdx);
+      }
+    }
+    if (panikSyncStatus) {
+      panikSyncStatus.textContent = `Saut vers ${seg?.timeLabel || ''} — ${seg?.shortLabel || seg?.label || ''}`;
+    }
+    if (!panikWidget && typeof window.SC?.Widget === 'function') {
+      bindPanikWidget();
+    }
+    if (panikWidget) {
+      panikWidget.seekTo(Math.round(targetSec * 1000));
+      panikWidget.play();
+    }
+  });
 }
 
 function renderSoundCloudTracks(animateFrom = Infinity) {
@@ -971,8 +1295,16 @@ if (SOUNDCLOUD_TRACKS[0]) {
 }
 if (typeof window.SC?.Widget === 'function') {
   bindSoundCloudWidget();
+  bindPanikWidget();
 } else {
-  window.addEventListener('load', () => bindSoundCloudWidget(), { once: true });
+  window.addEventListener(
+    'load',
+    () => {
+      bindSoundCloudWidget();
+      bindPanikWidget();
+    },
+    { once: true }
+  );
 }
 renderSoundCloudTracks();
 
@@ -1040,6 +1372,8 @@ const fontDecBtn = document.getElementById('poem-font-dec');
 const fontIncBtn = document.getElementById('poem-font-inc');
 const listenPoemBtn = document.getElementById('poem-listen-btn');
 const rcfPoemBtn = document.getElementById('poem-rcf-btn');
+const videoPoemBtn = document.getElementById('poem-video-btn');
+const permalinkPoemLink = document.getElementById('poem-permalink-link');
 const sharePoemBtn = document.getElementById('poem-share-btn');
 const prevPoemBtn = document.getElementById('poem-prev-btn');
 const nextPoemBtn = document.getElementById('poem-next-btn');
@@ -1184,14 +1518,14 @@ function createPoemOrnament(poem) {
 
   const avif = document.createElement('source');
   avif.type = 'image/avif';
-  avif.srcset = `assets/ornament-${key}.avif`;
+  avif.srcset = `/assets/ornament-${key}.avif`;
 
   const webp = document.createElement('source');
   webp.type = 'image/webp';
-  webp.srcset = `assets/ornament-${key}.webp`;
+  webp.srcset = `/assets/ornament-${key}.webp`;
 
   const img = document.createElement('img');
-  img.src = `assets/ornament-${key}.jpg`;
+  img.src = `/assets/ornament-${key}.jpg`;
   img.alt = '';
   img.className = 'poem-ornament-img';
   img.decoding = 'async';
@@ -1220,6 +1554,17 @@ function populateDialog(poem) {
       : -1;
     rcfPoemBtn.hidden = rcfIdx === -1;
     rcfPoemBtn.dataset.rcfIndex = rcfIdx === -1 ? '' : String(rcfIdx);
+  }
+  if (videoPoemBtn) {
+    videoPoemBtn.hidden = !poem.videoUrl;
+    if (poem.videoUrl) {
+      videoPoemBtn.href = poem.videoUrl;
+    } else {
+      videoPoemBtn.removeAttribute('href');
+    }
+  }
+  if (permalinkPoemLink) {
+    permalinkPoemLink.href = `/textes/${encodeURIComponent(poem.id)}/`;
   }
 
   if (dialogBody) {
@@ -1280,6 +1625,13 @@ function openPoemById(id, updateHash = true) {
 document.addEventListener('click', (event) => {
   const trigger = event.target.closest('[data-open-poem]');
   if (!trigger) return;
+  // Laisser Ctrl/Cmd/Shift/clic molette ouvrir directement la page dédiée /textes/[id]/
+  if (trigger.tagName === 'A' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) {
+    return;
+  }
+  if (trigger.tagName === 'A') {
+    event.preventDefault();
+  }
   const poemId = trigger.dataset.openPoem;
   if (poemId === 'porte-secrete' && trigger.closest('.book-actions')) {
     const book = document.getElementById('book-3d');

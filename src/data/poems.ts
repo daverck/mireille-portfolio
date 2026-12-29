@@ -1,7 +1,9 @@
+import type { Poem, RcfEpisode, SoundCloudTrack, RadioPanikShow } from './types';
+
 // Catalogue des textes originaux et pistes audio de Mireille Serck (« Mine de rien » / « Do ré mi reille »)
 // Sources : page Facebook « Mine de rien » et SoundCloud public.
 
-export const POEMS = [
+export const POEMS: Poem[] = [
   {
     id: 'lobscurite-est-rentre',
     title: 'L’obscurité est rentré',
@@ -324,6 +326,7 @@ export const POEMS = [
     date: 'Décembre 2025',
     theme: 'brume',
     themeLabel: 'Brume & Lumière',
+    videoUrl: 'https://www.facebook.com/reel/754258844353856',
     excerpt:
       'Un panneau, un signal : Allumez vos feux ! Pas pour incendier ma vie, juste pour éclairer mon chemin, l’air de rien.',
     sourceNote: 'Transcrit du reel « La flamme — Mine de rien », 1er décembre 2025',
@@ -825,7 +828,7 @@ export const POEMS = [
 ];
 
 // Catalogue complet des 19 titres SoundCloud avec transcriptions aérées (vers & strophes)
-export const SOUNDCLOUD_TRACKS = [
+export const SOUNDCLOUD_TRACKS: SoundCloudTrack[] = [
   {
     title: 'Imagine',
     duration: '1:40',
@@ -947,14 +950,6 @@ export const SOUNDCLOUD_TRACKS = [
       'Eh, tu vas où ?\nJe me casse, dans un sens opposé.\nJe perds le nord, je suis à l’ouest,\nje vais là où il y a un peu de tendresse…\n\nTrois pas en avant, trente en arrière…\nAvec mon air, mon air de rien…\n\nRomantique, moi, je voyage dans mes pensées,\nremplie d’images, d’émotions et d’impulsions.',
   },
   {
-    title: 'Les Zakoustik’s (Radio Panik)',
-    duration: 'Émission',
-    year: '2017',
-    url: 'https://soundcloud.com/user-778922505/les-zakoustiks',
-    transcript:
-      'Émission radiophonique bruxelloise « Les Zakoustik’s » diffusée sur Radio Panik (105.4 FM) — disponible en écoute directe dans le lecteur ci-dessus.',
-  },
-  {
     title: 'J’aime',
     duration: '1:28',
     year: '2017',
@@ -980,7 +975,7 @@ export const SOUNDCLOUD_TRACKS = [
   },
 ];
 
-export const RCF_EPISODES = [
+export const RCF_EPISODES: RcfEpisode[] = [
   {
     id: '740038',
     title: 'L’obscurité est rentré',
@@ -1079,7 +1074,71 @@ export const RCF_EPISODES = [
   },
 ];
 
-export const HERO_WHISPERS = [
+export const RADIO_PANIK_SHOW: RadioPanikShow = {
+  title: 'Les Zakoustik’s — Radio Panik (105.4 FM)',
+  duration: '1:21:13',
+  year: '2017',
+  url: 'https://soundcloud.com/user-778922505/les-zakoustiks',
+  intro:
+    'Émission bruxelloise sur Radio Panik (105.4 FM), enregistrée à l’issue d’un stage du collectif Slameke au Pianofabriek, accompagnée en direct par Clémentine (cajón), Arthur (accordéon) et Sophie (violon). Mireille intervient sur le second plateau à partir de 47:47 — cliquez sur un repère ou un vers pour y accéder directement.',
+  segments: [
+    {
+      label: 'Présentation — Second plateau',
+      shortLabel: 'Présentation',
+      timeLabel: '47:47',
+      startSec: 2867,
+      endSec: 2875,
+      text: 'Bonjour, moi c’est Mireille.\nJ’ai 27 ans et j’habite à Louvain-la-Neuve, voilà.',
+    },
+    {
+      label: 'Interview — Pourquoi écrire ?',
+      shortLabel: 'Pourquoi écrire',
+      timeLabel: '50:17',
+      startSec: 3017,
+      endSec: 3035,
+      text:
+        'J’écris depuis un petit peu de temps, mais depuis un moment, j’ai eu un bouleversement\net depuis j’écris ce que je ressens en moi, donc mes émotions.\nJ’essaie de m’entendre, de me comprendre\net de faire passer le message de l’expression et de l’émotivité.',
+    },
+    {
+      label: 'Interview — Le moment fort du stage Slameke',
+      shortLabel: 'Moment fort',
+      timeLabel: '53:10',
+      startSec: 3190,
+      endSec: 3199,
+      text:
+        'Moi, c’est la fragilité qu’on a partagée\net le dévoilement de la personnalité\net de textes qui nous parlent simplement, qui sont en nous en fait.',
+    },
+    {
+      label: 'Slam — « La Timide » (a cappella)',
+      shortLabel: 'La Timide',
+      timeLabel: '56:07',
+      startSec: 3367,
+      endSec: 3424,
+      text:
+        'Qu’est-ce qui la tracasse ?\nQu’est-ce qu’elle cache ?\nUn peu de gentillesse, ça passe ; trop, ça lasse.\n\nPetite, j’étais normale. Je suis née comme ça.\nEn fait, j’étais… pathologiquement normale.\nDonc je me suis soignée, vite rattrapée.\nLe volcan de folie a explosé aux yeux de tous.\nDepuis, mon corps s’entortille.\n\nMa tête donne raison à mon corps qui n’est pas toujours sage :\nil voudrait s’exprimer, s’affirmer, sortir de sa cage !\nTrop d’expression, ça passe.\nTrop de pression, ça lasse.\n\nTu vois ce que tu appelles la timidité ?\nC’est un combat entre l’expression et la pression,\nentre l’être et le paraître.\n\nVolcan, tu exploses à nouveau,\nje sens ta pression, tu me bouleverses.\nTu vomis mon paraître sous le regard critique\ndes gens qui m’appellent :\n« la timide ».',
+    },
+    {
+      label: 'Slam — « Quoi de prévu ce soir » (en direct avec trio musical)',
+      shortLabel: 'Quoi de prévu',
+      timeLabel: '66:53',
+      startSec: 4013,
+      endSec: 4158,
+      text:
+        'Quoi de prévu ce soir ?\nT’es seule ?\nJe peux t’accompagner ?\n\nSeule avec moi-même,\nmême accompagnée.\nDans ma propre tête,\nperdue dans mon propre chemin.\nNe viens pas me refiler tes problèmes, assieds-toi ailleurs !\nJ’évite de te renifler, tu pues la merde !\n\nSois belle et tais-toi !\nEt si t’es pas belle, tais-toi quand même et affronte !\n\nMême si t’as l’air d’être assurée, tu vas te planter, te casser la gueule et on va se marrer,\nte regarder de haut en bas, on va rire aux éclats, avec nos dents cariées.\nOn l’avait parié que t’allais t’affaler !\n\nQuoi de prévu ce soir ?\nLa page blanche ? L’insomnie ? La rumination ?\nLa faim ? La boulimie ?\nLa dépression, la mort ?\nL’angoisse. Oui, l’angoisse dégueulasse.\n\nTout faire pour éviter jusqu’à…\njusqu’à ne plus se retrouver. Libérer !\n\nLibérer, c’est bien trouvé : un combat d’une vie.\nExplorer, exploser ses chaînes,\ntrouver les clés, délivrer les fardeaux et dormir… dormir en paix.\nLa paix !\n\nFoutez-moi la paix, avec vos belles idées utopiques !\nEn pratique, tu fais comment ?\nT’allumes la lumière ?\nTu te réveilles de ton cauchemar ?\n\nEt t’affrontes la vie, la tête haute, un poing sur la table.\nT’affrontes la réalité, belle ou encore plus moche que ce que t’avais rêvé.\nUn combat… Où est la sortie ?\nJe ne veux pas me battre.\nJe suis déjà vaincue.\n\nEt toi, du haut de tes talons, tu me déshabilles de ton regard perché.\nPas très beau la vie quand elle est un combat.\nPlus ignoble encore quand on se laisse aller, pas vrai ?\n\nY a pas de quoi s’affoler !\nOù est la lumière ?\nPour enfin voir clair,\néviter d’affronter la vie, d’assumer… même d’assumer ce texte.\n\nLaisser, laisser passer les nuages.\nRester, défiler les nuages,\ntant qu’il n’y a pas de pluie ou… d’orage.',
+    },
+    {
+      label: 'Slam — « Clichés » (en direct avec trio musical)',
+      shortLabel: 'Clichés',
+      timeLabel: '76:13',
+      startSec: 4573,
+      endSec: 4623,
+      text:
+        'Cliché, cliché, cliché, cliché, cliché !\nOn m’a rangée, placée, mais je tremble\net fais tomber les choses tout autour de moi.\n\nMa vie est celle d’une désétiquetée.\nSi t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée :\nça prouve que t’as du goût,\nque les gens t’ont cherchée,\nque les événements se sont passés.\n\nTu es atteint, diagnostiqué fragile,\net tu te laisses aller ou tu te bats contre ta fragilité.\n\nJe n’accepte pas ce que tu t’imagines que je suis.\nJe ne suis pas limitée à cette image que tu enfermes dans le noir.\nPas assez parfaite ?\nTout à fait mal faite !\n\nN’empêche que les clichés que tu te fais restent figés,\npendant que moi j’avance :\nje suis en continuel mouvement, mouvement…',
+    },
+  ],
+};
+
+export const HERO_WHISPERS: string[] = [
   '« Avec tes yeux embrumés, tu es bienvenu dans mon univers — Je suis brouillard, tu peux t’avancer prudemment au travers. »',
   '« Si t’es comme moi, comme une pomme, la vie, les vers t’ont bouffée : ça prouve que t’as du goût. »',
   '« J’ai dépassé sur le coloriage de la vie… Exister, c’est risquer de tout déchirer. »',

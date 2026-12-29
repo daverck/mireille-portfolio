@@ -1,0 +1,642 @@
+---
+import { UPCOMING_EVENTS } from '../data/events';
+---
+
+    <section id="voix" class="section section-stage">
+      <div class="stage-bg" aria-hidden="true">
+        <picture class="media-picture">
+          <source
+            type="image/avif"
+            srcset="/assets/scene-ondes-768.avif 768w, /assets/scene-ondes-1344.avif 1344w"
+            sizes="100vw"
+          >
+          <source
+            type="image/webp"
+            srcset="/assets/scene-ondes-768.webp 768w, /assets/scene-ondes-1344.webp 1344w"
+            sizes="100vw"
+          >
+          <img
+            src="/assets/scene-ondes-1344.jpg"
+            srcset="/assets/scene-ondes-768.jpg 768w, /assets/scene-ondes-1344.jpg 1344w"
+            sizes="100vw"
+            alt=""
+            class="stage-bg-img"
+            width="1344"
+            height="756"
+            loading="lazy"
+            decoding="async"
+          >
+        </picture>
+        <div class="stage-scrim"></div>
+        <div class="stage-motes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <canvas class="seasonal-canvas" data-seasonal-zone="stage" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="container stage-content">
+        <div class="section-header reveal-up">
+          <p class="eyebrow">Voix, ondes &amp; scènes</p>
+          <h2>Quand les mots quittent la page</h2>
+          <p class="section-intro">
+            Le slam de Mireille vit d’abord par le souffle, la cadence et la rencontre :
+            passages radio intimistes, enregistrements SoundCloud et scènes musicales à Bruxelles et ailleurs.
+          </p>
+        </div>
+
+        <!-- Lecteur audio unifié : onglets Radio RCF & SoundCloud -->
+        <div class="embedded-player-card unified-player-card reveal-up" id="audio-player-card">
+          <div class="audio-tabs" role="tablist" aria-label="Choisir une source audio">
+            <button
+              type="button"
+              role="tab"
+              id="tab-rcf"
+              class="audio-tab is-active"
+              aria-selected="true"
+              tabindex="0"
+              aria-controls="panel-rcf"
+              data-audio-tab="rcf"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M8.5 15.5a5 5 0 0 1 0-7"></path>
+                <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                <path d="M5.6 18.4a9 9 0 0 1 0-12.8"></path>
+                <path d="M18.4 5.6a9 9 0 0 1 0 12.8"></path>
+              </svg>
+              <span>Radio RCF</span>
+              <span class="audio-tab-count">8 chroniques</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-soundcloud"
+              class="audio-tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="panel-soundcloud"
+              data-audio-tab="soundcloud"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 14v3"></path>
+                <path d="M6 12v5"></path>
+                <path d="M9 10.5V17"></path>
+                <path d="M12 17h6.5a3 3 0 0 0 .4-5.97A4.5 4.5 0 0 0 12 9.5V17Z"></path>
+              </svg>
+              <span>SoundCloud</span>
+              <span class="audio-tab-count">18 slams</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-panik"
+              class="audio-tab"
+              aria-selected="false"
+              tabindex="-1"
+              aria-controls="panel-panik"
+              data-audio-tab="panik"
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" x2="12" y1="19" y2="22"></line>
+              </svg>
+              <span>Radio Panik</span>
+              <span class="audio-tab-count">1 émission</span>
+            </button>
+          </div>
+
+          <!-- Panneau 1 : Radio RCF -->
+          <div id="panel-rcf" class="audio-panel" role="tabpanel" aria-labelledby="tab-rcf">
+            <div class="player-header">
+              <div>
+                <div class="card-topline rcf-topline">
+                  <span class="badge-stage">Radio RCF · Namur</span>
+                  <span class="card-date">Chronique bimensuelle · 8 épisodes</span>
+                </div>
+                <h3 id="rcf-track-title">L’obscurité est rentré — Des mots sur des maux</h3>
+                <p class="rcf-show-desc">
+                  Un jeudi sur deux, la minute poétique de <em>Mine de rien</em> dans <em>L’Instant Présent</em> sur les ondes de <strong>Radio RCF</strong>.
+                </p>
+              </div>
+              <div class="player-header-links">
+                <a
+                  href="https://www.rcf.fr/feed/show/70109"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link stage-link-rss"
+                  title="S’abonner au flux RSS / podcast de l’émission sur Radio RCF"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 11a9 9 0 0 1 9 9"></path>
+                    <path d="M4 4a16 16 0 0 1 16 16"></path>
+                    <circle cx="5" cy="19" r="1.2" fill="currentColor"></circle>
+                  </svg>
+                  <span>Flux RSS</span>
+                </a>
+                <a
+                  id="rcf-external-link"
+                  href="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=740038"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  Ouvrir sur Radio RCF
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="player-frame-wrap rcf-frame-wrap">
+              <iframe
+                id="rcf-player-iframe"
+                title="Lecteur audio Radio RCF — L'obscurité est rentré par Mireille Serck (Mine de rien)"
+                width="100%"
+                height="140"
+                loading="lazy"
+                allowfullscreen
+                data-src="https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux/embed?episodeId=740038"
+              ></iframe>
+            </div>
+
+            <ul class="track-list rcf-episodes-grid" id="rcf-episodes-list" role="list" aria-label="Épisodes de la chronique Des mots sur des maux sur Radio RCF">
+              <!-- Peuplé dynamiquement depuis data/poems.js -->
+            </ul>
+
+            <details class="player-transcript" id="rcf-transcript-details" open>
+              <summary>Lire la transcription de la chronique</summary>
+              <div class="transcript-toolbar">
+                <div class="transcript-toolbar-btns">
+                  <button type="button" id="rcf-sync-toggle" class="transcript-sync-btn" aria-pressed="false">
+                    <span class="transcript-sync-dot" aria-hidden="true"></span>
+                    <span class="transcript-sync-label">Suivre la lecture</span>
+                  </button>
+                  <button type="button" id="rcf-sync-reset" class="transcript-sync-btn transcript-sync-reset" aria-label="Remettre le suivi au début" title="Remettre au début">
+                    ↺
+                  </button>
+                </div>
+                <span id="rcf-sync-status" class="transcript-sync-status">Lancez l’audio puis cliquez sur « Suivre » (ou cliquez sur un vers)</span>
+              </div>
+              <div id="rcf-transcript-text" class="transcript-body"></div>
+            </details>
+          </div>
+
+          <!-- Panneau 2 : SoundCloud -->
+          <div id="panel-soundcloud" class="audio-panel" role="tabpanel" aria-labelledby="tab-soundcloud" hidden>
+            <div class="player-header">
+              <div>
+                <div class="card-topline rcf-topline">
+                  <span class="badge-stage">Audio · SoundCloud</span>
+                  <span class="card-date">18 slams (2017 – 2021)</span>
+                </div>
+                <h3 id="player-track-title">Imagine — Mireille (2021)</h3>
+              </div>
+              <div class="player-header-links">
+                <button
+                  type="button"
+                  id="sc-continuous-toggle"
+                  class="stage-toggle-btn sc-continuous-btn"
+                  aria-pressed="false"
+                  title="Enchaîner automatiquement sur le slam suivant à la fin de chaque piste"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="17 1 21 5 17 9"></polyline>
+                    <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                    <polyline points="7 23 3 19 7 15"></polyline>
+                    <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                  </svg>
+                  <span class="sc-continuous-label">Enchaîner les pistes</span>
+                </button>
+                <a
+                  id="player-external-link"
+                  href="https://soundcloud.com/user-778922505/imagine-mireille"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  Ouvrir sur SoundCloud
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="player-frame-wrap">
+              <iframe
+                id="sc-player-iframe"
+                title="Lecteur audio SoundCloud — Imagine par Mireille Serck"
+                width="100%"
+                height="166"
+                loading="lazy"
+                allow="autoplay"
+                data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fuser-778922505%2Fimagine-mireille&color=%23c94435&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+              ></iframe>
+            </div>
+
+            <ul class="track-list rcf-episodes-grid" id="soundcloud-tracks" role="list" aria-label="Enregistrements SoundCloud de Mireille">
+              <!-- Peuplé dynamiquement depuis data/poems.js -->
+            </ul>
+
+            <div class="stage-card-actions">
+              <button
+                type="button"
+                id="tracks-toggle"
+                class="stage-toggle-btn"
+                aria-expanded="false"
+                aria-controls="soundcloud-tracks"
+              >
+                Afficher les 18 titres
+              </button>
+              <a
+                href="https://soundcloud.com/user-778922505/tracks"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="stage-link"
+              >
+                Tout le profil SoundCloud
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+
+            <details class="player-transcript" id="player-transcript-details" open>
+              <summary>Lire la transcription de l’enregistrement</summary>
+              <div class="transcript-toolbar">
+                <span id="sc-sync-status" class="transcript-sync-status">Synchronisé automatiquement avec l’audio — cliquez sur un vers pour y accéder</span>
+              </div>
+              <div id="player-transcript-text" class="transcript-body"></div>
+            </details>
+          </div>
+
+          <!-- Panneau 3 : Radio Panik (Les Zakoustik's) -->
+          <div id="panel-panik" class="audio-panel" role="tabpanel" aria-labelledby="tab-panik" hidden>
+            <div class="player-header">
+              <div>
+                <div class="card-topline rcf-topline">
+                  <span class="badge-stage">Radio libre · 105.4 FM</span>
+                  <span class="card-date">2017 · 1h21</span>
+                </div>
+                <h3 id="panik-track-title">Les Zakoustik’s — Radio Panik (avec le collectif Slameke)</h3>
+                <p class="rcf-show-desc">
+                  Émission bruxelloise enregistrée au <strong>Pianofabriek</strong> avec accompagnement musical en direct (accordéon, violon, cajón) : interview et trois slams de Mireille à partir de 47:47.
+                </p>
+              </div>
+              <div class="player-header-links">
+                <a
+                  href="https://soundcloud.com/user-778922505/les-zakoustiks"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="stage-link"
+                >
+                  Ouvrir sur SoundCloud
+                  <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="player-frame-wrap">
+              <iframe
+                id="panik-player-iframe"
+                title="Lecteur audio Radio Panik — Les Zakoustik’s avec Mireille Serck"
+                width="100%"
+                height="166"
+                loading="lazy"
+                allow="autoplay"
+                data-src="https://w.soundcloud.com/player/?url=https%3A%2F%2Fsoundcloud.com%2Fuser-778922505%2Fles-zakoustiks&color=%23c94435&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+              ></iframe>
+            </div>
+
+            <details class="player-transcript" id="panik-transcript-details" open>
+              <summary>Lire les passages transcrits de Mireille (horodatés)</summary>
+              <div class="transcript-toolbar">
+                <span id="panik-sync-status" class="transcript-sync-status">Passages de Mireille horodatés — cliquez sur un repère ou un vers pour y accéder</span>
+              </div>
+              <div id="panik-transcript-text" class="transcript-body"></div>
+            </details>
+          </div>
+        </div>
+
+        <!-- Déclamations filmées & radios libres (sur sa propre ligne dédiée) -->
+        <article class="stage-card stage-card-wide reveal-up">
+          <div class="stage-card-wide-copy">
+            <div class="card-topline rcf-topline">
+              <span class="badge-stage">Vidéo &amp; Ondes bruxelloises</span>
+              <span class="card-date">2017 – 2025</span>
+            </div>
+            <h3>Déclamations &amp; radios libres</h3>
+            <p>
+              Mireille partage des déclamations filmées — dont le reel <em>« La flamme — Mine de rien »</em> —
+              et croise les ondes indépendantes bruxelloises, de son passage sur <strong>Radio Panik</strong>
+              (<em>Les Zakoustik’s</em>) aux voix engagées de <em>Psylence Radio</em> (105.4 FM).
+            </p>
+          </div>
+          <div class="stage-links-stack stage-card-wide-links">
+            <button
+              type="button"
+              class="stage-link"
+              data-play-panik
+            >
+              Écouter « Les Zakoustik’s » + transcription
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4"></polygon>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="stage-link"
+              data-open-poem="la-flamme"
+            >
+              Lire le texte « La flamme »
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </button>
+            <a
+              href="https://www.facebook.com/reel/754258844353856"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="stage-link"
+            >
+              Voir le reel « La flamme » (Facebook)
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 17 17 7"></path>
+                <path d="M7 7h10v10"></path>
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Frise des scènes & collaborations -->
+        <div class="scenes-block reveal-up">
+          <h3 class="scenes-heading">Scènes &amp; duos musicaux</h3>
+          <p class="section-intro" style="margin-block-end: 1.5rem;">
+            Sur scène, Mireille déclame souvent en complicité avec son compagnon <strong>Julien</strong> (<em>Julien Turlututu</em>),
+            qui habille ses textes d’instruments variés pour créer un véritable dialogue entre poésie et musique.
+          </p>
+
+          <div class="stage-gallery">
+            <figure class="stage-photo-card">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="0"
+                aria-label="Agrandir la photo : Au micro — Déclamation de slam sur scène"
+              >
+                <picture class="media-picture">
+                  <source
+                    type="image/avif"
+                    srcset="/assets/scene-micro-640.avif 640w, /assets/scene-micro-1200.avif 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <source
+                    type="image/webp"
+                    srcset="/assets/scene-micro-640.webp 640w, /assets/scene-micro-1200.webp 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <img
+                    src="/assets/scene-micro-1200.jpg"
+                    srcset="/assets/scene-micro-640.jpg 640w, /assets/scene-micro-1200.jpg 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                    alt="Mireille Serck déclamant un slam au micro sur scène sous un éclairage rouge chaleureux"
+                    class="stage-photo-img"
+                    width="1024"
+                    height="683"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="stage-photo-caption">
+                <strong>Au micro</strong> — Déclamation de slam sur scène, entre souffle intime et intensité vocale.
+              </figcaption>
+            </figure>
+
+            <figure class="stage-photo-card">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="1"
+                aria-label="Agrandir la photo : En duo avec Julien au Quatre Quarts Festival"
+              >
+                <picture class="media-picture">
+                  <source
+                    type="image/avif"
+                    srcset="/assets/scene-duo-640.avif 640w, /assets/scene-duo-1200.avif 1200w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <source
+                    type="image/webp"
+                    srcset="/assets/scene-duo-640.webp 640w, /assets/scene-duo-1200.webp 1200w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <img
+                    src="/assets/scene-duo-1200.jpg"
+                    srcset="/assets/scene-duo-640.jpg 640w, /assets/scene-duo-1200.jpg 1200w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                    alt="Mireille Serck au micro sur scène en duo avec son compagnon Julien masqué à la clarinette au Quatre Quarts Festival"
+                    class="stage-photo-img stage-photo-duo"
+                    width="1200"
+                    height="900"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="stage-photo-caption">
+                <strong>En duo avec Julien</strong> — Poésie parlée et clarinette en direct sur scène (Quatre Quarts Festival).
+              </figcaption>
+            </figure>
+
+            <figure class="stage-photo-card">
+              <button
+                type="button"
+                class="stage-photo-frame stage-photo-trigger"
+                data-lightbox-index="2"
+                aria-label="Agrandir la photo : En solo sur scène"
+              >
+                <picture class="media-picture">
+                  <source
+                    type="image/avif"
+                    srcset="/assets/scene-solo-640.avif 640w, /assets/scene-solo-1080.avif 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <source
+                    type="image/webp"
+                    srcset="/assets/scene-solo-640.webp 640w, /assets/scene-solo-1080.webp 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                  >
+                  <img
+                    src="/assets/scene-solo-1080.jpg"
+                    srcset="/assets/scene-solo-640.jpg 640w, /assets/scene-solo-1080.jpg 1024w"
+                    sizes="(max-width: 56rem) 92vw, 30vw"
+                    alt="Mireille Serck en solo sur scène, feuilles de textes en main, déclamant au micro devant un rideau sombre et rouge"
+                    class="stage-photo-img"
+                    width="1024"
+                    height="768"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </picture>
+                <span class="stage-photo-zoom" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </span>
+              </button>
+              <figcaption class="stage-photo-caption">
+                <strong>En solo sur scène</strong> — Textes en main, présence habitée et parole vivante.
+              </figcaption>
+            </figure>
+          </div>
+
+          {UPCOMING_EVENTS.map((event) => (
+            <article class="upcoming-event-card" data-event-end={event.endIso} aria-label="Prochain rendez-vous poétique">
+              <div class="upcoming-event-top">
+                <span class="badge-stage badge-upcoming">{event.badge}</span>
+                <span class="upcoming-event-date">{event.dateLabel}</span>
+              </div>
+              <div class="upcoming-event-body">
+                <div>
+                  <h4>
+                    {event.title}
+                    {event.subtitle && (
+                      <>
+                        {' '}— <em>{event.subtitle}</em>
+                      </>
+                    )}
+                  </h4>
+                  <p>
+                    {event.summary}
+                    {event.highlight && (
+                      <>
+                        {' '}<strong>{event.highlight}</strong>
+                      </>
+                    )}
+                  </p>
+                  <p class="upcoming-event-place">
+                    <strong>Lieu :</strong> {event.place}
+                  </p>
+                </div>
+                <div class="upcoming-event-actions">
+                  <a
+                    href={`/agenda/${event.id}.ics`}
+                    download={`${event.id}.ics`}
+                    class="stage-link stage-link-ics"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <line x1="16" y1="2" x2="16" y2="6"></line>
+                      <line x1="8" y1="2" x2="8" y2="6"></line>
+                      <line x1="3" y1="10" x2="21" y2="10"></line>
+                      <line x1="12" y1="14" x2="12" y2="18"></line>
+                      <line x1="10" y1="16" x2="14" y2="16"></line>
+                    </svg>
+                    <span>Ajouter à mon agenda</span>
+                  </a>
+                  {event.url && (
+                    <a
+                      href={event.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="stage-link"
+                    >
+                      {event.urlLabel || 'Plus d’infos'}
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7"></path>
+                        <path d="M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+
+          <ol class="timeline">
+            <li class="timeline-item">
+              <span class="timeline-year">Mai 2026</span>
+              <div class="timeline-body">
+                <h4>Soirée littéraire &amp; spectacle inédit de slam</h4>
+                <p>
+                  Lancement et dédicaces du recueil, accompagnée en musique par son compagnon <strong>Julien</strong> (<em>Julien Turlututu</em>).
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">Fév. 2025</span>
+              <div class="timeline-body">
+                <h4>
+                  <a
+                    href="https://quatrequarts.coop/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="timeline-link"
+                  >Quatre Quarts Festival</a>
+                </h4>
+                <p>
+                  Performance scénique masquée et poétique en duo avec son compagnon <strong>Julien</strong> (clarinette / vents).
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">Juin 2024</span>
+              <div class="timeline-body">
+                <h4>Colloque santé mentale</h4>
+                <p>
+                  Intervention slamée en duo avec son compagnon <strong>Julien</strong> — un moment <em>« tout doux et un peu piquant de stress »</em> au service de la parole vécue.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">Juil. 2021</span>
+              <div class="timeline-body">
+                <h4>Grande Marche pour la santé mentale</h4>
+                <p>
+                  Première prestation semi-improvisée en duo avec <strong>Julien</strong> autour du texte <em>« Petit bonhomme »</em>.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-year">Mai 2019</span>
+              <div class="timeline-body">
+                <h4>Poésie parlée à l’Olivier (Tournai)</h4>
+                <p>
+                  Prestation scénique de <em>poésie parlée</em> près de Tournai, dans les débuts sur scène de <em>Mine de rien</em>.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+

@@ -1,0 +1,177 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: 'website' | 'article';
+  basePath?: string;
+  loadSoundCloudApi?: boolean;
+  preloadImage?: string;
+  expectElementId?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = 'Mireille Serck — Mine de rien | Slameuse, poète & pair-aidante à Bruxelles',
+  description = "Portfolio de Mireille Serck (« Mine de rien ») : slam, poésie parlée, recueil « Mine de rien : J'existe », passages radio, scènes musicales et ateliers d'écriture créative en pair-aidance à Bruxelles.",
+  ogImage = '/assets/og-card.jpg',
+  ogImageAlt = "Mireille Serck — Mine de rien : Poésie, slam & pair-aidance, illustration aquarelle d'un coquelicot rouge dans la brume",
+  ogType = 'website',
+  basePath = '',
+  loadSoundCloudApi = false,
+  preloadImage,
+  expectElementId,
+  jsonLd,
+} = Astro.props;
+
+const siteBase = Astro.site ?? new URL('https://mireille-serck.example');
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
+const absoluteOgImage = new URL(ogImage, siteBase).href;
+const absoluteCoverImage = new URL('/assets/recueil-cover-720.jpg', siteBase).href;
+
+const defaultJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': '#mireille-serck',
+      name: 'Mireille Serck',
+      alternateName: ['Mine de rien', 'Do ré mi reille'],
+      jobTitle: 'Poète, slameuse et pair-aidante',
+      description:
+        'Poète et slameuse, autrice du recueil « Mine de rien : J’existe » (BoD) et animatrice d’ateliers d’écriture créative en pair-aidance à Bruxelles.',
+      knowsAbout: ['Slam', 'Poésie parlée', 'Poésie', 'Pair-aidance', 'Ateliers d’écriture créative'],
+      sameAs: [
+        'https://www.facebook.com/profile.php?id=100022769245264',
+        'https://soundcloud.com/user-778922505/tracks',
+        'https://www.rcf.fr/points-de-vue/des-mots-sur-des-maux?episode=715223',
+      ],
+    },
+    {
+      '@type': 'Book',
+      '@id': '#mine-de-rien-jexiste',
+      name: 'Mine de rien : J’existe',
+      author: { '@id': '#mireille-serck' },
+      isbn: '978-2-322-64155-0',
+      bookFormat: 'https://schema.org/Paperback',
+      numberOfPages: 44,
+      inLanguage: 'fr',
+      datePublished: '2026-04-02',
+      publisher: {
+        '@type': 'Organization',
+        name: 'BoD – Books on Demand',
+      },
+      image: absoluteCoverImage,
+      url: 'https://librairie.bod.fr/mine-de-rien-mireille-serck-9782322641550',
+    },
+  ],
+};
+
+const structuredData = jsonLd ?? defaultJsonLd;
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonicalUrl}>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link
+    rel="alternate"
+    type="application/rss+xml"
+    title="Radio RCF — Des mots sur des maux (Mine de rien)"
+    href="https://www.rcf.fr/feed/show/70109"
+  >
+  <meta name="theme-color" content="#faf6f0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161414" media="(prefers-color-scheme: dark)">
+
+  {/* Applique le thème sauvegardé avant le premier rendu (évite tout flash lors des View Transitions) */}
+  <script is:inline {...({ blocking: 'render' } as Record<string, string>)}>
+    (() => {
+      try {
+        const saved = localStorage.getItem('mireille-theme');
+        const theme =
+          saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch {}
+    })();
+  </script>
+
+  {preloadImage && <link rel="preload" as="image" href={preloadImage} fetchpriority="high" />}
+  {expectElementId && <link rel="expect" href={`#${expectElementId}`} {...({ blocking: 'render' } as Record<string, string>)} />}
+
+  <!-- Aperçu de partage (Open Graph / Twitter Card) -->
+  <meta property="og:site_name" content="Mireille Serck — Mine de rien">
+  <meta property="og:type" content={ogType}>
+  <meta property="og:locale" content="fr_BE">
+  <meta property="og:url" content={canonicalUrl}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:image" content={absoluteOgImage}>
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={ogImageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={description}>
+  <meta name="twitter:image" content={absoluteOgImage}>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    media="print"
+    onload="this.setAttribute('media','all')"
+  >
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    >
+  </noscript>
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</head>
+<body>
+  <a href="#contenu" class="skip-link visually-hidden">Aller au contenu principal</a>
+
+  <!-- Barre de progression de lecture pilotée par le scroll -->
+  <div class="reading-progress" aria-hidden="true"></div>
+
+  <SiteHeader basePath={basePath} />
+
+  <!-- Annonceur discret pour lecteurs d'écran -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <slot />
+
+  <button
+    type="button"
+    id="back-to-top"
+    class="back-to-top"
+    aria-label="Revenir en haut de la page"
+    title="Haut de page"
+    hidden
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 19V5"></path>
+      <path d="m5 12 7-7 7 7"></path>
+    </svg>
+  </button>
+
+  {loadSoundCloudApi && <script is:inline src="https://w.soundcloud.com/player/api.js" defer></script>}
+</body>
+</html>

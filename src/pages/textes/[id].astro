@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { POEMS, RCF_EPISODES } from '../../data/poems';
+import { getPoemOrnamentKey } from '../../data/ornaments';
+import type { Poem } from '../../data/types';
+
+export function getStaticPaths() {
+  return POEMS.map((poem, index) => ({
+    params: { id: poem.id },
+    props: {
+      poem,
+      prevPoem: POEMS[(index - 1 + POEMS.length) % POEMS.length],
+      nextPoem: POEMS[(index + 1) % POEMS.length],
+    },
+  }));
+}
+
+interface Props {
+  poem: Poem;
+  prevPoem: Poem;
+  nextPoem: Poem;
+}
+
+const { poem, prevPoem, nextPoem } = Astro.props;
+const ornamentKey = getPoemOrnamentKey(poem);
+const ogImage = `/og/${poem.id}.jpg`;
+
+const siteBase = Astro.site ?? new URL('https://mireille-serck.example');
+const pageUrl = new URL(`/textes/${poem.id}/`, siteBase).href;
+const absoluteOgImage = new URL(ogImage, siteBase).href;
+
+const rcfEpisode = poem.rcfEpisodeId
+  ? RCF_EPISODES.find((ep) => ep.id === poem.rcfEpisodeId)
+  : undefined;
+const soundCloudEmbedUrl = poem.soundCloudUrl
+  ? `https://w.soundcloud.com/player/?url=${encodeURIComponent(poem.soundCloudUrl)}&color=%23c94435&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`
+  : undefined;
+
+const poemJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: poem.title,
+  alternativeHeadline: poem.subtitle,
+  url: pageUrl,
+  author: {
+    '@type': 'Person',
+    name: 'Mireille Serck',
+    alternateName: 'Mine de rien',
+  },
+  inLanguage: 'fr',
+  genre: ['Slam', 'Poésie parlée'],
+  description: poem.excerpt,
+  image: absoluteOgImage,
+};
+---
+
+<BaseLayout
+  title={`${poem.title} — Mireille Serck (Mine de rien)`}
+  description={`« ${poem.excerpt} » — Slam & poésie parlée par Mireille Serck (Mine de rien), ${poem.date}.`}
+  ogImage={ogImage}
+  ogImageAlt={`Carte de partage du texte « ${poem.title} » de Mireille Serck (Mine de rien)`}
+  ogType="article"
+  basePath="/"
+  preloadImage={`/assets/ornament-${ornamentKey}.jpg`}
+  expectElementId="poem-article"
+  jsonLd={poemJsonLd}
+>
+  <main id="contenu" class="poem-page-main">
+    <div class="container">
+      <nav class="poem-page-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="/#textes" class="poem-page-back">← Tous les slams &amp; textes</a>
+      </nav>
+
+      <article id="poem-article" class="poem-page-article">
+        <header class="poem-page-header">
+          <div class="poem-page-meta">
+            <span class="poem-theme-badge">{poem.themeLabel}</span>
+            <span class="poem-page-date">{poem.date}</span>
+          </div>
+
+          <div class="poem-page-art" aria-hidden="true" style={`view-transition-name: poem-art-${poem.id};`}>
+            <picture>
+              <source type="image/avif" srcset={`/assets/ornament-${ornamentKey}.avif`} />
+              <source type="image/webp" srcset={`/assets/ornament-${ornamentKey}.webp`} />
+              <img
+                src={`/assets/ornament-${ornamentKey}.jpg`}
+                alt=""
+                width="520"
+                height="272"
+                class="poem-page-art-img"
+                loading="eager"
+                decoding="async"
+              />
+            </picture>
+          </div>
+
+          <h1 class="poem-page-title" style={`view-transition-name: poem-title-${poem.id};`}>{poem.title}</h1>
+          {poem.subtitle && <p class="poem-page-subtitle">{poem.subtitle}</p>}
+        </header>
+
+        <div class="poem-page-body">
+          {poem.stanzas.map((stanza) => (
+            <p class="poem-stanza">
+              {stanza.map((line, i) => (
+                <>
+                  {line}
+                  {i < stanza.length - 1 && <br />}
+                </>
+              ))}
+            </p>
+          ))}
+        </div>
+
+        {(rcfEpisode || soundCloudEmbedUrl) && (
+          <section class="poem-page-audio" aria-label="Écouter ce texte">
+            {rcfEpisode && (
+              <div class="poem-page-audio-block">
+                <p class="poem-page-audio-label">
+                  ◉ Écouter la chronique sur <strong>Radio RCF</strong> ({rcfEpisode.duration})
+                </p>
+                <div class="player-frame-wrap rcf-frame-wrap">
+                  <iframe
+                    title={`Lecteur Radio RCF — ${poem.title} par Mireille Serck`}
+                    width="100%"
+                    height="140"
+                    loading="lazy"
+                    allowfullscreen
+                    src={rcfEpisode.embedUrl}
+                  ></iframe>
+                </div>
+              </div>
+            )}
+
+            {soundCloudEmbedUrl && (
+              <div class="poem-page-audio-block">
+                <p class="poem-page-audio-label">
+                  ♪ Écouter la version slammée sur <strong>SoundCloud</strong>
+                </p>
+                <div class="player-frame-wrap">
+                  <iframe
+                    title={`Lecteur SoundCloud — ${poem.title} par Mireille Serck`}
+                    width="100%"
+                    height="166"
+                    loading="lazy"
+                    allow="autoplay"
+                    src={soundCloudEmbedUrl}
+                  ></iframe>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        <footer class="poem-page-footer">
+          <p class="poem-dialog-source">{poem.sourceNote}</p>
+
+          <div class="poem-page-actions">
+            <button type="button" id="poem-page-declamation" class="dialog-action-btn" aria-pressed="false">
+              Mode déclamation
+            </button>
+            <button
+              type="button"
+              id="poem-page-share"
+              class="dialog-action-btn"
+              data-title={`${poem.title} — Mireille Serck (Mine de rien)`}
+            >
+              Partager ce texte
+            </button>
+            {rcfEpisode && (
+              <a
+                href={rcfEpisode.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dialog-action-btn dialog-action-rcf"
+                style="text-decoration: none;"
+              >
+                Ouvrir sur Radio RCF ↗
+              </a>
+            )}
+            {poem.soundCloudUrl && (
+              <a
+                href={poem.soundCloudUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dialog-action-btn dialog-action-primary"
+                style="text-decoration: none;"
+              >
+                Ouvrir sur SoundCloud ↗
+              </a>
+            )}
+            {poem.videoUrl && (
+              <a
+                href={poem.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="dialog-action-btn dialog-action-video"
+              >
+                ▶ Voir la vidéo (Facebook)
+              </a>
+            )}
+          </div>
+
+          <nav class="poem-page-nav" aria-label="Navigation entre les textes">
+            <a href={`/textes/${prevPoem.id}/`} class="dialog-nav-btn" style="text-decoration: none;">
+              ← {prevPoem.title}
+            </a>
+            <a href={`/textes/${nextPoem.id}/`} class="dialog-nav-btn" style="text-decoration: none;">
+              {nextPoem.title} →
+            </a>
+          </nav>
+        </footer>
+      </article>
+    </div>
+  </main>
+
+  <script>
+    import '../../scripts/subpage';
+  </script>
+</BaseLayout>

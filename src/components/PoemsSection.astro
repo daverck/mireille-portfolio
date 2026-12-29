@@ -1,0 +1,144 @@
+---
+import { POEMS } from '../data/poems';
+import { getPoemOrnamentKey } from '../data/ornaments';
+
+const INITIAL_POEMS_COUNT = 6;
+const countByTheme = {
+  all: POEMS.length,
+  resilience: POEMS.filter((p) => p.theme === 'resilience').length,
+  brume: POEMS.filter((p) => p.theme === 'brume').length,
+  voix: POEMS.filter((p) => p.theme === 'voix').length,
+};
+const remainingInitial = Math.max(0, POEMS.length - INITIAL_POEMS_COUNT);
+---
+
+    <section id="textes" class="section section-paper">
+      <div class="container">
+        <div class="section-header-row reveal-up">
+          <div>
+            <p class="eyebrow">Florilège</p>
+            <h2>Slams &amp; textes choisis</h2>
+            <p class="section-intro">
+              Des textes glanés au fil des saisons sur la page <em>Mine de rien</em>.
+              Cliquez sur une carte pour ouvrir la lecture en plein écran ou lancer le <strong>mode déclamation</strong> vers par vers.
+            </p>
+          </div>
+
+          <!-- Filtres thématiques accessibles + recherche + tirage au sort poétique -->
+          <div class="anthology-controls">
+            <div class="poem-search-wrap">
+              <label for="poem-search" class="visually-hidden">Rechercher un poème par mot-clé</label>
+              <svg class="poem-search-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                id="poem-search"
+                type="search"
+                class="poem-search-input"
+                placeholder="Mot-clé (coquelicot, brouillard, liberté…)"
+                autocomplete="off"
+              >
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filtrer les textes par thème">
+              <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Tous ({countByTheme.all})</button>
+              <button type="button" class="filter-chip" data-filter="resilience" aria-pressed="false">Résilience ({countByTheme.resilience})</button>
+              <button type="button" class="filter-chip" data-filter="brume" aria-pressed="false">Brume &amp; Lumière ({countByTheme.brume})</button>
+              <button type="button" class="filter-chip" data-filter="voix" aria-pressed="false">Mots &amp; Voix ({countByTheme.voix})</button>
+            </div>
+            <button type="button" id="random-poem-btn" class="random-poem-btn">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+              </svg>
+              <span>Poème au hasard</span>
+            </button>
+          </div>
+        </div>
+
+        <ul class="poems-grid" id="poems-grid" role="list">
+          {POEMS.map((poem, idx) => {
+            const ornamentKey = getPoemOrnamentKey(poem);
+            return (
+              <li class="poem-card" data-poem-id={poem.id} hidden={idx >= INITIAL_POEMS_COUNT}>
+                <div>
+                  <div class="poem-card-meta">
+                    <span class="poem-card-badges">
+                      <span class="poem-theme-badge">{poem.themeLabel}</span>
+                      {poem.soundCloudUrl && (
+                        <span class="poem-audio-badge" title="Version audio disponible sur SoundCloud">♪ Audio</span>
+                      )}
+                      {poem.rcfEpisodeId && (
+                        <span class="poem-rcf-badge" title="Chronique audio disponible sur Radio RCF">◉ Radio RCF</span>
+                      )}
+                      {poem.videoUrl && (
+                        <span class="poem-video-badge" title="Déclamation filmée disponible en vidéo">▶ Vidéo</span>
+                      )}
+                    </span>
+                    <span>{poem.date}</span>
+                  </div>
+                  <div class="poem-card-art" aria-hidden="true" style={`view-transition-name: poem-art-${poem.id};`}>
+                    <picture>
+                      <source type="image/avif" srcset={`/assets/ornament-${ornamentKey}.avif`} />
+                      <source type="image/webp" srcset={`/assets/ornament-${ornamentKey}.webp`} />
+                      <img
+                        src={`/assets/ornament-${ornamentKey}.jpg`}
+                        alt=""
+                        width="520"
+                        height="272"
+                        class="poem-card-art-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                  <h3 style={`view-transition-name: poem-title-${poem.id};`}>{poem.title}</h3>
+                  <p class="poem-excerpt">« {poem.excerpt} »</p>
+                </div>
+                <div class="poem-card-actions">
+                  <a href={`/textes/${poem.id}/`} class="poem-open-btn" data-open-poem={poem.id}>
+                    <span>Lire le texte</span>
+                    <span class="visually-hidden"> — {poem.title}</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 12h14"></path>
+                      <path d="m13 6 6 6-6 6"></path>
+                    </svg>
+                  </a>
+                  {poem.videoUrl && (
+                    <a
+                      href={poem.videoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="poem-video-link"
+                    >
+                      <span>Voir la vidéo</span>
+                      <span class="visually-hidden"> — {poem.title} (nouvel onglet)</span>
+                      <svg aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M7 17 17 7"></path>
+                        <path d="M7 7h10v10"></path>
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div id="poems-more-wrap" class="poems-more-wrap" hidden={remainingInitial === 0}>
+          <button
+            type="button"
+            id="poems-more-btn"
+            class="btn btn-secondary"
+            aria-expanded="false"
+            aria-controls="poems-grid"
+          >
+            Afficher les {remainingInitial} autres textes ({POEMS.length} au total)
+          </button>
+        </div>
+
+        <div id="poems-empty" class="poems-empty" hidden>
+          <p id="poems-empty-text"></p>
+          <button type="button" id="poems-reset-btn" class="btn btn-secondary">Afficher tous les textes</button>
+        </div>
+      </div>
+    </section>

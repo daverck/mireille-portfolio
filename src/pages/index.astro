@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSection from '../components/HeroSection.astro';
+import UniversSection from '../components/UniversSection.astro';
+import RecueilSection from '../components/RecueilSection.astro';
+import PoemsSection from '../components/PoemsSection.astro';
+import VoixOndesSection from '../components/VoixOndesSection.astro';
+import PairAidanceSection from '../components/PairAidanceSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import PoemDialog from '../components/PoemDialog.astro';
+import GalleryLightbox from '../components/GalleryLightbox.astro';
+---
+
+<BaseLayout>
+  <main id="accueil">
+    <HeroSection />
+    <UniversSection />
+    <RecueilSection />
+    <PoemsSection />
+    <VoixOndesSection />
+    <PairAidanceSection />
+    <ContactSection />
+  </main>
+
+  <PoemDialog />
+  <GalleryLightbox />
+
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>

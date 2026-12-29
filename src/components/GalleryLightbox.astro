@@ -1,0 +1,37 @@
+---
+---
+
+  <dialog id="photo-lightbox" class="photo-lightbox" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-top">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 3</span>
+        <button
+          type="button"
+          id="lightbox-close"
+          class="dialog-close lightbox-close"
+          aria-label="Fermer la photo"
+          autofocus
+        >
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="" alt="" class="lightbox-img">
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" class="dialog-nav-btn lightbox-nav-btn" aria-label="Photo précédente">
+            ← Précédente
+          </button>
+          <button type="button" id="lightbox-next" class="dialog-nav-btn lightbox-nav-btn" aria-label="Photo suivante">
+            Suivante →
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+

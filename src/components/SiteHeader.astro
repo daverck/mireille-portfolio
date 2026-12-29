@@ -1,0 +1,73 @@
+---
+interface Props {
+  basePath?: string;
+}
+
+const { basePath = '' } = Astro.props;
+const link = (hash: string) => `${basePath}${hash}`;
+---
+
+<header class="site-header" id="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href={link('#accueil')}>
+      <span class="logo-name">Mireille Serck</span>
+      <span class="logo-alias">Mine de rien</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principale">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+        aria-expanded="false"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        <li><a href={link('#univers')} data-section="univers">Univers</a></li>
+        <li><a href={link('#recueil')} data-section="recueil">Le recueil</a></li>
+        <li><a href={link('#textes')} data-section="textes">Slams &amp; textes</a></li>
+        <li><a href={link('#voix')} data-section="voix">Voix &amp; ondes</a></li>
+        <li><a href={link('#ateliers')} data-section="ateliers">Pair-aidance</a></li>
+        <li><a href={link('#contact')} data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-controls">
+      <button
+        type="button"
+        id="seasonal-toggle"
+        class="icon-pill seasonal-toggle"
+        aria-pressed="true"
+        aria-label="Ambiance saisonnière — cliquer pour désactiver"
+        title="Ambiance saisonnière"
+        hidden
+      >
+        <span class="seasonal-symbol" aria-hidden="true">✦</span>
+      </button>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-pill"
+        aria-label="Basculer en mode scène nocturne"
+      >
+        <svg class="icon-moon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+        </svg>
+        <svg class="icon-sun" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+        </svg>
+        <span class="control-label">Nuit</span>
+      </button>
+    </div>
+  </div>
+</header>

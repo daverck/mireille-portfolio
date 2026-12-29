@@ -1,0 +1,9 @@
+# Build & Astro cache
+dist/
+.astro/
+node_modules/
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
