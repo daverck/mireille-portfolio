@@ -3,6 +3,8 @@ import { POEMS, HERO_WHISPERS, SOUNDCLOUD_TRACKS, RCF_EPISODES, RADIO_PANIK_SHOW
 import { getPoemOrnamentKey } from '../data/ornaments';
 import { initSeasonalAnimations } from './seasonal';
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+
 // ==========================================================================
 // 1. Polyfill Popover conditionnel (uniquement si non supporté nativement)
 // ==========================================================================
@@ -1518,14 +1520,14 @@ function createPoemOrnament(poem) {
 
   const avif = document.createElement('source');
   avif.type = 'image/avif';
-  avif.srcset = `/assets/ornament-${key}.avif`;
+  avif.srcset = `${BASE_PREFIX}/assets/ornament-${key}.avif`;
 
   const webp = document.createElement('source');
   webp.type = 'image/webp';
-  webp.srcset = `/assets/ornament-${key}.webp`;
+  webp.srcset = `${BASE_PREFIX}/assets/ornament-${key}.webp`;
 
   const img = document.createElement('img');
-  img.src = `/assets/ornament-${key}.jpg`;
+  img.src = `${BASE_PREFIX}/assets/ornament-${key}.jpg`;
   img.alt = '';
   img.className = 'poem-ornament-img';
   img.decoding = 'async';
@@ -1564,7 +1566,7 @@ function populateDialog(poem) {
     }
   }
   if (permalinkPoemLink) {
-    permalinkPoemLink.href = `/textes/${encodeURIComponent(poem.id)}/`;
+    permalinkPoemLink.href = `${BASE_PREFIX}/textes/${encodeURIComponent(poem.id)}/`;
   }
 
   if (dialogBody) {

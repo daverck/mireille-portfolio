@@ -26,8 +26,9 @@ const ornamentKey = getPoemOrnamentKey(poem);
 const ogImage = `/og/${poem.id}.jpg`;
 
 const siteBase = Astro.site ?? new URL('https://mireille-serck.example');
-const pageUrl = new URL(`/textes/${poem.id}/`, siteBase).href;
-const absoluteOgImage = new URL(ogImage, siteBase).href;
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const pageUrl = new URL(`${basePrefix}/textes/${poem.id}/`, siteBase).href;
+const absoluteOgImage = new URL(`${basePrefix}${ogImage}`, siteBase).href;
 
 const rcfEpisode = poem.rcfEpisodeId
   ? RCF_EPISODES.find((ep) => ep.id === poem.rcfEpisodeId)

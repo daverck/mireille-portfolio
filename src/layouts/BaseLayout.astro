@@ -29,9 +29,11 @@ const {
 } = Astro.props;
 
 const siteBase = Astro.site ?? new URL('https://mireille-serck.example');
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+const withBase = (p: string) => (p.startsWith('/') ? `${basePrefix}${p}` : p);
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).href;
-const absoluteOgImage = new URL(ogImage, siteBase).href;
-const absoluteCoverImage = new URL('/assets/recueil-cover-720.jpg', siteBase).href;
+const absoluteOgImage = new URL(withBase(ogImage), siteBase).href;
+const absoluteCoverImage = new URL(withBase('/assets/recueil-cover-720.jpg'), siteBase).href;
 
 const defaultJsonLd = {
   '@context': 'https://schema.org',
