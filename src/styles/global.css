@@ -1989,6 +1989,7 @@ p {
 
 .stage-card-wide-copy {
   flex: 1 1 26rem;
+  min-inline-size: 0;
   display: grid;
   gap: 0.55rem;
 }
@@ -2003,7 +2004,9 @@ p {
 
 .stage-card-wide-links {
   margin-block-start: 0;
-  flex-shrink: 0;
+  flex: 0 1 auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   gap: 0.35rem;
 }
 
@@ -2471,6 +2474,7 @@ p {
   align-items: center;
   gap: 0.4rem;
   min-block-size: 2.5rem;
+  max-inline-size: 100%;
   padding: 0;
   border: 0;
   background: transparent;
@@ -2478,9 +2482,14 @@ p {
   font-family: inherit;
   font-size: inherit;
   font-weight: 600;
+  line-height: 1.35;
   text-align: start;
   text-decoration: none;
   cursor: pointer;
+}
+
+.stage-link svg {
+  flex-shrink: 0;
 }
 
 .stage-link:hover {
